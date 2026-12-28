@@ -123,3 +123,86 @@ lente) : les images ne le retardent pas.
 Le WebP sans perte divise les PNG par 1,7 en moyenne (UserVoice par 2,7),
 sans perte d'image ; le WebP avec perte grossit les captures d'écran, sauf
 les deux de UserVoice ; il allège les photos JPG (−28 % à q85).
+
+## Tranché
+
+- **2026-12-28, Jean**, questionnaire (« question par question ») :
+  1. **Ce qui compte** : « Page entière ». Tout ce que la page charge quand
+     on la fait défiler jusqu'en bas, dans Chromium, images différées
+     comprises ; une image d'un `<details>` fermé n'est pas comptée.
+  2. **Alerte** : « Message à 80 %, rouge au plafond ».
+  3. Question du plafond reposée : Jean a demandé « on en gère que les pages
+     de portfolio ici non ? ». **Périmètre** : « Portfolio seul ». Les 21
+     pages du gabarit (FR, EN, 404), sans la démo DentalSoft ; `blocs.json`
+     ne change pas.
+  4. **Plafond** : « 350 ko, un seul ».
+  5. **Images** : « WebP, PNG et photos ». PNG en WebP sans perte, JPG en
+     WebP q85.
+  6. **Serveur** : « Une copie partagée ». Un module de test commun, importé
+     par les deux tests navigateur existants, dans un commit à part avant le
+     test.
+- **2026-12-28, Jean** : spec ci-dessous validée (« Go »).
+
+## Spec
+
+1. **Mise en commun, commit à part, avant le test.** `tests/serveur.mjs`
+   exporte `servir(racine)`, le petit serveur `node:http` des tests
+   navigateur, et sa table de types (celle d'`infobulles-navigateur`, la plus
+   large). `menu-navigateur` et `infobulles-navigateur` l'importent et
+   appellent `servir(DIST)` ; aucune assertion ne change. Le module ne lit
+   pas `tests/outils.mjs` (déplacé par 0133) : la racine lui est passée.
+   Cas repris de la règle existante, chacun gardé : URL indécodable → 400 ;
+   chemin hors de la racine → 403 ; dossier → son `index.html` ; fichier
+   absent → 404. Écart accepté : le test du menu sert désormais `.jpg`,
+   `.ico`… avec leur vrai type au lieu d'`application/octet-stream` ; aucune
+   de ses assertions n'en dépend. Les corps des deux copies ne sont pas
+   identiques (mise en forme, table de types) : le remplacement se fait sur
+   décision de Jean (tranché 6), pas par la règle du remplacement petit.
+2. **Images.** Les 7 captures PNG passent en WebP sans perte, les 3 JPG en
+   WebP qualité 85 (Pillow 12.3, `method=6`), mêmes dimensions ; les anciens
+   fichiers sont retirés de `public/captures/`. Dans les 8 fichiers de
+   contenu concernés (UserVoice, matrice, audit contenu, tableau de bord,
+   FR et EN), seule l'extension des `src` et `href` change : ni texte, ni
+   description d'image, ni dimension. Les briefs de `prompts/` et les
+   brouillons de `redaction/`, historiques, ne changent pas.
+3. **Test** `tests/poids-navigateur.test.mjs` (suffixe `-navigateur` : joué
+   par `npm run verifier` complet et la CI, pas par `--rapide`). Pour chaque
+   page de `pagesHtml()` (les 21 du gabarit, sans `usecase/`), à 375 × 812 et
+   à 1280 × 800 : ouvrir la page, noter chaque requête vers le serveur local,
+   la faire défiler jusqu'en bas image par image, puis attendre une
+   condition, jamais une durée : chaque `<img>` rendue hors d'un `<details>`
+   fermé est `complete`, `document.fonts.ready` est résolu, plus aucune
+   requête n'est en cours. Poids : la somme des fichiers distincts demandés,
+   gzip niveau 9 pour le texte (`html`, `css`, `js`, `mjs`, `svg`, `json`,
+   `xml`, `txt`), taille brute sinon.
+   - Rouge si une page dépasse **350 000 octets** à une largeur : le message
+     nomme la page, la largeur, le poids, le plafond et ses trois fichiers
+     les plus lourds.
+   - Au-delà de **280 000 octets** (80 %), vert, mais un message de
+     diagnostic nomme la page, la largeur, le poids et le pourcentage.
+   - Garde : une requête vers le site qui ne mène à aucun fichier rend le
+     test rouge (une image cassée ne doit pas alléger la page).
+4. **`CONTRAT.md`**, « Les règles du site » : une ligne, « **Léger** : une
+   page du portfolio pèse au plus 350 ko, images comprises (registre/0132). »
+5. **`blocs.json`** : inchangé (tranché 3). Journal : une section de vague
+   pour 0132.
+
+**Blocs** : `tests` 5 320 lignes, ajout prévu +130 (test +170, mise en
+commun −40), plafond 7 200, alerte 5 760 : 5 450 attendues (76 %).
+`contenu` : ±0 ligne. `medias` : −400 000 octets environ, sans budget.
+
+**Contrôle de masse** : sans objet (ni calcul pur au-delà d'une somme, ni
+analyse de texte, ni règle de dates).
+
+**Critères d'acceptation** :
+- `npm run verifier` vert ; le nouveau test tourne en complet et pas en
+  `--rapide` ;
+- toutes les pages sous 280 000 octets après l'allègement (UserVoice
+  attendue vers 172 ko, tableau de bord vers 244 ko), donc aucun message ;
+- le test rougit sur une page lourde : cassures jouées avant la revue
+  (plafond abaissé, une capture PNG remise, une image cassée) ;
+- PNG et WebP identiques au pixel (comparaison Pillow, commande collée) ;
+  JPG et WebP de mêmes dimensions ;
+- `git diff` des 8 fichiers de contenu : seules des extensions changent ;
+- la visionneuse ouvre une capture WebP (vu dans le navigateur) ;
+- carte des blocs en code 0, aucun fichier hors carte.
