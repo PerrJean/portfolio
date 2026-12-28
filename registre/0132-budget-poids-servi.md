@@ -449,5 +449,6 @@ tranché de Jean.
 - La garde de la collecte ne voit que les `<img>` : ni image de fond CSS,
   ni `<image>` d'un SVG en ligne (aucune en http aujourd'hui, tour 2).
 - Le test de poids prend de 10 s seul à 57 s sous la charge de `verifier`.
-- CI `deploy.yml` de la fusion de 0132 dans `main` : relevée ci-dessous
-  après l'envoi.
+- Hook de la fusion dans `main` : premier passage rouge, `tests\relief.test.mjs` n'a pas démarré (`Error: UNKNOWN: unknown error, lstat 'C:\'`, errno -4094, Node 24.20.0), 372 tests ; même arbre vert dans le worktree (404) ; fusion annulée (aucun fichier étranger à l'index), rejouée : `ℹ tests 404`, `ℹ pass 404`, `verifier : VERT -- build 21 s, tests 150 s, check 25 s, total 196 s`, fusion `f692f01`.
+
+**CI** : `deploy.yml` sur `f692f01` (fusion de 0132), run 52375523041, succès, 104 s (`gh run view`).
