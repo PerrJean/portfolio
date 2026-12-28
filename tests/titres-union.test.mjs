@@ -175,11 +175,18 @@ test('contrôle des titres : un double et un bloc ouvert font chacun une faute',
   assert.match(fautes[1], /^B\.md:3 : « ## X »/);
 });
 
+/** Fautes de l'union : gardes, puis titres des fichiers présents. */
+const fautesUnion = (union, existe, lire) => [...fautesGarde(union, existe), ...fautesTitres(union.filter(existe), lire)];
+
+test('contrôle de l\'union : garde et titres de chaque fichier présent, absent jamais lu', () => {
+  const textes = { 'X.md': '# X\n## A\n## A\n', 'PASSATION.md': '# P\n## B\n## B\n' };
+  const lire = (f) => { if (!(f in textes)) throw new Error(`${f} lu`); return textes[f]; };
+  const fautes = fautesUnion(['X.md', 'PASSATION.md', 'Absent.md'], (f) => f in textes, lire);
+  assert.deepEqual(fautes.map((f) => f.split(' ')[0]), ['JOURNAL_METHODE.md', 'Absent.md', 'X.md:3', 'PASSATION.md:3']);
+});
+
 test('les fichiers en union du dépôt n\'ont aucun titre en double ni bloc ouvert', () => {
-  const union = fichiersEnUnion();
-  const presents = union.filter((u) => existsSync(join(RACINE, u)));
-  const fautes = [...fautesGarde(union, (f) => existsSync(join(RACINE, f))),
-    ...fautesTitres(presents, (f) => readFileSync(join(RACINE, f), 'utf8'))];
+  const fautes = fautesUnion(fichiersEnUnion(), (f) => existsSync(join(RACINE, f)), (f) => readFileSync(join(RACINE, f), 'utf8'));
   assert.deepEqual(fautes, [], `\n${fautes.join('\n')}`);
 });
 

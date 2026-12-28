@@ -212,6 +212,7 @@ test('garde des exceptions : fiche absente, ouverte, autre nature ou chiffrée :
   assert.equal(cas(fiche({ cout_reel: '120' })).length, 1);
   assert.equal(cas(fiche({ cout_reel: '' })).length, 1);
   assert.equal(cas(fiche({ statut: null, cout_reel: '—' })).length, 1);
+  assert.equal(cas(fiche({ cout_reel: null })).length, 1);
   assert.equal(cas('| nature | cout_reel |\n|---|---|\n| chantier | — |\n').length, 1);
 });
 
@@ -240,9 +241,20 @@ test('contrôle du coût : seul un chantier clos chiffré, ou en exception, pass
   assert.match(fautes[0], /cout_reel « 514 \(revue\) » : relever le coût réel/);
 });
 
+/** Fautes du registre : exceptions caduques, puis chantiers clos sans coût chiffré. */
+const fautesRegistre = (lues, lire, exceptions) => [...fautesExceptions(exceptions, lire), ...fautesCouts(lues, exceptions)];
+
+test('contrôle du registre : exception caduque et coût manquant, chacun signalé', () => {
+  const lues = [['0901-b.md', fiche({ cout_reel: '514 (revue)' })], ['0904-e.md', fiche({ cout_reel: '120' })]];
+  const fautes = fautesRegistre(lues, (n) => lues.find(([f]) => f.startsWith(n))?.[1] ?? null, new Map([['0904', SRC]]));
+  assert.equal(fautes.length, 2);
+  assert.match(fautes[0], /^registre\/0904 : exception caduque/);
+  assert.match(fautes[1], /^registre\/0901-b\.md : chantier clos/);
+});
+
 test('chaque chantier clos du registre a un coût réel chiffré, sauf les exceptions nommées', () => {
   const lues = fiches.map((f) => [f, readFileSync(join(REGISTRE, f), 'utf8')]);
-  const fautes = [...fautesExceptions(EXCEPTIONS, lireFiche), ...fautesCouts(lues, EXCEPTIONS)];
+  const fautes = fautesRegistre(lues, lireFiche, EXCEPTIONS);
   assert.deepEqual(fautes, [], `\n${fautes.join('\n')}`);
 });
 

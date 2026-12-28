@@ -354,3 +354,33 @@ Rejeu des cinq cassures du relecteur (script, chaque fichier rétabli) :
 chacune rougit 1 test ; code intact : 45 tests, 45 verts (contrôles de masse
 compris). `wc -l` : `tests/titres-union.test.mjs` 238,
 `tests/registre-statut.test.mjs` 273.
+
+**Tour 2** (agent neuf, rôle revue, `claude-opus-5-5`, `prompts/0128-revue-2.md`,
+100 847 tokens au harnais), ciblé sur les corrections, sur `dd1a47a` ; avant
+lui, `npm run verifier` sur `dd1a47a` : `374 tests, 374 verts`,
+`verifier : VERT -- build 11 s, tests 126 s, total 138 s`. Verdict rendu
+**PASSE SOUS RÉSERVE** (« code juste ») : les cinq problèmes du tour 1
+corrigés à la garde, autres lectures de colonne gardées ; trois cassures non
+vues :
+1. `colonnes?.get('cout_reel') ?? ''` → `?? '—'` : une exception sans colonne
+   `cout_reel` passait ;
+2. l'assemblage du test du registre sans `fautesExceptions` restait vert ;
+3. l'assemblage du test de l'union sans `fautesGarde` (ou avec
+   `presents.slice(1)`) restait vert.
+
+Les tests des cassures 2 et 3 demandent d'extraire l'assemblage en fonction
+(`fautesRegistre`, `fautesUnion`) : du code change, le tour **compte comme
+NE PASSE PAS** (skill `chantier`, « Après PASSE SOUS RÉSERVE »). Remarques non
+bloquantes : un cas de la garde en double d'un autre (gardé, il documente
+l'en-tête réduit) ; deux fautes du test de `fautesCouts` vérifiées par leur
+numéro seul.
+
+**Corrections** (session) : un cas `cout_reel` absent au test de la garde ;
+`fautesRegistre(lues, lire, exceptions)` et `fautesUnion(union, existe, lire)`,
+chacune avec son test sur des entrées inventées (exception caduque et coût
+manquant ; liste sans `JOURNAL_METHODE.md`, fichier absent jamais lu, doubles
+de deux fichiers) ; les tests du dépôt passent par elles. Rejeu (script,
+fichiers rétablis) : les quatre cassures du tour 2 et les cinq du tour 1
+rougissent toutes (1 ou 2 tests chacune) ; code intact : 47 tests, 47 verts.
+`wc -l` : `tests/titres-union.test.mjs` 245, `tests/registre-statut.test.mjs`
+285.
