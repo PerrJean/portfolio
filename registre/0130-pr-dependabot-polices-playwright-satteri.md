@@ -23,7 +23,7 @@ et le motif pour une montée écartée.
   comparer le poids des polices servies et le rendu : le texte ne doit pas
   changer d'aspect.
 - #26 : Chromium de la nouvelle version dans `PLAYWRIGHT_BROWSERS_PATH`
-  (`C:\Users\Jean PERRIER\.local\share\ms-playwright`), jamais sous AppData ;
+  (`~\.local\share\ms-playwright`), jamais sous AppData ;
   le chemin de l'ancien Chromium noté ici, sans le supprimer (sa suppression
   se demande à Jean).
 - #27 : lire les notes de version, vérifier le rendu Markdown du site.
@@ -122,21 +122,21 @@ rien, relevé par la revue).
 `npm install --save-dev playwright@1.66.1` : `package.json` passe à
 `^1.66.1`, le verrou à `playwright` et `playwright-core` 1.66.1. Puis
 `npx playwright install chromium`, avec `PLAYWRIGHT_BROWSERS_PATH` =
-`C:\Users\Jean PERRIER\.local\share\ms-playwright` : Chromium 1260 et son
+`~\.local\share\ms-playwright` : Chromium 1260 et son
 shell headless téléchargés (138,9 Mio pour le shell), dans
 `chromium-1260` et `chromium_headless_shell-1260`.
 
-**L'ancien Chromium** : `C:\Users\Jean PERRIER\.local\share\ms-playwright\chromium-1255`
+**L'ancien Chromium** : `~\.local\share\ms-playwright\chromium-1255`
 et `…\chromium_headless_shell-1255` (registre/0124). **Playwright les a
 supprimés lui-même** pendant cette installation : il retire les révisions
 qu'aucune installation inscrite dans `.links` ne demande plus, et la seule
 inscrite là était ce worktree (`.links` ne contient plus que son
 `node_modules\playwright-core`). Le dossier principal du dépôt
-(`C:\Users\Jean PERRIER\Portfolio`, encore en 1.65.1) a inscrit son lien
+(`~\Portfolio`, encore en 1.65.1) a inscrit son lien
 dans `AppData\Local\ms-playwright\.links`, pas dans `.local` : il n'a plus
 de Chromium jusqu'à son `npm ci` de la fusion, qui le passe en 1.66.1. Rien
 n'a été supprimé par la session. Reste sous AppData, inutilisé et non
-touché : `C:\Users\Jean PERRIER\AppData\Local\ms-playwright` (`ffmpeg-1013`,
+touché : `~\AppData\Local\ms-playwright` (`ffmpeg-1013`,
 `winldd-1007`, `.links` avec le dossier principal du Portfolio et un
 worktree de FinancesFoyer) ; sa suppression revient à Jean.
 
@@ -245,7 +245,7 @@ la branche de registre/0131.
   monte en 6 par un autre chemin que Dependabot (revue, remarque non
   bloquante) : un test court « les WOFF 1 que lit `police.mjs` existent »
   la rendrait visible. À trancher par Jean.
-- `C:\Users\Jean PERRIER\AppData\Local\ms-playwright` (`ffmpeg-1013`,
+- `~\AppData\Local\ms-playwright` (`ffmpeg-1013`,
   `winldd-1007`, `.links`) reste en place, inutilisé par ce projet : sa
   suppression revient à Jean.
 

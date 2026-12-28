@@ -4,7 +4,7 @@ Le portfolio de Jean montre son projet Audit contenu à des recruteurs. Il
 veut une capture du **carnet de relecture** : l'écran où un humain relit une
 question auditée (la question, sa réponse, son explication, le verdict, ce
 qui lui est reproché, la correction proposée). Elle doit sortir du **vrai
-code** d'AuditContenu (`C:\Users\Jean PERRIER\AuditContenu`, en lecture
+code** d'AuditContenu (`~\AuditContenu`, en lecture
 seule), sur des **questions inventées de toutes pièces**. Même méthode que la
 capture UserVoice (registre 0043) : relis ses interdits dans
 `prompts/3-captures-uservoice.md`. Ils valent ici, mais la liste de ce que tu

@@ -1,8 +1,8 @@
 # 0129 — Brief : revue (tour 1, complet)
 
-Worktree : `C:\Users\Jean PERRIER\Portfolio\.claude\worktrees\chantier-0110-registre-4f4bc8`
+Worktree : `~\Portfolio\.claude\worktrees\chantier-0110-registre-4f4bc8`
 (travaille là, et nulle part ailleurs ; fichiers jetables sous
-`C:\Users\Jean PERRIER\AppData\Local\Temp\claude\s\888682240838\scratchpad`).
+le scratchpad de la session).
 Windows : PowerShell 7 ou Git Bash, `node` 24 et `gh` dans le PATH.
 Interdits : `git stash`, `checkout`, `reset`, `commit`, `push`, toute
 modification d'un fichier suivi par git ; `gh` en lecture seule (`gh api` en

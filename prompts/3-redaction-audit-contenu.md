@@ -2,7 +2,7 @@
 
 Tu écris le **texte** de la page projet Audit contenu du portfolio de Jean
 Perrier, en français. Pas de code : un fichier Markdown à relire par Jean,
-`C:\Users\Jean PERRIER\Portfolio\redaction\audit-contenu.fr.md`.
+`~\Portfolio\redaction\audit-contenu.fr.md`.
 
 Applique **en entier** la ligne éditoriale (le second fichier de ton prompt) :
 ses trois passes, sa voix, sa liste de tics. Rends à la fin le tableau

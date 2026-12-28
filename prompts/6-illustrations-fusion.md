@@ -54,7 +54,7 @@ puis `sharp`, déjà installé, aucun paquet ; la police en chemins comme
 `ops/images/accueil/police.mjs`). Regarde la planche (outil Read). Passe les
 SVG au vérificateur avec des **chemins Windows**
 (`python ops/hooks/verifier_confidentialite.py <chemin>` depuis
-`C:\Users\Jean PERRIER\Portfolio`) : il doit se taire.
+`~\Portfolio`) : il doit se taire.
 Tu ne touches pas à `src/` ni aux tests, ni à `redaction/`. Ne commite rien.
 
 Environnement : Windows, Git Bash, Node par

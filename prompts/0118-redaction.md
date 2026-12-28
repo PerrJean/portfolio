@@ -76,4 +76,4 @@ Lance `python ops/hooks/verifier_confidentialite.py` sur les deux fichiers
 (muet attendu). Ne commite rien. Dans ton message final : le texte ajouté
 ou changé, FR puis EN, et la sortie du contrôle.
 
-Worktree : `C:\Users\Jean PERRIER\Portfolio\.claude\worktrees\chantier-0116-matrice-654181`.
+Worktree : `~\Portfolio\.claude\worktrees\chantier-0116-matrice-654181`.

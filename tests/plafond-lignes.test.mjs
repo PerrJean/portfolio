@@ -21,10 +21,9 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { RACINE, liste } from './outils.mjs';
+import { RACINE, fichiersSuivis, liste } from './outils.mjs';
 
 const PLAFOND = 800;
 
@@ -35,16 +34,6 @@ const VERROUS = new Set(['package-lock.json']);
 const EXCEPTIONS = new Map([
   ['public/usecase/dentalsoft/index.html', '0108, arbitrage de Jean du 2026-11-05'],
 ]);
-
-/** Les fichiers suivis par git, chemins relatifs à la racine avec des « / ». */
-function fichiersSuivis() {
-  const sortie = execFileSync('git', ['ls-files', '-z'], {
-    cwd: RACINE,
-    encoding: 'utf8',
-    maxBuffer: 64 * 1024 * 1024,
-  });
-  return sortie.split('\0').filter(Boolean);
-}
 
 /** Nombre de lignes comme wc -l, plus une sans saut de ligne final ; null si binaire. */
 function compterLignes(octets) {

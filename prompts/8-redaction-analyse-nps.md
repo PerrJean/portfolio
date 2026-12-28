@@ -7,7 +7,7 @@ Tu ne touches pas au site (`src/`) : seulement deux fichiers dans
 
 ## Ce que tu lis
 
-1. La source : `C:\Users\Jean PERRIER\UserVoice\data\imports\portfolio_uservoice_source.md`,
+1. La source : `~\UserVoice\data\imports\portfolio_uservoice_source.md`,
    sections « Deuxième temps », « Les méthodes », « Ce qui en est sorti »,
    « Ce que j'en retiens » (le premier temps a déjà sa page). Ne lis aucun
    autre fichier de ce dossier.

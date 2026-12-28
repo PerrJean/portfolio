@@ -1,8 +1,8 @@
 # 0128 — Brief : cassures et critères sur copie jetable (rôle tests)
 
-Worktree : `C:\Users\Jean PERRIER\Portfolio\.claude\worktrees\chantier-0110-registre-4f4bc8`
+Worktree : `~\Portfolio\.claude\worktrees\chantier-0110-registre-4f4bc8`
 (travaille là, et nulle part ailleurs ; les copies jetables vont sous
-`C:\Users\Jean PERRIER\AppData\Local\Temp\claude\s\467199083747\scratchpad`).
+le scratchpad de la session).
 Windows : PowerShell 7 ou Git Bash, `node` 24 dans le PATH, chemins du profil
 entre guillemets. Le code est committé : `git diff --exit-code` sur les deux
 fichiers de test dit s'il est intact.

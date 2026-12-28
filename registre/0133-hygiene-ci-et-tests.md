@@ -43,7 +43,7 @@ côté : ni ses images ni son test de poids ne sont touchés ici.
 
 ## Carte des blocs
 
-`python "C:\Users\Jean PERRIER\.claude\skills\architecte\outils\carte.py"
+`python "~\.claude\skills\architecte\outils\carte.py"
 --racine .` sur `efd8793` : code 0, « Hors carte : aucun fichier », quatre
 dépendances, dont `outillage → tests` (`ops/alertes/phrases-longues.mjs:71`)
 et `tests → outillage` (`tests/dependabot.test.mjs:6`).

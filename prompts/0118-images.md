@@ -44,7 +44,7 @@ locales ou système seulement : aucune ressource tierce.
 
 ## Comment
 
-Travail dans `C:\Users\Jean PERRIER\.portfolio\captures-audit-0118\` (hors du
+Travail dans `~\.portfolio\captures-audit-0118\` (hors du
 dépôt) : une page HTML autonome par langue. Capture par Edge sans
 interface (`C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe`,
 `--headless --screenshot`, profil jetable `--user-data-dir` dans ton
@@ -63,4 +63,4 @@ Ne touche à aucun fichier de `src/`, ne commite rien. Dans ton message
 final : chemins, dimensions exactes, poids ; un texte alternatif FR et EN
 d'une à deux phrases ; la sortie du contrôle.
 
-Worktree : `C:\Users\Jean PERRIER\Portfolio\.claude\worktrees\chantier-0116-matrice-654181`.
+Worktree : `~\Portfolio\.claude\worktrees\chantier-0116-matrice-654181`.

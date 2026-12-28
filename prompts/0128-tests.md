@@ -1,9 +1,9 @@
 # 0128 — Brief : écrire les tests des deux contrôles (rôle tests)
 
-Worktree : `C:\Users\Jean PERRIER\Portfolio\.claude\worktrees\chantier-0110-registre-4f4bc8`
+Worktree : `~\Portfolio\.claude\worktrees\chantier-0110-registre-4f4bc8`
 (travaille là, et nulle part ailleurs). Windows : PowerShell 7 ou Git Bash,
 `node` 24 dans le PATH, chemins du profil entre guillemets. Sorties
-temporaires : `C:\Users\Jean PERRIER\AppData\Local\Temp\claude\s\467199083747\scratchpad`.
+temporaires : le scratchpad de la session.
 
 ## À lire (deux fichiers, pas plus)
 

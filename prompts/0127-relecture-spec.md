@@ -2,7 +2,7 @@
 
 Lis `registre/0127-blocs-json-architecte.md` (la fiche : origine, constat,
 tranché de Jean, **Spec** et critères), puis l'en-tête (la docstring) de
-`C:\Users\Jean PERRIER\.claude\skills\architecte\outils\carte.py` : le format
+`~\.claude\skills\architecte\outils\carte.py` : le format
 de `blocs.json`. Rien d'autre à lire ; tu peux lancer des commandes.
 
 Tu travailles dans le worktree que te donne la session, en lecture seule :

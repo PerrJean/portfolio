@@ -185,7 +185,7 @@ doublons du verrou).
   1 fichier ;
 - `M42-1`, `M49-1` et `M60-1` notées comme au point 6 ;
 - après la fusion dans `main`, depuis le dépôt `vibe-coding` :
-  `python outils\signal_demarrage.py --projet "C:\Users\Jean PERRIER\Portfolio"`
+  `python outils\signal_demarrage.py --projet "~\Portfolio"`
   ne rend plus « action de migration non notée » ;
 - `npm run verifier` vert (331 tests ou plus).
 
@@ -263,7 +263,7 @@ suivante.
 
 - Le signal du démarrage se juge après la fusion dans `main`, depuis
   `vibe-coding` : `python outils\signal_demarrage.py --projet
-  "C:\Users\Jean PERRIER\Portfolio"` ne doit plus rendre « action de
+  "~\Portfolio"` ne doit plus rendre « action de
   migration non notée ». Essai sur le journal de la branche
   (`migrations.ligne_migration`) : `None`.
 - Cycle `outillage` ↔ `tests` accepté (spec, point 3) : `tests/outils.mjs`

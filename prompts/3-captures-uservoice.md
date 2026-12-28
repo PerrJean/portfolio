@@ -3,7 +3,7 @@
 Le portfolio de Jean montre son projet UserVoice à des recruteurs. Il veut
 deux captures d'écran de l'outil : **le bilan du lundi** et **le tableau de
 bord NPS**. Elles doivent être produites par **le vrai code** de UserVoice
-(`C:\Users\Jean PERRIER\UserVoice`, en lecture seule), tournant sur une
+(`~\UserVoice`, en lecture seule), tournant sur une
 **base synthétique inventée de toutes pièces**. Cette phase produit les images
 et leurs légendes ; elle ne touche à aucune page du site.
 
@@ -29,7 +29,7 @@ et leurs légendes ; elle ne touche à aucune page du site.
 
 1. Passe chaque page rendue (HTML) au vérificateur du portfolio :
    `python ops/hooks/verifier_confidentialite.py <fichier>` depuis
-   `C:\Users\Jean PERRIER\Portfolio` : il doit se taire. Il compare aux listes
+   `~\Portfolio` : il doit se taire. Il compare aux listes
    de `~/.portfolio/` ; **ne les affiche pas, ne cite aucun terme**.
 2. Relis la page : aucun nom de table, de champ, de schéma ni d'outil interne
    visible (C4). Si un libellé l'est, remplace-le dans ta copie rendue (par ton

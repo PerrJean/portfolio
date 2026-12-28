@@ -9,7 +9,7 @@ deux projets. Tu ne modifies **rien** : tu rends un rapport.
 
 1. `CONTRAT.md` : ce qui entre, ce qui sort, ce qui ne sort jamais (les règles
    C1 à C8).
-2. `C:\Users\Jean PERRIER\.claude\skills\ligne-editoriale\SKILL.md` : la ligne
+2. `~\.claude\skills\ligne-editoriale\SKILL.md` : la ligne
    éditoriale (français et anglais).
 
 Puis le site lui-même : construis-le (`npx astro build --outDir .dist-revue`)

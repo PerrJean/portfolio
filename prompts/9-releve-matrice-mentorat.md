@@ -44,4 +44,4 @@ comptent le plus**, une ligne chacun ; puis un tableau **extrait → ce qui
 gêne → réécriture proposée → fichier:ligne**, du plus gênant au moins
 gênant, 25 lignes au plus, FR puis EN. Ne commite rien, ne modifie rien.
 
-Worktree : `C:\Users\Jean PERRIER\Portfolio\.claude\worktrees\chantier-0116-matrice-654181`.
+Worktree : `~\Portfolio\.claude\worktrees\chantier-0116-matrice-654181`.

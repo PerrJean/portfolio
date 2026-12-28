@@ -25,7 +25,7 @@ savoir pour reprendre.
 - **Reste, au registre** : 0004 `ouvert` ; 0005, 0006, 0007 `gelé`, tous du
   temps 2 ; aucune PR Dependabot ouverte (`gh pr list`).
 - **Reste, non inscrit** :
-  1. Le chemin du profil (`C:\Users\Jean PERRIER\…`) est écrit dans 59
+  1. Le chemin du profil (`~\…`) est écrit dans 59
      fichiers suivis, surtout `prompts/` et `registre/` (`git grep -l`) :
      question posée à Jean, laisser ou nettoyer.
   2. Blocs `outillage` et `tests` de `blocs.json` à 78 % et 76 % de leur
@@ -63,7 +63,7 @@ savoir pour reprendre.
   1. **`claude-config`** : `sauvegarder.ps1` a recopié le `CLAUDE.md` global
      (ligne « Installés » : node par fnm hors d'AppData, registre/0121) ;
      le script ne committe rien, l'écart attend Jean (`git -C
-     "C:\Users\Jean PERRIER\claude-config" status --short`).
+     "$HOME\claude-config" status --short`).
   2. **Proposition pour la skill `passation` du dépôt vibe-coding** (Jean la
      traitera là-bas) : la passation d'un chantier interrompu reste sur sa
      branche, avec le code qu'elle décrit ; la fiche du registre sur `main`

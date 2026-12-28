@@ -4,7 +4,7 @@ Tu codes le gabarit jusqu'au vert de `tests/temps.test.mjs`, écrit par un
 autre agent. **Tu ne touches pas aux tests** ; si l'un te semble faux, tu
 t'arrêtes et tu dis lequel et pourquoi.
 
-**Dossier de travail** : `C:\Users\Jean PERRIER\Portfolio\.claude\worktrees\chantier-0117-impact-1d2082`
+**Dossier de travail** : `~\Portfolio\.claude\worktrees\chantier-0117-impact-1d2082`
 (un worktree git). Tu ne modifies que `src/layouts/Projet.astro` et
 `src/i18n/textes.ts`. Rien d'autre : ni `tests/`, ni `src/contenu/`, ni
 `registre/`, ni l'accueil (`Parcelle.astro`, `projets.ts`). Interdit :

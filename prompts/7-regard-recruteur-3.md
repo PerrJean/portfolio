@@ -7,7 +7,7 @@ Tu cherches pour un client, une scale-up SaaS B2B d'environ 200 personnes, un
 aujourd'hui.
 
 Un candidat t'a envoyé deux choses, dans cet ordre :
-1. son CV : `C:\Users\Jean PERRIER\Desktop\Ancien ordi Jean\Docs perso\Perso\CV_Jean_Perrier_Head_of_Product.docx`
+1. son CV, un fichier Word personnel hors du dépôt
    (un .docx : extrais-en le texte, par exemple avec Python et `zipfile`) ;
 2. son portfolio publié : **https://jeanperrier.pm**, version française puis
    anglaise. Le site vient d'être mis à jour : si le titre de l'accueil ne
@@ -29,7 +29,7 @@ recopie nulle part. Ne cite pas le nom de l'employeur dans ton rapport :
 
 Écris comme un recruteur qui prend des notes pour son client, sans
 ménagement et sans flatterie, dans
-`C:\Users\Jean PERRIER\.portfolio\rapports\regard-recruteur-3.md` :
+`~\.portfolio\rapports\regard-recruteur-3.md` :
 1. **Le CV seul** : ce que tu en retiens, tes doutes.
 2. **Les 10 premières secondes du site** : ce que tu comprends, si tu
    continues.

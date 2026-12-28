@@ -7,7 +7,7 @@ sans qu'un moteur de recherche ne la référence. Lis d'abord
 
 ## Ce que tu fais
 
-1. **Copier** `C:\Users\Jean PERRIER\Downloads\dentalsoft-presentation-partage.html`
+1. **Copier** la présentation DentalSoft téléchargée par Jean (fichier HTML hors du dépôt)
    vers `public/usecase/dentalsoft/index.html`. Ne change pas son contenu,
    sauf ce qui suit.
 2. **Police (C6)** : retirer les trois balises vers `fonts.googleapis.com`

@@ -8,7 +8,7 @@ Jean trie avant.
 
 ## Ce que tu lis
 
-1. La ligne éditoriale : `C:\Users\Jean PERRIER\.claude\skills\ligne-editoriale\SKILL.md`.
+1. La ligne éditoriale : `~\.claude\skills\ligne-editoriale\SKILL.md`.
 2. `src/contenu/projets/fr/fusion-plateformes.md` et
    `src/contenu/projets/fr/mises-en-situation.md`, puis leurs jumelles EN
    (`en/platform-merger.md`, `en/speaking-practice.md`) pour l'anglais.

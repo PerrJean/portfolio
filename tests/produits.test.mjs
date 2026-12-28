@@ -10,7 +10,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { RACINE, liste } from './outils.mjs';
+import { RACINE, fichiersSuivis, liste } from './outils.mjs';
 
 /** Les fichiers produits jetables : [ce que c'est, motif sur le chemin suivi]. */
 const JETABLES = [
@@ -22,14 +22,8 @@ const JETABLES = [
 /** Un chemin d'exemple par sorte de jetable, que .gitignore doit écarter. */
 const EXEMPLES = ['ops/images/exemple/planche.png', 'ops/hooks/__pycache__/exemple.cpython-312.pyc', 'ops/exemple.pyc'];
 
-const git = (...args) => {
-  const r = spawnSync('git', args, { cwd: RACINE, encoding: 'utf8' });
-  assert.equal(r.status, 0, `git ${args.join(' ')} échoue (le test lit l'index de git) :\n${r.stderr}`);
-  return r.stdout;
-};
-
 test('produits : aucun fichier produit jetable n’est suivi par git', () => {
-  const suivis = git('ls-files', '-z').split('\0').filter(Boolean);
+  const suivis = fichiersSuivis();
   assert.ok(suivis.length > 0, 'git ls-files ne liste aucun fichier.');
   const fautes = [];
   for (const f of suivis) {

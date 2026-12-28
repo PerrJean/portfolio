@@ -2,6 +2,7 @@
 // Aucune dépendance : node:fs, node:path, expressions régulières simples.
 // Ce fichier n'est pas un test (il ne finit pas en .test.mjs).
 
+import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
@@ -11,6 +12,12 @@ import { RACINE, DIST, fichiersDuSite, lire, HORS_GABARIT, estHorsGabarit, pages
 // ops/commun/site.mjs, que l'outillage partage (registre/0133) : réexporté ici,
 // les tests l'importent toujours d'ici.
 export { RACINE, DIST, fichiersDuSite, lire, HORS_GABARIT, estHorsGabarit, pagesHtml, sansCode };
+
+/** Les fichiers suivis par git (son index, ce que le hook va committer), relatifs à la racine, avec des « / » (registre/0134). */
+export function fichiersSuivis() {
+  const sortie = execFileSync('git', ['ls-files', '-z'], { cwd: RACINE, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  return sortie.split('\0').filter(Boolean);
+}
 
 /**
  * Les vingt pages et leurs jumelles, qui font foi (brief 2a, matrice :

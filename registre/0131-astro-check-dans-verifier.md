@@ -55,7 +55,7 @@ Result (110 files): 3 errors, 0 warnings, 10 hints
 
 ## Carte des blocs
 
-`python "C:\Users\Jean PERRIER\.claude\skills\architecte\outils\carte.py"
+`python "~\.claude\skills\architecte\outils\carte.py"
 --racine .` sur `63976a7` : code 0, « Hors carte : aucun fichier ».
 
 | bloc touché | fichier | mesure | plafond | ajout estimé |

@@ -7,7 +7,7 @@ site (`src/`) : un seul fichier, `redaction/atelier-pilotage.fr.md`.
 
 ## Ce que tu lis
 
-1. La source : `C:\Users\Jean PERRIER\.portfolio\atelier-pilotage\source.md`.
+1. La source : `~\.portfolio\atelier-pilotage\source.md`.
    Elle fait foi : faits validés, récit, chiffres bruts et leur formulation
    publiable, ce qui est écarté.
 2. Le modèle de forme : `src/contenu/projets/fr/fusion-plateformes.md`

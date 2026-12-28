@@ -45,7 +45,7 @@ au-dessous de 960 px.
   target, it shows where to act (fictional example)” ; “The same gap, from
   contract to learner”.
 - **Photo et captures** : Jean les dépose dans
-  `C:\Users\Jean PERRIER\.portfolio\atelier-pilotage\` (`photo-atelier.jpg`,
+  `~\.portfolio\atelier-pilotage\` (`photo-atelier.jpg`,
   `capture-graphique.jpg`, `capture-tableau.jpg`). **Si elles y sont** :
   avec `sharp`, réduis la photo à 1 600 px de large, retire toutes les
   métadonnées (EXIF : lieu, appareil), et coupe en haut des deux captures
@@ -69,7 +69,7 @@ au-dessous de 960 px.
 échouent à cause du septième projet (nombre de projets, de pages), un autre
 agent les mettra à jour. Passe le vérificateur de confidentialité sur
 chaque fichier ajouté ou modifié (chemins Windows, depuis
-`C:\Users\Jean PERRIER\Portfolio` :
+`~\Portfolio` :
 `python ops/hooks/verifier_confidentialite.py <chemin>`) : il doit se taire.
 
 Tu ne touches ni à `redaction/`, ni à `ops/images/` (sauf lecture), ni à

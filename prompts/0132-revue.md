@@ -1,11 +1,11 @@
 # 0132 — Brief : revue (tour 1, complet)
 
-Worktree : `C:\Users\Jean PERRIER\Portfolio\.claude\worktrees\chantier-0110-registre-4f4bc8`
+Worktree : `~\Portfolio\.claude\worktrees\chantier-0110-registre-4f4bc8`
 (travaille là, et nulle part ailleurs ; fichiers jetables sous
-`C:\Users\Jean PERRIER\AppData\Local\Temp\claude\s\822207622289\scratchpad\revue-0132`).
+`revue-0132`, dans le scratchpad de la session).
 Windows : PowerShell 7 ou Git Bash (dans Git Bash, les chemins `/c/…` ne
 marchent pas : passe par PowerShell), `node` 24, `npm` et `py` (Pillow) dans
-le PATH ; `PLAYWRIGHT_BROWSERS_PATH` = `C:\Users\Jean PERRIER\.local\share\ms-playwright`
+le PATH ; `PLAYWRIGHT_BROWSERS_PATH` = `~\.local\share\ms-playwright`
 pour tout test navigateur. Interdits : `git stash`, `checkout`, `reset`,
 `commit`, `push`, `npm install` ou `npm ci`, toute modification durable
 d'un fichier suivi par git ou de `node_modules`. Une cassure se fait dans le

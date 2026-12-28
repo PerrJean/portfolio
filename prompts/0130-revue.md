@@ -1,8 +1,8 @@
 # 0130 — Brief : revue (tour 1, complet)
 
-Worktree : `C:\Users\Jean PERRIER\Portfolio\.claude\worktrees\chantier-0110-registre-4f4bc8`
+Worktree : `~\Portfolio\.claude\worktrees\chantier-0110-registre-4f4bc8`
 (travaille là, et nulle part ailleurs ; fichiers jetables sous
-`C:\Users\Jean PERRIER\AppData\Local\Temp\claude\s\703369675999\scratchpad\revue-0130`).
+`revue-0130`, dans le scratchpad de la session).
 Windows : PowerShell 7 ou Git Bash, `node` 24, `npm`, `uv` et `gh` dans le
 PATH. Interdits : `git stash`, `checkout`, `reset`, `commit`, `push`,
 `npm install` ou `npm ci` dans le worktree, `npx playwright install`, toute
@@ -32,7 +32,7 @@ ce diff contre la fiche.
    `tests/*-navigateur.test.mjs` ? Le verrou porte-t-il bien
    `playwright` et `playwright-core` 1.66.1 ? Le récit de l'ancien Chromium
    supprimé par playwright est-il cohérent (fichiers `.links` sous
-   `C:\Users\Jean PERRIER\.local\share\ms-playwright` et
+   `~\.local\share\ms-playwright` et
    `%LOCALAPPDATA%\ms-playwright`, en lecture) ?
 3. #27 : notes de version de 0.5.0 et 0.5.1 ; notre usage dans
    `astro.config.mjs` et `src/components/schemas/rehype-schemas.mjs`
