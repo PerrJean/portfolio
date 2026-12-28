@@ -2,7 +2,7 @@
 
 | nature | etape | statut | cout_estime | cout_reel | modele |
 |---|---|---|---|---|---|
-| `chantier` | `outil` | `en cours` | 500 | | `claude-opus-5-5` |
+| `chantier` | `outil` | `clos 2026-12-28` | 500 | 403 | `claude-opus-5-5` |
 
 **Origine** : les suites techniques des fiches closes le 2026-12-28,
 regroupées par Jean dans un seul chantier (transmis par la session maître) :
@@ -330,301 +330,54 @@ variable (`police(GRAS)`) non relevées par `police.test.mjs`.
 |---|---|---|---|---|---|
 | 1 | PASSE SOUS RÉSERVE | complet, sur `619d152` | 0 | 1 (`uses:` entre guillemets) | 0 |
 
+`npm run verifier` après la réserve : `VERT -- build 7 s, tests 81 s, check 21 s, total 109 s`, `ℹ tests 396`, `ℹ pass 396`.
 
-> portfolio@0.1.0 verifier
-> node ops/verifier.mjs
+## Clôture
 
-verifier : build dans .dist-verifier
-verifier : 30 fichiers de tests
-✔ accessibilité : / a un seul <h1>, un lien d'évitement et id="contenu" (15.4526ms)
-✔ accessibilité : /en/ a un seul <h1>, un lien d'évitement et id="contenu" (8.6441ms)
-✔ accessibilité : /projets/uservoice/ a un seul <h1>, un lien d'évitement et id="contenu" (2.7275ms)
-✔ accessibilité : /en/projects/uservoice/ a un seul <h1>, un lien d'évitement et id="contenu" (4.4243ms)
-✔ accessibilité : /projets/analyse-nps/ a un seul <h1>, un lien d'évitement et id="contenu" (3.8296ms)
-✔ accessibilité : /en/projects/nps-analysis/ a un seul <h1>, un lien d'évitement et id="contenu" (5.001ms)
-✔ accessibilité : /projets/audit-contenu/ a un seul <h1>, un lien d'évitement et id="contenu" (3.9906ms)
-✔ accessibilité : /en/projects/content-audit/ a un seul <h1>, un lien d'évitement et id="contenu" (4.9511ms)
-✔ accessibilité : /projets/matrice-competences/ a un seul <h1>, un lien d'évitement et id="contenu" (2.7045ms)
-✔ accessibilité : /en/projects/skills-matrix/ a un seul <h1>, un lien d'évitement et id="contenu" (7.9328ms)
-✔ accessibilité : /projets/fusion-plateformes/ a un seul <h1>, un lien d'évitement et id="contenu" (3.6053ms)
-✔ accessibilité : /en/projects/platform-merger/ a un seul <h1>, un lien d'évitement et id="contenu" (7.059ms)
-✔ accessibilité : /projets/mises-en-situation/ a un seul <h1>, un lien d'évitement et id="contenu" (8.6378ms)
-✔ accessibilité : /en/projects/speaking-practice/ a un seul <h1>, un lien d'évitement et id="contenu" (3.3435ms)
-✔ accessibilité : /projets/tableau-de-bord-client/ a un seul <h1>, un lien d'évitement et id="contenu" (6.8769ms)
-✔ accessibilité : /en/projects/client-dashboard/ a un seul <h1>, un lien d'évitement et id="contenu" (6.937ms)
-✔ accessibilité : /a-propos/ a un seul <h1>, un lien d'évitement et id="contenu" (1.9996ms)
-✔ accessibilité : /en/about/ a un seul <h1>, un lien d'évitement et id="contenu" (2.4427ms)
-✔ accessibilité : /mon-metier/ a un seul <h1>, un lien d'évitement et id="contenu" (2.5829ms)
-✔ accessibilité : /en/my-job/ a un seul <h1>, un lien d'évitement et id="contenu" (1.8656ms)
-✔ accessibilité : chaque <img> a un attribut alt (50.3646ms)
-✔ accroche : le <h1> de / est « Je concentre l’effort là où il rapporte le plus. » (20.3474ms)
-✔ accroche : l'ancienne phrase (« je pose des hypothèses ») n'apparaît plus sur / (3.5186ms)
-✔ accroche : /a-propos/ porte la méthode, avant « J’utilise l’IA », dans le même paragraphe (4.1333ms)
-✔ accroche : l'ancienne méthode (« je construis là où ça compte ») n'apparaît plus sur /a-propos/ (1.5131ms)
-✔ accroche : le <h1> de /en/ est « I focus my effort where it pays off most. » (17.3018ms)
-✔ accroche : l'ancienne phrase (« I form hypotheses ») n'apparaît plus sur /en/ (3.5361ms)
-✔ accroche : /en/about/ porte la méthode, avant « I use AI when it meets a specific need », dans le même paragraphe (7.8423ms)
-✔ accroche : l'ancienne méthode (« I build where it counts ») n'apparaît plus sur /en/about/ (5.0275ms)
-✔ accroche : dans le <h1> de /, « là » et « où » sont liés par une espace insécable (15.1933ms)
-✔ accroche : sur chaque page, og:image:alt porte la nouvelle phrase de sa langue, pas l’ancienne (45.8837ms)
-✔ animations : tout @keyframes s'accompagne de @media (prefers-reduced-motion: reduce) (89.8833ms)
-✔ brouillons : aucune page construite ne contient de commentaire de figure ni de note de rédaction (36.2092ms)
-✔ confidentialité (C1–C4) : verifier_confidentialite.py accepte tout dist/ (hors labo/) (1549.8462ms)
-✔ contrastes : la formule WCAG donne les valeurs de référence (4.4302ms)
-✔ contrastes : --encre sur --ivoire ≥ 4.5:1 (texte courant) (5.5006ms)
-✔ contrastes : --orange sur --ivoire ≥ 4.5:1 (texte courant) (0.8742ms)
-✔ contrastes : --texte-sur-orange sur --orange ≥ 4.5:1 (texte courant) (0.8307ms)
-✔ contrastes : --ardoise sur --ivoire ≥ 3:1 (grand texte seulement) (0.7832ms)
-✔ contrastes : --encre sur --sable ≥ 4.5:1 (texte courant, sur la bande) (0.7821ms)
-✔ contrastes : --orange sur --sable ≥ 4.5:1 (texte courant, sur la bande) (2.3105ms)
-✔ contrastes : --ardoise sur --sable ≥ 3:1 (grand texte seulement, sur la bande) (1.9317ms)
-✔ contrastes : --ivoire sur --encre ≥ 4.5:1 (texte du pied de page) (2.6866ms)
-✔ jetons : chaque couleur est en hexadécimal et commentée sur sa ligne, celles du relief comprises (3.8004ms)
-✔ le compte et le dépôt se lisent dans le remote (6.5536ms)
-✔ rien d'ouvert : aucune ligne (2.2518ms)
-✔ alertes et PR : gravités, paquets, lien vers les alertes (0.8447ms)
-✔ PR seules : lien vers les PR de Dependabot (0.5367ms)
-✔ au-delà de cinq paquets, la liste s'arrête (5.0407ms)
-✔ gabarits : aucune page construite ne garde de reste de rédaction dans son texte visible (46.233ms)
-▶ infobulles dans un navigateur
-  ✖ infobulles (navigateur) : site, 375 × 812
-  ✖ infobulles (navigateur) : site, 768 × 1024
-  ✖ infobulles (navigateur) : site, 1280 × 800
-  ✖ infobulles (navigateur) : site, 1280 × 800 sombre
-  ✖ infobulles (navigateur) : présentations, 1280 × 720
-  ✖ infobulles (navigateur) : présentations, 1600 × 900
-  ✖ infobulles (navigateur) : présentations, 1280 × 720 sombre
-✖ infobulles dans un navigateur (55.6482ms)
-✔ infobulles : le lexique se lit (douze termes, des définitions sans point final, les variantes EN citées) (3.342ms)
-✔ infobulles : /projets/uservoice/ porte une bulle pour Product Designer, sur la première occurrence (17.1663ms)
-✔ infobulles : /projets/uservoice/, le texte de chaque bulle est la définition du lexique (fr), le point final à part (4.218ms)
-✔ infobulles : /projets/uservoice/, le mot de chaque bouton est celui du texte source (casse et pluriel) (6.2611ms)
-✔ infobulles : /en/projects/uservoice/ porte une bulle pour Product Designer, sur la première occurrence (11.3201ms)
-✔ infobulles : /en/projects/uservoice/, le texte de chaque bulle est la définition du lexique (en), le point final à part (2.6265ms)
-✔ infobulles : /en/projects/uservoice/, le mot de chaque bouton est celui du texte source (casse et pluriel) (3.0016ms)
-✔ infobulles : /projets/audit-contenu/ porte une bulle pour churn, learning designer, sur la première occurrence (7.6991ms)
-✔ infobulles : /projets/audit-contenu/, le texte de chaque bulle est la définition du lexique (fr), le point final à part (3.3858ms)
-✔ infobulles : /projets/audit-contenu/, le mot de chaque bouton est celui du texte source (casse et pluriel) (5.2211ms)
-✔ infobulles : /en/projects/content-audit/ porte une bulle pour churn, learning designer, sur la première occurrence (7.5525ms)
-✔ infobulles : /en/projects/content-audit/, le texte de chaque bulle est la définition du lexique (en), le point final à part (3.1922ms)
-✔ infobulles : /en/projects/content-audit/, le mot de chaque bouton est celui du texte source (casse et pluriel) (2.5331ms)
-✔ infobulles : /projets/matrice-competences/ porte une bulle pour backlog, user stories, epics, grooming, delivery, Product Designer, sur la première occurrence (5.2508ms)
-✔ infobulles : /projets/matrice-competences/, le texte de chaque bulle est la définition du lexique (fr), le point final à part (3.8685ms)
-✔ infobulles : /projets/matrice-competences/, le mot de chaque bouton est celui du texte source (casse et pluriel) (8.0386ms)
-✔ infobulles : /en/projects/skills-matrix/ porte une bulle pour backlog, user stories, epics, grooming, delivery, Product Designer, sur la première occurrence (5.2523ms)
-✔ infobulles : /en/projects/skills-matrix/, le texte de chaque bulle est la définition du lexique (en), le point final à part (3.1921ms)
-✔ infobulles : /en/projects/skills-matrix/, le mot de chaque bouton est celui du texte source (casse et pluriel) (3.4078ms)
-✔ infobulles : /projets/fusion-plateformes/ porte une bulle pour learning designer, Product Designer, lead développeur, sur la première occurrence (5.3279ms)
-✔ infobulles : /projets/fusion-plateformes/, le texte de chaque bulle est la définition du lexique (fr), le point final à part (3.1772ms)
-✔ infobulles : /projets/fusion-plateformes/, le mot de chaque bouton est celui du texte source (casse et pluriel) (6.5423ms)
-✔ infobulles : /en/projects/platform-merger/ porte une bulle pour learning designer, Product Designer, lead developer, sur la première occurrence (6.7747ms)
-✔ infobulles : /en/projects/platform-merger/, le texte de chaque bulle est la définition du lexique (en), le point final à part (3.1347ms)
-✔ infobulles : /en/projects/platform-merger/, le mot de chaque bouton est celui du texte source (casse et pluriel) (4.3397ms)
-✔ infobulles : /projets/mises-en-situation/ porte une bulle pour discovery, Design Sprint, learning designer, Product Designer, sur la première occurrence (9.8406ms)
-✔ infobulles : /projets/mises-en-situation/, le texte de chaque bulle est la définition du lexique (fr), le point final à part (5.3542ms)
-✔ infobulles : /projets/mises-en-situation/, le mot de chaque bouton est celui du texte source (casse et pluriel) (6.2158ms)
-✔ infobulles : /en/projects/speaking-practice/ porte une bulle pour discovery, Design Sprint, learning designer, Product Designer, sur la première occurrence (10.887ms)
-✔ infobulles : /en/projects/speaking-practice/, le texte de chaque bulle est la définition du lexique (en), le point final à part (3.0824ms)
-✔ infobulles : /en/projects/speaking-practice/, le mot de chaque bouton est celui du texte source (casse et pluriel) (3.6309ms)
-✔ infobulles : /projets/tableau-de-bord-client/ porte une bulle pour discovery, Product Designer, sur la première occurrence (4.8486ms)
-✔ infobulles : /projets/tableau-de-bord-client/, le texte de chaque bulle est la définition du lexique (fr), le point final à part (3.7808ms)
-✔ infobulles : /projets/tableau-de-bord-client/, le mot de chaque bouton est celui du texte source (casse et pluriel) (3.1235ms)
-✔ infobulles : /en/projects/client-dashboard/ porte une bulle pour discovery, Product Designer, sur la première occurrence (5.1046ms)
-✔ infobulles : /en/projects/client-dashboard/, le texte de chaque bulle est la définition du lexique (en), le point final à part (3.4028ms)
-✔ infobulles : /en/projects/client-dashboard/, le mot de chaque bouton est celui du texte source (casse et pluriel) (3.9148ms)
-✔ infobulles : /a-propos/ porte une bulle pour Product Designer, scale-up SaaS B2B, sur la première occurrence (3.7647ms)
-✔ infobulles : /a-propos/, le texte de chaque bulle est la définition du lexique (fr), le point final à part (2.4218ms)
-✔ infobulles : /a-propos/, le mot de chaque bouton est celui du texte source (casse et pluriel) (2.7657ms)
-✔ infobulles : /en/about/ porte une bulle pour Product Designer, B2B SaaS scale-up, sur la première occurrence (3.7767ms)
-✔ infobulles : /en/about/, le texte de chaque bulle est la définition du lexique (en), le point final à part (1.7902ms)
-✔ infobulles : /en/about/, le mot de chaque bouton est celui du texte source (casse et pluriel) (3.2152ms)
-✔ infobulles : /mon-metier/ porte une bulle pour discovery, learning designer, Product Designer, sur la première occurrence (3.9496ms)
-✔ infobulles : /mon-metier/, le texte de chaque bulle est la définition du lexique (fr), le point final à part (2.5215ms)
-✔ infobulles : /mon-metier/, le mot de chaque bouton est celui du texte source (casse et pluriel) (2.1133ms)
-✔ infobulles : /en/my-job/ porte une bulle pour discovery, learning designer, Product Designer, lead developer, sur la première occurrence (2.3876ms)
-✔ infobulles : /en/my-job/, le texte de chaque bulle est la définition du lexique (en), le point final à part (1.6574ms)
-✔ infobulles : /en/my-job/, le mot de chaque bouton est celui du texte source (casse et pluriel) (3.625ms)
-✔ infobulles : aucune bulle sur /, /en/, /projets/analyse-nps/, /en/projects/nps-analysis/, /404.html (58.4039ms)
-✔ infobulles : /, chaque bouton .terme est relié à sa bulle, qui le suit immédiatement (10.7896ms)
-✔ infobulles : /, les ids infobulle-* sont uniques (24.3631ms)
-✔ infobulles : /, aucun bouton .terme dans <head>, un titre, un lien, un <summary>, une figure ni un attribut (20.5964ms)
-✔ infobulles : /en/, chaque bouton .terme est relié à sa bulle, qui le suit immédiatement (12.6967ms)
-✔ infobulles : /en/, les ids infobulle-* sont uniques (10.7505ms)
-✔ infobulles : /en/, aucun bouton .terme dans <head>, un titre, un lien, un <summary>, une figure ni un attribut (12.2515ms)
-✔ infobulles : /projets/uservoice/, chaque bouton .terme est relié à sa bulle, qui le suit immédiatement (3.3187ms)
-✔ infobulles : /projets/uservoice/, les ids infobulle-* sont uniques (4.5495ms)
-✔ infobulles : /projets/uservoice/, aucun bouton .terme dans <head>, un titre, un lien, un <summary>, une figure ni un attribut (5.8502ms)
-✔ infobulles : /en/projects/uservoice/, chaque bouton .terme est relié à sa bulle, qui le suit immédiatement (3.88ms)
-✔ infobulles : /en/projects/uservoice/, les ids infobulle-* sont uniques (3.1182ms)
-✔ infobulles : /en/projects/uservoice/, aucun bouton .terme dans <head>, un titre, un lien, un <summary>, une figure ni un attribut (3.2926ms)
-✔ infobulles : /projets/analyse-nps/, chaque bouton .terme est relié à sa bulle, qui le suit immédiatement (4.4646ms)
-✔ infobulles : /projets/analyse-nps/, les ids infobulle-* sont uniques (3.4255ms)
-✔ infobulles : /projets/analyse-nps/, aucun bouton .terme dans <head>, un titre, un lien, un <summary>, une figure ni un attribut (11.3652ms)
-✔ infobulles : /en/projects/nps-analysis/, chaque bouton .terme est relié à sa bulle, qui le suit immédiatement (6.6603ms)
-✔ infobulles : /en/projects/nps-analysis/, les ids infobulle-* sont uniques (2.3369ms)
-✔ infobulles : /en/projects/nps-analysis/, aucun bouton .terme dans <head>, un titre, un lien, un <summary>, une figure ni un attribut (4.1747ms)
-✔ infobulles : /projets/audit-contenu/, chaque bouton .terme est relié à sa bulle, qui le suit immédiatement (7.0475ms)
-✔ infobulles : /projets/audit-contenu/, les ids infobulle-* sont uniques (3.5029ms)
-✔ infobulles : /projets/audit-contenu/, aucun bouton .terme dans <head>, un titre, un lien, un <summary>, une figure ni un attribut (6.4017ms)
-✔ infobulles : /en/projects/content-audit/, chaque bouton .terme est relié à sa bulle, qui le suit immédiatement (6.4386ms)
-✔ infobulles : /en/projects/content-audit/, les ids infobulle-* sont uniques (10.7763ms)
-✔ infobulles : /en/projects/content-audit/, aucun bouton .terme dans <head>, un titre, un lien, un <summary>, une figure ni un attribut (6.8276ms)
-✔ infobulles : /projets/matrice-competences/, chaque bouton .terme est relié à sa bulle, qui le suit immédiatement (7.9598ms)
-✔ infobulles : /projets/matrice-competences/, les ids infobulle-* sont uniques (2.9485ms)
-✔ infobulles : /projets/matrice-competences/, aucun bouton .terme dans <head>, un titre, un lien, un <summary>, une figure ni un attribut (7.8252ms)
-✔ infobulles : /en/projects/skills-matrix/, chaque bouton .terme est relié à sa bulle, qui le suit immédiatement (4.3874ms)
-✔ infobulles : /en/projects/skills-matrix/, les ids infobulle-* sont uniques (2.5244ms)
-✔ infobulles : /en/projects/skills-matrix/, aucun bouton .terme dans <head>, un titre, un lien, un <summary>, une figure ni un attribut (8.554ms)
-✔ infobulles : /projets/fusion-plateformes/, chaque bouton .terme est relié à sa bulle, qui le suit immédiatement (4.4195ms)
-✔ infobulles : /projets/fusion-plateformes/, les ids infobulle-* sont uniques (2.3407ms)
-✔ infobulles : /projets/fusion-plateformes/, aucun bouton .terme dans <head>, un titre, un lien, un <summary>, une figure ni un attribut (3.361ms)
-✔ infobulles : /en/projects/platform-merger/, chaque bouton .terme est relié à sa bulle, qui le suit immédiatement (3.6448ms)
-✔ infobulles : /en/projects/platform-merger/, les ids infobulle-* sont uniques (4.4219ms)
-✔ infobulles : /en/projects/platform-merger/, aucun bouton .terme dans <head>, un titre, un lien, un <summary>, une figure ni un attribut (3.164ms)
-✔ infobulles : /projets/mises-en-situation/, chaque bouton .terme est relié à sa bulle, qui le suit immédiatement (7.125ms)
-✔ infobulles : /projets/mises-en-situation/, les ids infobulle-* sont uniques (3.2336ms)
-✔ infobulles : /projets/mises-en-situation/, aucun bouton .terme dans <head>, un titre, un lien, un <summary>, une figure ni un attribut (3.6923ms)
-✔ infobulles : /en/projects/speaking-practice/, chaque bouton .terme est relié à sa bulle, qui le suit immédiatement (5.222ms)
-✔ infobulles : /en/projects/speaking-practice/, les ids infobulle-* sont uniques (2.3904ms)
-✔ infobulles : /en/projects/speaking-practice/, aucun bouton .terme dans <head>, un titre, un lien, un <summary>, une figure ni un attribut (4.9461ms)
-✔ infobulles : /projets/tableau-de-bord-client/, chaque bouton .terme est relié à sa bulle, qui le suit immédiatement (3.889ms)
-✔ infobulles : /projets/tableau-de-bord-client/, les ids infobulle-* sont uniques (2.3721ms)
-✔ infobulles : /projets/tableau-de-bord-client/, aucun bouton .terme dans <head>, un titre, un lien, un <summary>, une figure ni un attribut (5.0191ms)
-✔ infobulles : /en/projects/client-dashboard/, chaque bouton .terme est relié à sa bulle, qui le suit immédiatement (5.31ms)
-✔ infobulles : /en/projects/client-dashboard/, les ids infobulle-* sont uniques (3.9113ms)
-✔ infobulles : /en/projects/client-dashboard/, aucun bouton .terme dans <head>, un titre, un lien, un <summary>, une figure ni un attribut (4.5418ms)
-✔ infobulles : /a-propos/, chaque bouton .terme est relié à sa bulle, qui le suit immédiatement (2.7042ms)
-✔ infobulles : /a-propos/, les ids infobulle-* sont uniques (1.2085ms)
-✔ infobulles : /a-propos/, aucun bouton .terme dans <head>, un titre, un lien, un <summary>, une figure ni un attribut (2.486ms)
-✔ infobulles : /en/about/, chaque bouton .terme est relié à sa bulle, qui le suit immédiatement (1.9736ms)
-✔ infobulles : /en/about/, les ids infobulle-* sont uniques (1.4888ms)
-✔ infobulles : /en/about/, aucun bouton .terme dans <head>, un titre, un lien, un <summary>, une figure ni un attribut (2.8755ms)
-✔ infobulles : /mon-metier/, chaque bouton .terme est relié à sa bulle, qui le suit immédiatement (1.7254ms)
-✔ infobulles : /mon-metier/, les ids infobulle-* sont uniques (2.8287ms)
-✔ infobulles : /mon-metier/, aucun bouton .terme dans <head>, un titre, un lien, un <summary>, une figure ni un attribut (1.7793ms)
-✔ infobulles : /en/my-job/, chaque bouton .terme est relié à sa bulle, qui le suit immédiatement (4.4767ms)
-✔ infobulles : /en/my-job/, les ids infobulle-* sont uniques (1.185ms)
-✔ infobulles : /en/my-job/, aucun bouton .terme dans <head>, un titre, un lien, un <summary>, une figure ni un attribut (2.0756ms)
-✔ infobulles : /404.html, chaque bouton .terme est relié à sa bulle, qui le suit immédiatement (2.5527ms)
-✔ infobulles : /404.html, les ids infobulle-* sont uniques (1.6627ms)
-✔ infobulles : /404.html, aucun bouton .terme dans <head>, un titre, un lien, un <summary>, une figure ni un attribut (3.9824ms)
-✔ infobulles : /projets/mises-en-situation/ n'explique plus le Design Sprint entre parenthèses (la bulle le fait) (6.6989ms)
-✔ infobulles : /en/projects/speaking-practice/ n'explique plus le Design Sprint entre parenthèses (la bulle le fait) (5.5655ms)
-✔ infobulles : le CSS construit porte .terme, .infobulle et les replis (sans popover, ancrage CSS) (25.1588ms)
-✔ infobulles : aucun <script> n'est ajouté par les bulles (33.8554ms)
-✔ infobulles : rien de labo/infobulles dans le site construit (33.238ms)
-✔ jumelles (C7) : / existe, est en lang="fr" et bascule vers /en/ (13.9687ms)
-✔ jumelles (C7) : /en/ existe, est en lang="en" et bascule vers / (6.1746ms)
-✔ jumelles (C7) : /projets/uservoice/ existe, est en lang="fr" et bascule vers /en/projects/uservoice/ (1.6013ms)
-✔ jumelles (C7) : /en/projects/uservoice/ existe, est en lang="en" et bascule vers /projets/uservoice/ (3.519ms)
-✔ jumelles (C7) : /projets/analyse-nps/ existe, est en lang="fr" et bascule vers /en/projects/nps-analysis/ (3.5254ms)
-✔ jumelles (C7) : /en/projects/nps-analysis/ existe, est en lang="en" et bascule vers /projets/analyse-nps/ (6.0286ms)
-✔ jumelles (C7) : /projets/audit-contenu/ existe, est en lang="fr" et bascule vers /en/projects/content-audit/ (2.983ms)
-✔ jumelles (C7) : /en/projects/content-audit/ existe, est en lang="en" et bascule vers /projets/audit-contenu/ (3.6211ms)
-✔ jumelles (C7) : /projets/matrice-competences/ existe, est en lang="fr" et bascule vers /en/projects/skills-matrix/ (2.3958ms)
-✔ jumelles (C7) : /en/projects/skills-matrix/ existe, est en lang="en" et bascule vers /projets/matrice-competences/ (4.031ms)
-✔ jumelles (C7) : /projets/fusion-plateformes/ existe, est en lang="fr" et bascule vers /en/projects/platform-merger/ (2.8571ms)
-✔ jumelles (C7) : /en/projects/platform-merger/ existe, est en lang="en" et bascule vers /projets/fusion-plateformes/ (1.6232ms)
-✔ jumelles (C7) : /projets/mises-en-situation/ existe, est en lang="fr" et bascule vers /en/projects/speaking-practice/ (2.4704ms)
-✔ jumelles (C7) : /en/projects/speaking-practice/ existe, est en lang="en" et bascule vers /projets/mises-en-situation/ (3.7873ms)
-✔ jumelles (C7) : /projets/tableau-de-bord-client/ existe, est en lang="fr" et bascule vers /en/projects/client-dashboard/ (2.8412ms)
-✔ jumelles (C7) : /en/projects/client-dashboard/ existe, est en lang="en" et bascule vers /projets/tableau-de-bord-client/ (3.2912ms)
-✔ jumelles (C7) : /a-propos/ existe, est en lang="fr" et bascule vers /en/about/ (1.3185ms)
-✔ jumelles (C7) : /en/about/ existe, est en lang="en" et bascule vers /a-propos/ (3.0804ms)
-✔ jumelles (C7) : /mon-metier/ existe, est en lang="fr" et bascule vers /en/my-job/ (2.0627ms)
-✔ jumelles (C7) : /en/my-job/ existe, est en lang="en" et bascule vers /mon-metier/ (2.7032ms)
-✔ liens internes : chaque <a href="/…"> mène à un fichier de dist/ (89.4532ms)
-▶ menu dans un navigateur
-  ✖ menu (navigateur) : 375 × 812, fermé sans débordement, ouvert avec les trois entrées dans l’ordre
-  ✖ menu (navigateur) : 1280 × 800, les trois entrées sur une ligne, dans l’ordre
-✖ menu dans un navigateur (71.8292ms)
-✔ menu : les pages lues couvrent toutes les jumelles (le test ne passe pas à vide) (23.9052ms)
-✔ menu : sur chaque page, trois entrées dans l’ordre, chacune vers la page de la langue de la page (133.0924ms)
-✔ menu : la page active porte aria-current sur son entrée, et elle seule (107.2467ms)
-✔ mon métier : /mon-metier/ est construite, en lang="fr", et répond à sa jumelle /en/my-job/ (6.6425ms)
-✔ mon métier : /mon-metier/ figure au plan du site (23.1856ms)
-✔ mon métier : l'accueil / porte, juste après le sous-titre, la ligne-lien « Mon métier et mes points forts, en clair (2 min) » vers /mon-metier/ (19.4711ms)
-✔ mon métier : /mon-metier/ a un h1 « Mon métier en clair » et quatre h2, dans l'ordre (2.6446ms)
-✔ mon métier : /mon-metier/ renvoie vers les quatre projets et « À propos » de sa langue, et chaque lien du texte mène à une page construite (3.3876ms)
-✔ mon métier : /mon-metier/ porte la bulle « discovery », avec sa définition (fr) (3.9562ms)
-✔ mon métier : /en/my-job/ est construite, en lang="en", et répond à sa jumelle /mon-metier/ (4.0525ms)
-✔ mon métier : /en/my-job/ figure au plan du site (18.3718ms)
-✔ mon métier : l'accueil /en/ porte, juste après le sous-titre, la ligne-lien « My job and my strengths, in plain English (2 min) » vers /en/my-job/ (12.7021ms)
-✔ mon métier : /en/my-job/ a un h1 « My job in plain English » et quatre h2, dans l'ordre (1.963ms)
-✔ mon métier : /en/my-job/ renvoie vers les quatre projets et « À propos » de sa langue, et chaque lien du texte mène à une page construite (2.6016ms)
-✔ mon métier : /en/my-job/ porte la bulle « discovery », avec sa définition (en) (2.7239ms)
-✔ la lecture des imports voit un chargement de tests/ sous toutes ses formes (4.3441ms)
-✔ aucun module d'ops/ ne charge un fichier de tests/ (41.1863ms)
-✔ aucun fichier suivi ne dépasse 800 lignes (1.9318ms)
-✔ chaque exception nommée est encore justifiée (0.6793ms)
-✔ la lecture des appels voit police(…) et avecPolicesTtf([…]) (3.5685ms)
-✔ chaque graisse que lisent les scripts d'images a son WOFF 1 dans node_modules (33.005ms)
-✔ produits : aucun fichier produit jetable n’est suivi par git (110.4744ms)
-✔ produits : .gitignore écarte les fichiers produits jetables (110.173ms)
-✔ accueil : / présente les sept projets dans l'ordre, une flèche entre UserVoice et l'analyse du NPS, une entre l'analyse et Audit contenu ; le trio du récit porte 03, 04, 05 et leurs deux flèches, la Matrice (06) et le Tableau de bord client (07) viennent à part juste dessous, sans flèche (39.4371ms)
-✔ projet suivant : chaque page projet en FR renvoie à la suivante de l'accueil, en boucle (12.2371ms)
-✔ accueil : /en/ présente les sept projets dans l'ordre, une flèche entre UserVoice et l'analyse du NPS, une entre l'analyse et Audit contenu ; le trio du récit porte 03, 04, 05 et leurs deux flèches, la Matrice (06) et le Tableau de bord client (07) viennent à part juste dessous, sans flèche (30.0795ms)
-✔ projet suivant : chaque page projet en EN renvoie à la suivante de l'accueil, en boucle (13.3834ms)
-✔ fusion : /projets/fusion-plateformes/ a trois figure picture, source large, img à alt non vide hors lien, SVG présents (3.7335ms)
-✔ fusion : /en/projects/platform-merger/ a trois figure picture, source large, img à alt non vide hors lien, SVG présents (7.2003ms)
-✔ deploy.yml : le workflow ne donne que « contents: read » (5.2288ms)
-✔ deploy.yml : seul le job publier reçoit des droits, et il attend tester (3.298ms)
-✔ .github/workflows/deploy.yml : les secrets des listes ne servent que dans l'étape des listes (4.0937ms)
-✔ .github/workflows/tests.yml : les secrets des listes ne servent que dans l'étape des listes (1.0662ms)
-✔ .github/workflows/deploy.yml : les listes arrivent après l'installation, juste avant verifier (3.1675ms)
-✔ .github/workflows/tests.yml : les listes arrivent après l'installation, juste avant verifier (0.7712ms)
-✔ .github/workflows/deploy.yml : aucun cache npm (2.2657ms)
-✔ .github/workflows/tests.yml : aucun cache npm (2.3958ms)
-✔ le registre a des fiches, toutes nommées NNNN-titre.md (3.5726ms)
-✔ chaque fiche du registre écrit un statut permis (179.7836ms)
-✔ enTete : espaces dans les accents graves retirées, ligne de valeurs courte lue vide (0.8766ms)
-✔ enTete : colonnes par leur nom, accents graves et espaces bordantes retirés (0.2998ms)
-✔ enTete : un tableau dans un bloc de code ne compte pas (4.7473ms)
-✔ enTete : ```sh ou ``` dans un bloc ``` ou ```` ne le ferment pas (registre/0133) (0.3929ms)
-✔ enTete : pas de tableau, refus nommé (1.3564ms)
-✔ enTete : en-tête sans ligne de valeurs, refus nommé (0.3081ms)
-✔ coût : une fiche sans tableau est sans objet (0.2789ms)
-✔ coût : une fiche qui n'est pas un chantier clos est sans objet (0.5632ms)
-✔ coût : colonnes lues par leur nom, quel que soit l'ordre (4.727ms)
-✔ coût : un tableau dans un bloc de code ne compte pas (1.078ms)
-✔ coût : accents graves et espaces autour de la valeur retirés (0.4085ms)
-✔ coût : chantier clos avec cout_reel vide, refusé (0.272ms)
-✔ coût : CRLF, même verdict (0.3339ms)
-✔ coût : chantier clos sans colonne cout_reel, refusé (0.224ms)
-✔ coût : milliers à l'espace, insécable ou fine insécable, admis (0.5915ms)
-✔ coût : décimal, zéro, texte ajouté, mauvais groupes : pas un nombre (0.775ms)
-✔ exceptions : 28 entrées, chacune avec sa source (0.2675ms)
-✔ garde des exceptions : fiche absente, ouverte, autre nature ou chiffrée : caduque (5.0502ms)
-✔ contrôle du coût : seul un chantier clos chiffré, ou en exception, passe (0.69ms)
-✔ contrôle du registre : exception caduque et coût manquant, chacun signalé (0.5345ms)
-✔ chaque chantier clos du registre a un coût réel chiffré, sauf les exceptions nommées (73.5959ms)
-✔ masse : coutDe rend le verdict de la famille sur 500 fiches tirées (18.1008ms)
-✔ bande : index.html, à 375 et 1440 px le trio est peint en sable de bord à bord par une image de bordure ; aucune règle ne vise un enfant du trio qui n'existe pas (61.2766ms)
-✔ bande : en/index.html, à 375 et 1440 px le trio est peint en sable de bord à bord par une image de bordure ; aucune règle ne vise un enfant du trio qui n'existe pas (50.1935ms)
-✔ garde-fou : aucun pseudo-élément de 100vw, la solution de la maquette écartée pour la bande (97.2785ms)
-✔ html et body, sur toutes les pages, à 375 et 1440 px : encre sous html (le rebond d'iOS prolonge le pied), ivoire sur body, aucun overflow-x (344.6802ms)
-✔ pied : 404.html, un pied sombre (encre, filet ambre de 4 px, marge au-dessus), texte et focus ivoire ; LinkedIn et la langue courante soulignés, l'autre langue au survol et au focus seulement (51.6966ms)
-✔ pied : a-propos/index.html, un pied sombre (encre, filet ambre de 4 px, marge au-dessus), texte et focus ivoire ; LinkedIn et la langue courante soulignés, l'autre langue au survol et au focus seulement (34.5137ms)
-✔ pied : en/about/index.html, un pied sombre (encre, filet ambre de 4 px, marge au-dessus), texte et focus ivoire ; LinkedIn et la langue courante soulignés, l'autre langue au survol et au focus seulement (20.3032ms)
-✔ pied : en/index.html, un pied sombre (encre, filet ambre de 4 px, marge au-dessus), texte et focus ivoire ; LinkedIn et la langue courante soulignés, l'autre langue au survol et au focus seulement (60.4177ms)
-✔ pied : en/my-job/index.html, un pied sombre (encre, filet ambre de 4 px, marge au-dessus), texte et focus ivoire ; LinkedIn et la langue courante soulignés, l'autre langue au survol et au focus seulement (21.9365ms)
-✔ pied : en/projects/client-dashboard/index.html, un pied sombre (encre, filet ambre de 4 px, marge au-dessus), texte et focus ivoire ; LinkedIn et la langue courante soulignés, l'autre langue au survol et au focus seulement (58.8841ms)
-✔ pied : en/projects/content-audit/index.html, un pied sombre (encre, filet ambre de 4 px, marge au-dessus), texte et focus ivoire ; LinkedIn et la langue courante soulignés, l'autre langue au survol et au focus seulement (46.5335ms)
-✔ pied : en/projects/nps-analysis/index.html, un pied sombre (encre, filet ambre de 4 px, marge au-dessus), texte et focus ivoire ; LinkedIn et la langue courante soulignés, l'autre langue au survol et au focus seulement (43.5646ms)
-✔ pied : en/projects/platform-merger/index.html, un pied sombre (encre, filet ambre de 4 px, marge au-dessus), texte et focus ivoire ; LinkedIn et la langue courante soulignés, l'autre langue au survol et au focus seulement (39.827ms)
-✔ pied : en/projects/skills-matrix/index.html, un pied sombre (encre, filet ambre de 4 px, marge au-dessus), texte et focus ivoire ; LinkedIn et la langue courante soulignés, l'autre langue au survol et au focus seulement (40.6458ms)
-✔ pied : en/projects/speaking-practice/index.html, un pied sombre (encre, filet ambre de 4 px, marge au-dessus), texte et focus ivoire ; LinkedIn et la langue courante soulignés, l'autre langue au survol et au focus seulement (31.7161ms)
-✔ pied : en/projects/uservoice/index.html, un pied sombre (encre, filet ambre de 4 px, marge au-dessus), texte et focus ivoire ; LinkedIn et la langue courante soulignés, l'autre langue au survol et au focus seulement (28.1913ms)
-✔ pied : index.html, un pied sombre (encre, filet ambre de 4 px, marge au-dessus), texte et focus ivoire ; LinkedIn et la langue courante soulignés, l'autre langue au survol et au focus seulement (34.8774ms)
-✔ pied : mon-metier/index.html, un pied sombre (encre, filet ambre de 4 px, marge au-dessus), texte et focus ivoire ; LinkedIn et la langue courante soulignés, l'autre langue au survol et au focus seulement (16.4394ms)
-✔ pied : projets/analyse-nps/index.html, un pied sombre (encre, filet ambre de 4 px, marge au-dessus), texte et focus ivoire ; LinkedIn et la langue courante soulignés, l'autre langue au survol et au focus seulement (27.798ms)
-✔ pied : projets/audit-contenu/index.html, un pied sombre (encre, filet ambre de 4 px, marge au-dessus), texte et focus ivoire ; LinkedIn et la langue courante soulignés, l'autre langue au survol et au focus seulement (30.1781ms)
-✔ pied : projets/fusion-plateformes/index.html, un pied sombre (encre, filet ambre de 4 px, marge au-dessus), texte et focus ivoire ; LinkedIn et la langue courante soulignés, l'autre langue au survol et au focus seulement (28.9852ms)
-✔ pied : projets/matrice-competences/index.html, un pied sombre (encre, filet ambre de 4 px, marge au-dessus), texte et focus ivoire ; LinkedIn et la langue courante soulignés, l'autre langue au survol et au focus seulement (29.2911ms)
-✔ pied : projets/mises-en-situation/index.html, un pied sombre (encre, filet ambre de 4 px, marge au-dessus), texte et focus ivoire ; LinkedIn et la langue courante soulignés, l'autre langue au survol et au focus seulement (33.82ms)
-✔ pied : projets/tableau-de-bord-client/index.html, un pied sombre (encre, filet ambre de 4 px, marge au-dessus), texte et focus ivoire ; LinkedIn et la langue courante soulignés, l'autre langue au survol et au focus seulement (30.5506ms)
-✔ pied : projets/uservoice/index.html, un pied sombre (encre, filet ambre de 4 px, marge au-dessus), texte et focus ivoire ; LinkedIn et la langue courante soulignés, l'autre langue au survol et au focus seulement (29.5694ms)
-✔ cartes : index.html, au survol et au focus une surface (sable sur l'ivoire, ivoire sur le sable) bordée d'un filet sans ombre, sans transition si le mouvement est réduit (48.2504ms)
-✔ cartes : index.html, aucune carte ne porte de filet ni de marge non compensée ; le filet du projet à part est sur le bloc, seulement sans bande (41.8562ms)
-✔ cartes : index.html, le focus garde un contour de 3 px en encre, décalé entre −(marge de la carte) et 0 ; le numéro est en ardoise, sans contour de lettre (70.2859ms)
-✔ sol : index.html, la bande sous la ligne de sol est coupée net à 87,5 
+**Coût réel : 403** (milliers de tokens, convention de registre/0111) :
+
+| rôle | estimé | réel |
+|---|---|---|
+| session | 300 | 257 (`get_usage` à la clôture : 256 632 tokens de contexte) |
+| revue | 200, deux tours | 146 (146 224 au harnais), un tour |
+| autres | 0 | 0 |
+| total | 500 | 403, écart ×0,81 |
+
+**Cause de l'écart** : un seul tour de revue au lieu des deux prévus (PASSE
+SOUS RÉSERVE au premier, réserve levée sans nouveau tour) ; la session reste
+sous son estimé malgré cinq points. Mesure partielle : la fusion, la CI de
+`main` et la fermeture de la PR, faites après ce relevé, n'y sont pas.
+
+**Écart médian, méthode session seule** : 0129 (×0,95), 0130 (×1,03), 0131
+(×0,46), 0133 (×0,81) : **×0,88** (quatre fiches de cette méthode).
+
+**Modèles** : `claude-opus-5-5` seul ; aucune remontée.
+
+**Mise en commun** : deux remplacements, chacun dans les fichiers du
+chantier, aucune copie restante : `ops/commun/site.mjs` (huit exports sortis
+de `tests/outils.mjs`, `git diff --stat 710a634 6fb7b1d` : 6 fichiers,
++162 −57, fiche et test compris) ; `horsBlocsDeCode` (deux copies de la
+règle de clôture, `git diff --stat 6fb7b1d a2fe2c9` : 3 fichiers, +36 −27).
+
+**Incidents d'écriture** (corrigés avant la clôture) : deux lignes de mesure
+écrites par `bash -c "printf …"` depuis PowerShell, dont le `` `n `` est devenu
+un saut de ligne (réserve de la revue) ; puis une ligne écrite par
+`bash -c 'printf "…\`npm run verifier\`…"'`, où bash a pris les accents graves
+pour une substitution de commande : il a relancé `npm run verifier` et collé
+sa sortie dans la fiche (commit `9438fc8`), coupée au commit suivant. Les
+lignes de la fiche s'écrivent désormais par un script Python.
+
+## Reste
+
+- `outillage` à 627 lignes sur 800 (78 %, alerte à 640) et `tests` à 5 530
+  sur 7 200 (76 %, alerte à 5 760) : le prochain chantier qui y ajoute
+  franchira l'alerte et arbitrera leurs refactos (skill architecte).
+- Remarques non bloquantes de la revue : le test du cache ne voit pas
+  `with: { cache: npm }` en ligne ; `outillage-sans-tests` ne lit ni
+  `require()` ni `import(new URL(…))` (aucun `.cjs` dans `ops/`) ;
+  `police.test.mjs` ne relève pas une graisse passée par variable
+  (`police(GRAS)`).
+- Après la fusion, à relever par la vague suivante : le journal du job
+  `tester` de `deploy.yml` sans « Cache hit » ni « Cache saved » ; la
+  fermeture de la PR #28, avec un commentaire qui renvoie au commit de fusion
+  et à cette fiche.
