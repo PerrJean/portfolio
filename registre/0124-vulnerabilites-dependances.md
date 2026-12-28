@@ -94,3 +94,22 @@ total 75 s).
   hors du contrat de svgo), ou marquer les 9 alertes « code non utilisé »
   dans Dependabot. Sinon elles se fermeront seules quand svgo et Astro
   monteront leurs dépendances.
+
+## Suite, tranchée par Jean (2026-12-28, discussion maître)
+
+- **Alertes** : « Clôturer, motif écrit ». Les 9 alertes sont fermées sur
+  GitHub avec le motif « code non utilisé » et une phrase qui renvoie à
+  cette fiche. GitHub les rouvre de lui-même si une nouvelle version
+  vulnérable arrive. Plus aucune alerte ouverte (`node
+  ops/alertes/dependabot.mjs`, registre/0125).
+- **PR #22, playwright 1.65.1** : « Chromium hors d'AppData ». Variable
+  utilisateur `PLAYWRIGHT_BROWSERS_PATH` = `C:\Users\Jean
+  PERRIER\.local\share\ms-playwright`, visible par l'app et par les
+  terminaux ; Chromium 1255 et son shell headless téléchargés (207 Mo
+  compressés, 743 Mo sur le disque). La CI installe toujours son propre
+  Chromium. `npm run verifier` vert : 331 tests sur 331, 72 s. L'ancien
+  dossier `AppData\Local\ms-playwright` (révision 1248) reste en place,
+  inutilisé.
+- **Majeures** (typescript 7, Actions v7, PR #16, #1, #2, #3) : chantier à
+  part, après la migration vers le modèle 4.8, qui touche aussi les
+  workflows.
