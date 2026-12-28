@@ -1,6 +1,6 @@
 # 0000 — Convention
 
-Modèle vibe-coding 4.2
+Modèle vibe-coding 4.8
 
 Commune à tous les projets qui suivent le modèle. **En vigueur depuis le
 2026-11-05** : les fiches antérieures gardent leur forme, leurs coûts et leur
@@ -40,6 +40,14 @@ La fiche commence par :
 - `cout_reel` reste vide tant que le point n'est pas clos. Le coût d'un
   sous-agent se relève par la session qui l'a lancé. Un chantier mené en
   session principale n'a aucun coût mesurable : il passe par un sous-agent.
+- Sous le tableau, dès le lancement, la ligne `Méthode : <valeur>` : `skill
+  complète` (tests, code et revue par sous-agents), `texte seul` (ne touche
+  ni script, ni test, ni configuration exécutée ; relecture par un sous-agent
+  neuf) ou `session seule` (aucun sous-agent). La dernière ligne de ce nom fait foi
+  (registre/0126).
+- À la clôture, une ligne par tour de revue, en un tableau dont les deux
+  premières colonnes sont `Tour`, un numéro seul, et `Verdict`
+  (registre/0126).
 - `remplacé par NNNN` marque une règle ou un arbitrage obsolète : on ne
   l'applique plus, on lit le point qui le remplace. Le point remplacé garde
   son fichier.
@@ -89,3 +97,13 @@ Arbitrage de Jean du 2026-11-09 (`registre/0111`), en vigueur à partir de
   rédaction…), 150 pour la session (85 de charge fixe, 65 de travail), et
   100 de plus par tour de revue prévisible au-delà du premier (sécurité,
   outillage du commit).
+- **Estimation par rôle** (registre/0126, guide 4.8) : sous le tableau, une
+  ligne par rôle (session, spec, tests, code, revue, corrections, essai,
+  autre), chacune prise aux valeurs ci-dessus ; la revue vaut un tour multiplié
+  par les tours prévus. `cout_estime` est
+  leur somme, jamais multipliée par l'écart médian, qui sert de contrôle.
+- **Écart médian** : la médiane de `cout_reel / cout_estime` sur les cinq
+  derniers chantiers clos de même méthode (ligne `Méthode :`), calculée à la
+  main ; la revue par tour et le nombre de tours se lisent dans le tableau
+  `Tour | Verdict`. Aucun script de relevé dans ce dépôt : `get_usage` et le
+  harnais restent la source du coût réel.

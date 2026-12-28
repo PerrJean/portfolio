@@ -4,6 +4,9 @@
 |---|---|---|---|---|---|
 | `chantier` | `contenu` | `clos 2026-11-09` | 100 | 462 | `claude-opus-5-5` |
 
+Méthode : skill complète
+(ligne ajoutée par registre/0126)
+
 **Demande de Jean (2026-11-09)**, sur le retour d'une proche : la phrase
 « ne me valorise pas suffisamment », elle est « trop terre à terre » et
 « pas assez prise de hauteur ».
@@ -134,3 +137,9 @@ created “Je donne mon avis”… ».
 **Hors périmètre, laissé** : `ops/images/accueil/planche.mjs` (outil de
 maquette, phrase et sous-titre périmés) ; `redaction/a-propos.fr.md`, le
 brouillon d'origine, ne suit plus la page publiée.
+
+## Tours de revue (ajouté par registre/0126)
+
+| Tour | Verdict |
+|---|---|
+| 1 | PASSE |

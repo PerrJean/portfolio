@@ -4,6 +4,9 @@
 |---|---|---|---|---|---|
 | `chantier` | `outil` | `clos 2026-11-09` | 25 | 145 | `claude-opus-5-5` |
 
+Méthode : texte seul
+(ligne ajoutée par registre/0126)
+
 **Demande de Jean (2026-11-05)** : adopter les commandements v4, sans en
 garder de copie dans le dépôt (la copie vieillirait).
 

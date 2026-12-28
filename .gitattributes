@@ -1,2 +1,6 @@
 * text=auto eol=lf
 *.cmd text eol=crlf
+
+# Fichiers où chaque session ajoute sa section : fusion en union (guide vibe-coding 4.4, registre/0126)
+PASSATION.md merge=union
+JOURNAL_METHODE.md merge=union

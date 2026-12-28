@@ -4,6 +4,9 @@
 |---|---|---|---|---|---|
 | `chantier` | `outil` | `clos 2026-11-09` | 50 | 153 | `claude-opus-5-5` |
 
+Méthode : skill complète
+(ligne ajoutée par registre/0126)
+
 **Demande de Jean (2026-11-05)**, commandements v4 (partie 2, la forme du
 code) : le plafond de 500 lignes, 800 en limite dure, vaut pour tous les
 langages et tous les dossiers. `CLAUDE.md` l'écrit, rien ne le contrôle.
@@ -85,3 +88,9 @@ vert à 800 ; durée relevée.
 - **Clôture** : coût réel 76 + 77 = 153 pour 50 estimés (ratio 3,1), sous-agents
   seuls ; la session principale (spec, mesures, corrections) n'est pas
   mesurable. Aucune remontée.
+
+## Tours de revue (ajouté par registre/0126)
+
+| Tour | Verdict |
+|---|---|
+| 1 | PASSE |

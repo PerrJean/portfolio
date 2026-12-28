@@ -4,6 +4,9 @@
 |---|---|---|---|---|---|
 | `chantier` | `outil` | `clos 2026-11-09` | 30 | 344 | `claude-opus-5-5` |
 
+Méthode : skill complète
+(ligne ajoutée par registre/0126)
+
 **Demande de Jean (2026-11-09)** : les suites relevées à la clôture de 0119,
 à lancer **après la fusion de 0107**, qui modifie aussi `deploy.yml`.
 
@@ -103,3 +106,10 @@ listes sont présentes : la protection porte sur l'installation seulement).
 - **Hors spec** : le test `tests/publication-droits.test.mjs` (règle
   vérifiable devenue test, `CLAUDE.md`) ; la durée de publication corrigée
   dans le guide (section 2, point 3).
+
+## Tours de revue (ajouté par registre/0126)
+
+| Tour | Verdict |
+|---|---|
+| 1 | NE PASSE PAS |
+| 2 | NE PASSE PAS |
