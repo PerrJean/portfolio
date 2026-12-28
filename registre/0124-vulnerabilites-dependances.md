@@ -1,0 +1,60 @@
+# 0124 — Vulnérabilités des dépendances signalées par GitHub
+
+| nature | etape | statut | cout_estime | cout_reel | modele |
+|---|---|---|---|---|---|
+| `defaut` | `outil` | `clos 2026-12-28` | 150 | 112 | `claude-opus-5-5` |
+
+**Relevé** : au push du 2026-12-28, GitHub annonce 8 vulnérabilités sur
+`main` (2 hautes, 5 modérées, 1 basse ; onglet Security > Dependabot). Le
+push ne touchait à aucune dépendance : les avis sont nouveaux, pas le code.
+
+**Demande** (session qui a lancé celle-ci, 2026-12-28) : lister, dire pour
+chacune si elle touche le site livré (`dist/`, statique) ou seulement
+l'outillage, corriger par `npm audit fix` sans `--force` ; une montée de
+version majeure se signale à Jean avant d'être faite.
+
+**Coût estimé** : 150, la session seule (aucun sous-agent prévu). **Coût
+réel** : 112, le contexte de la session à la clôture (`get_usage`).
+
+## Les 8 alertes
+
+Aucune ne touche le site livré : `dist/` ne contient que du HTML, du CSS et
+nos propres scripts ; aucun de ces paquets n'y entre. Toutes vivent dans
+l'outillage de build et de dev, qui ne traite que nos propres fichiers.
+
+| # | gravité | paquet (chaîne) | avis | portée | état |
+|---|---|---|---|---|---|
+| 44 | haute | http-cache-semantics < 4.3.0 (astro) | GHSA-f27v-pv5m-c5g6, joker `Vary` | build : cache des images distantes, que le site n'utilise pas | **corrigé** (4.3.0) |
+| 39 | basse | astro ≤ 7.4.4 | GHSA-mh32-jxcr-mh9f, XSS par nom de balise dynamique | build : rendu à la construction, sans saisie de visiteur | **corrigé** (7.5.3) |
+| 38 | modérée | astro ≤ 7.4.6 | GHSA-r3h5-4585-7x3w, endpoint d'images de `@astrojs/node` | aucune : pas d'adaptateur Node, site statique | **corrigé** (7.5.3) |
+| 45 | haute | domutils ≤ 4.0.2 (astro > svgo > css-select) | GHSA-67qx-9g9r-35qr, `getFeed()` | build, code jamais chargé (ci-dessous) | **reste** |
+| 43 | modérée | domutils ≤ 4.0.2 (idem) | GHSA-qx47-vpjg-465w, `find()` quadratique | idem | **reste** |
+| 42 | modérée | css-what < 8.1.0 (astro > svgo) | GHSA-2xp8-p559-r942, pile du parseur | idem | **reste** |
+| 41 | modérée | css-what < 8.1.0 (idem) | GHSA-4x64-245j-54h4, délimiteurs réémis | idem | **reste** |
+| 40 | modérée | css-what < 8.1.0 (idem) | GHSA-9j36-46c5-8qff, pile à la sérialisation | idem | **reste** |
+
+`npm audit` voit aussi semver 7.8.5 (ReDoS, via sharp et le serveur de
+langage de `@astrojs/check`), que Dependabot ne liste pas : corrigé (7.8.6).
+
+## Correction
+
+`npm audit fix` sans `--force` : astro 7.3.5 → 7.5.3 (même majeure),
+http-cache-semantics 4.3.0, semver 7.8.6. Seul `package-lock.json` change
+(`^7.3.5` couvre 7.5.3). `npm run verifier` vert (326 tests, build 13 s,
+total 104 s), hook de pre-commit vert.
+
+## Les 5 alertes restantes et leur raison
+
+- **Pas de correctif compatible en amont** : svgo 4.1.0, la dernière
+  version, exige `css-what ^7` et `css-select ^6` ; les correctifs sont dans
+  css-what 8.1.0 et domutils 4.1.0 (via css-select 7), deux majeures plus
+  loin. `npm audit fix --force` proposerait astro 5.15.9, une régression de
+  deux majeures : écarté.
+- **Code jamais chargé par ce site** : Astro importe svgo à la demande, dans
+  `svgoOptimizer`, seulement si la configuration déclare un optimiseur SVG ;
+  `astro.config.mjs` n'en déclare aucun.
+- **Ce qui resterait possible**, à trancher par Jean, non fait : forcer
+  css-select 7 et css-what 8 sous svgo par des `overrides` (montée majeure
+  hors du contrat de svgo), ou marquer les 5 alertes « code non utilisé »
+  dans Dependabot. Sinon elles se fermeront seules quand svgo et Astro
+  monteront leurs dépendances.
