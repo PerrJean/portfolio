@@ -123,43 +123,68 @@ verifier : VERT -- build 18 s, tests 89 s, total 107 s
      suivi par git) et une entrée pour la seule démo DentalSoft ; pages Astro
      sans entrée, leur poids mesuré une fois ci-dessus ; `M49-1` et `M60-1`
      notées « adaptées » ;
-  2. budgets de lignes des blocs de code : 1,5 fois la mesure, arrondi ;
+  2. budgets de lignes des blocs de code : 1,5 fois la mesure, arrondi à la
+     centaine ;
   3. plafond par fichier : 800 partout, celui du test de registre/0108 ;
      DentalSoft et `package-lock.json` hors plafond, comme dans le test.
+- **2026-12-28, Jean** : spec validée après la relecture (« Validée »).
 
 ## Spec
 
 `blocs.json` à la racine, au format de l'en-tête de `carte.py` (skill
 architecte 1.4).
 
-1. Tête : `"racine_servie": "public"`, `"plafond_lignes": 800`.
+1. Tête : `"racine_servie": "public"`, `"plafond_lignes": 800`. Budgets :
+   1,5 fois la mesure, arrondi à la centaine.
 2. Blocs, dans cet ordre (un fichier va au premier bloc qui le couvre) :
 
 | Bloc | Chemins | Lignes (mesure → budget) | Autre |
 |---|---|---|---|
-| `gabarits` | `src/pages/**`, `src/layouts/**`, `src/components/**`, `src/i18n/**`, `src/labo/**`, `src/content.config.ts` | 6 069 → 9 000 | `depend_de` : contenu, styles |
-| `contenu` | `src/contenu/**` | 1 443 → 2 200 | |
-| `styles` | `src/styles/**` | 461 → 700 | |
-| `demo-dentalsoft` | `public/usecase/**` | 2 612, sans budget (figée) | `entree` : `public/usecase/dentalsoft/index.html` ; `plafond_lignes` : null (exception de 0108) |
-| `medias` | `public/**` | sans budget | captures, illustrations, icônes |
+| `gabarits` | `src/pages/**`, `src/layouts/**`, `src/components/**`, `src/i18n/**`, `src/labo/**`, `src/content.config.ts` | 6 069 → 9 100 | `depend_de` : contenu, styles (déclaratif : la carte ne lit pas les `.astro`) |
+| `contenu` | `src/contenu/**` | 1 443 → 2 200 | `depend_de` : aucun |
+| `styles` | `src/styles/**` | 461 → 700 | `depend_de` : aucun |
+| `demo-dentalsoft` | `public/usecase/**` | 2 612, sans budget (figée) | `entree` : `public/usecase/dentalsoft/index.html` ; `plafond_lignes` : null (exception de 0108) ; `compression` : gzip ; `depend_de` : aucun |
+| `medias` | `public/**` | sans budget | captures, illustrations, icônes ; `depend_de` : aucun |
 | `images` | `ops/images/**` | 3 141 → 4 700 | `depend_de` : gabarits (`ops/images/404/planche.mjs` lit `src/components/scene/poses.ts`) |
 | `outillage` | `ops/**` | 540 → 800 | `depend_de` : tests (`ops/alertes/phrases-longues.mjs` charge `tests/outils.mjs`) |
 | `tests` | `tests/**` | 4 783 → 7 200 | `depend_de` : outillage (`tests/dependabot.test.mjs`) |
-| `verrou` | `package-lock.json` | sans budget | `plafond_lignes` : null (exclu du test de 0108, fichier généré) |
+| `verrou` | `package-lock.json` | sans budget | `plafond_lignes` : null (exclu du test de 0108, fichier généré) ; `doublons` : false ; `depend_de` : aucun |
 | `configuration` | `.github/**`, `.claude/**`, `package.json`, `astro.config.mjs`, `tsconfig.json`, `dev.cmd`, `.gitattributes`, `.gitignore`, `blocs.json` | sans budget | `depend_de` : gabarits (`astro.config.mjs` charge `rehype-schemas.mjs`) |
-| `documentation` | `registre/**`, `prompts/**`, `redaction/**`, `matiere/**`, `docs/**`, `*.md` | sans budget | `doublons` : false (les brouillons de `redaction/` recopient le contenu) |
+| `documentation` | `registre/**`, `prompts/**`, `redaction/**`, `matiere/**`, `docs/**`, `*.md` | sans budget | `doublons` : false (les brouillons de `redaction/` recopient le contenu) ; `depend_de` : aucun |
 
 3. Les quatre `depend_de` hors de `gabarits` consacrent les imports existants
    entre blocs : décision inscrite ici, au registre (skill architecte,
-   « Mesurer », point 5).
+   « Mesurer », point 5). Le cycle `outillage` ↔ `tests` est accepté :
+   `ops/alertes/phrases-longues.mjs` réutilise `tests/outils.mjs`, et un test
+   vérifie l'alerte Dependabot. « `depend_de` : aucun » s'écrit `[]` : la
+   carte ne contrôle le sens que des blocs qui le déclarent.
+4. Écarts acceptés avec le test de 0108 : la carte exempte tout
+   `public/usecase/**` (la page et ses trois polices `.woff2` aujourd'hui), le
+   test la seule page ; elle ne compte pas la ligne finale sans saut de ligne,
+   que le test ajoute. Le test fait foi.
+5. Doublons : relevés par la carte, non bloquants ; `documentation` et
+   `verrou` en sont écartés.
+6. Journal : nouvelle section de vague datée du 2026-12-28 pour 0127, son
+   bloc de vague complet ; puce « Migrations appliquées » : `M42-1`
+   appliquée, `M49-1` adaptée, `M60-1` adaptée, chacune avec son commit ;
+   puce « Mesures pour le modèle » : `M49-1` et `M60-1`, poids servi face au
+   contrôle du projet (aucun).
+
+**Spec relue** (sous-agent neuf, rôle spec, 111 926 tokens au harnais) :
+7 points, tous repris
+(budget de `gabarits` à 9 100, critère du signal après fusion, `M42-1`,
+`depend_de: []`, poids gzip de la démo, écarts avec le test de 0108,
+doublons du verrou).
 
 **Critères d'acceptation** :
 - la carte (`carte.py --racine .`) sort en code 0, 0 fichier hors carte,
   0 dépendance hors du sens déclaré ;
 - chaque bloc budgété est sous 80 % ; aucun fichier en alerte au plafond de
   800 hors des deux exceptions ;
-- le bloc `demo-dentalsoft` rend un poids servi ;
-- `M49-1` et `M60-1` notées au bloc de vague de `JOURNAL_METHODE.md`
-  (puce « Migrations appliquées ») et le hook de démarrage ne signale plus
-  d'action non notée ;
+- le bloc `demo-dentalsoft` rend un poids servi de 57 509 octets gzip,
+  1 fichier ;
+- `M42-1`, `M49-1` et `M60-1` notées comme au point 6 ;
+- après la fusion dans `main`, depuis le dépôt `vibe-coding` :
+  `python outils\signal_demarrage.py --projet "C:\Users\Jean PERRIER\Portfolio"`
+  ne rend plus « action de migration non notée » ;
 - `npm run verifier` vert (331 tests ou plus).
