@@ -132,7 +132,48 @@ worktree de FinancesFoyer) ; sa suppression revient à Jean.
 84 s, total 93 s`, `ℹ tests 376`, `ℹ pass 376`, `ℹ fail 0`,
 `ℹ cancelled 0` (les tests en navigateur tournent sur Chromium 1260).
 
+## #27 : `@astrojs/markdown-satteri` 0.4.10 → 0.5.1
+
+Notes de version lues (`gh api repos/withastro/astro/releases`, étiquettes
+`@astrojs/markdown-satteri@*`) :
+- 0.5.0 : métadonnées de la collection passées aux plugins Markdown,
+  derrière le drapeau expérimental `collectionMetadata` (non activé ici) ;
+  directives MDX `client:*` avant leur `import` (pas de MDX ici) ; texte
+  après deux-points conservé quand `features.directive` est actif (non
+  activé) ; `@astrojs/internal-helpers` 0.14 ;
+- 0.5.1 : images en référence (`![alt][id]`) optimisées ;
+  `@astrojs/internal-helpers` 0.14.1.
+
+Notre usage : `satteri({ hastPlugins: [rehypeSchemas] })` dans
+`astro.config.mjs`, un plugin `raw` qui lit `ctx.fileURL` et
+`ctx.data.astro.frontmatter` (`src/components/schemas/rehype-schemas.mjs`).
+Ni directive, ni drapeau expérimental, ni image en référence dans les 14
+fichiers Markdown de `src/` (`git grep -nE "!\[[^]]*\]\[[^]]*\]|^\s*:[a-z]+\[|\]:\s"
+-- "src/**/*.md"` : rien). Le moteur `satteri` reste en 0.11.7.
+
+Avant la montée, deux copies : la nôtre en 0.4.10, celle d'Astro 7.5.3 en
+0.5.1 (`npm ls @astrojs/markdown-satteri`). Après `npm install
+@astrojs/markdown-satteri@0.5.1` (`^0.5.1`), une seule, dédoublonnée ; dans le
+verrou, 10 lignes ajoutées et 54 retirées (`git diff --numstat
+package-lock.json`).
+
+**Rendu** : site construit avant (`.dist-avant`, police 5.3.0, Sätteri
+0.4.10) et après (`npx astro build --outDir .dist-apres`), comparés par
+`Get-FileHash` fichier par fichier : 78 fichiers de part et d'autre, aucun
+en plus ni en moins, **0 fichier différent**. Le rendu Markdown est
+identique à l'octet.
+
+`npm run verifier` après la montée : `verifier : VERT -- build 5 s, tests
+65 s, total 70 s`, `ℹ tests 376`, `ℹ pass 376`, `ℹ fail 0`.
+
 ## Tranché
 
 - Session maître, pour Jean, 2026-12-28 : traiter les trois PR maintenant,
   une montée à la fois ; un choix qui se pose sur la police se pose à Jean.
+- Jean, 2026-12-28, questionnaire, police (#25) : « Écarter, rester en 5 ».
+  Options écartées : monter en copiant les trois WOFF 1 de la 5.3.0 dans
+  `ops/images` (46 Ko, deux sources de la police), ou apprendre à
+  `police.mjs` à lire le WOFF 2 (chantier de code à part). PR #25 fermée
+  avec ce motif ; règle `ignore` des majeures de
+  `@fontsource/atkinson-hyperlegible-next` dans `.github/dependabot.yml`,
+  commentée, à lever si `police.mjs` lit le WOFF 2.
