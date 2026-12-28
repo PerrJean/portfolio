@@ -179,7 +179,7 @@ for (const rel of [DEPLOY_YML, TESTS_YML]) {
 
 /** Les étapes qui utilisent une action (`uses: <action>@…`) : leurs lignes, tiret compris. */
 function etapes(ls, action) {
-  const motif = new RegExp(`^\\s*-?\\s*uses:\\s*${action}@`);
+  const motif = new RegExp(`^\\s*-?\\s*uses:\\s*['"]?${action}@`);
   const res = [];
   ls.forEach((l, i) => {
     if (!motif.test(l)) return;
@@ -210,7 +210,7 @@ for (const rel of [DEPLOY_YML, TESTS_YML]) {
       );
     }
     assert.deepEqual(
-      ls.filter((l) => /^\s*-?\s*uses:\s*actions\/cache\b/.test(l)),
+      ls.filter((l) => /^\s*-?\s*uses:\s*['"]?actions\/cache\b/.test(l)),
       [],
       `${rel} : actions/cache réintroduit un cache (registre/0133).`,
     );

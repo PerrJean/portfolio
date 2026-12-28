@@ -19,8 +19,8 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-          # Aucun cache npm : un cache altéré pourrait faire publier un site
-          # modifié, ou lire les secrets ; il ne fait gagner que 2 s (registre/0133).
+          # Aucun cache npm : un cache altéré pourrait lire les secrets ;
+          # il ne fait gagner que 2 s (registre/0133).
           package-manager-cache: false
       - uses: actions/setup-python@v7
         with:
