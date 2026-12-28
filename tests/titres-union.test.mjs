@@ -13,28 +13,16 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { RACINE, mulberry32 } from './outils.mjs';
+import { RACINE, horsBlocsDeCode, mulberry32 } from './outils.mjs';
 
 /** Les titres en double d'un texte : { doubles: [{ titre, parent, lignes }], blocOuvert }. */
 function titresEnDouble(texte) {
   const doubles = [];
   const vus = new Map();
   let pile = [];
-  let cloture = null;
-  let ligneCloture = 0;
-  texte.split(/\r?\n/).forEach((brut, i) => {
-    const n = i + 1;
-    const marque = brut.startsWith('```') ? '```' : brut.startsWith('~~~') ? '~~~' : null;
-    if (cloture) {
-      if (marque === cloture) cloture = null;
-      return;
-    }
-    if (marque) {
-      cloture = marque;
-      ligneCloture = n;
-      return;
-    }
-    if (!/^#+ /.test(brut)) return;
+  const { hors, blocOuvert } = horsBlocsDeCode(texte);
+  for (const { ligne: brut, n } of hors) {
+    if (!/^#+ /.test(brut)) continue;
     const titre = brut.trimEnd();
     const niveau = titre.indexOf(' ');
     const parents = pile.filter((p) => p.niveau < niveau);
@@ -42,8 +30,8 @@ function titresEnDouble(texte) {
     if (vus.has(cle)) doubles.push({ titre, parent: parents.at(-1)?.titre ?? '', lignes: [vus.get(cle), n] });
     else vus.set(cle, n);
     pile = [...parents, { niveau, titre }];
-  });
-  return { doubles, blocOuvert: cloture ? ligneCloture : null };
+  }
+  return { doubles, blocOuvert };
 }
 
 /** Les fichiers dont git rend merge=union (lecture, pas une règle). */

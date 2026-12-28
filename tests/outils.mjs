@@ -164,6 +164,34 @@ export function elements(html) {
 }
 
 /**
+ * Les lignes d'un texte Markdown hors des blocs de code, pour les contrôles
+ * qui lisent titres et tableaux (registre/0128) : { hors: [{ ligne, n }],
+ * blocOuvert }. Les lignes de clôture ne sont pas rendues ; n compte depuis 1 ;
+ * blocOuvert est la ligne qui ouvre un bloc jamais refermé, ou null.
+ * Une ligne qui commence par ``` ou ~~~ ouvre un bloc, que seule la même
+ * marque referme.
+ */
+export function horsBlocsDeCode(texte) {
+  const hors = [];
+  let cloture = null;
+  let ligneCloture = 0;
+  texte.split(/\r?\n/).forEach((ligne, i) => {
+    const marque = ligne.startsWith('```') ? '```' : ligne.startsWith('~~~') ? '~~~' : null;
+    if (cloture) {
+      if (marque === cloture) cloture = null;
+      return;
+    }
+    if (marque) {
+      cloture = marque;
+      ligneCloture = i + 1;
+      return;
+    }
+    hors.push({ ligne, n: i + 1 });
+  });
+  return { hors, blocOuvert: cloture ? ligneCloture : null };
+}
+
+/**
  * Tirage pseudo-aléatoire reproductible pour les contrôles de masse
  * (mulberry32) : même graine, même suite de nombres dans [0, 1[
  * (registre/0128).
