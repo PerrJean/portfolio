@@ -8,6 +8,13 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    # typescript reste en 6 : @astrojs/check (astro check) n'accepte que
+    # typescript 5 ou 6, et npm ci échoue avec 7 (registre/0129). À retirer
+    # quand une version de @astrojs/check accepte typescript 7
+    # (`npm view @astrojs/check peerDependencies`).
+    ignore:
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
   - package-ecosystem: github-actions
     directory: /
     schedule:

@@ -93,3 +93,19 @@ Deux contrôles du vérifieur du modèle 4.4, laissés par la migration (registr
 - Mesures pour le modèle :
   - 4.4, contrôles nouveaux du vérifieur (titres en double d'un fichier en union, `cout_reel` d'un chantier clos) | 0 titre en double dans les deux fichiers en union (`node --test tests/titres-union.test.mjs`) ; 30 chantiers clos sans nombre seul recensés, 28 en exception nommée, 2 à espace de milliers admis (registre/0128) ; 12 cassures jouées, toutes vues | une recopie par l'union rougit le vérifieur | atteint : section recopiée sur une copie jetable, code 1 et la ligne de la copie citée
 - Migrations appliquées : aucune (l'action « `verifier`, contrôles nouveaux » de registre/0126 n'a pas d'identifiant M)
+
+### 2026-12-28 — Montées majeures (registre/0129)
+
+Les quatre majeures que Dependabot proposait et que registre/0124 avait mises à part : `actions/checkout`, `actions/setup-node` et `actions/setup-python` passent en v7 dans `tests.yml` et `deploy.yml`, une à la fois ; typescript reste en 6, `@astrojs/check` n'acceptant pas 7, et Dependabot en ignore les majeures (tranché par Jean).
+
+#### Bloc de vague
+
+- Constats :
+  - mineur | méthode | la ligne `Méthode :` n'a pas de valeur pour une session qui fait le travail seule et fait relire le diff par un agent neuf : `session seule` dit « aucun sous-agent », `skill complète` demande tests et code par sous-agents, `texte seul` exclut la configuration exécutée (`registre/0000`, « Les six champs ») | les trois valeurs suivent les voies de la skill `chantier`, pas le cas d'un diff de configuration sans logique à tester | dans la convention du modèle, une valeur pour « session + relecture », ou dire que `session seule` l'admet | `Méthode : session seule`, avec la relecture notée entre parenthèses (registre/0129)
+  - mineur | dépendances | la CI des quatre PR Dependabot était rouge (`gh pr list … statusCheckRollup` : `FAILURE` × 4) ; pour #16, dernier run le 2026-11-10, `npm ci` tombe sur `peer typescript@"^5.0.0 \|\| ^6.0.0" from @astrojs/check@0.9.12` (run 42764027929) | une majeure laissée ouverte n'est relue qu'au chantier qui la traite | rien au modèle : le signal du démarrage les compte déjà (registre/0125) | règle `ignore` des majeures de typescript dans `.github/dependabot.yml`, à lever quand `@astrojs/check` accepte 7
+- Fiches closes : 0129, estimé 300, réel 285 (session 184, revue 101 en un tour), écart ×0,95
+- Vérification : `npm run verifier` complet, 376 tests verts : 66 s sur `6950cf4`, état de référence ; 73 s, 66 s, 66 s et 81 s après chacune des quatre montées (`9e0a867`, `c2c6f01`, `c962d81`, `c377016`) ; hook en vitesse rapide : 13 à 18 s, 367 tests ; CI : aucune sur l'envoi d'une branche (`M71-1` écartée) ; `deploy.yml` sur `6950cf4` (fusion de 0128), run 52317519291, succès, 114 s ; celui de la fusion de 0129 à relever par la vague suivante
+- Allers-retours avec l'auteur : aucun (un questionnaire de quatre questions, répondu en une fois)
+- Signaux atteints : aucun
+- Mesures pour le modèle : aucune
+- Migrations appliquées : aucune
