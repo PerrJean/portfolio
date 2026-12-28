@@ -2,7 +2,7 @@
 
 | nature | etape | statut | cout_estime | cout_reel | modele |
 |---|---|---|---|---|---|
-| `chantier` | `outil` | `en cours` | 500 | | `claude-opus-5-5` |
+| `chantier` | `outil` | `clos 2026-12-28` | 500 | 684 | `claude-opus-5-5` |
 
 **Origine** : registre/0127, « Reste » : aucun budget de poids servi au
 projet, des pages à captures de 112 à 609 ko gzip (mesure de la carte, qui
@@ -371,3 +371,83 @@ intact : `ℹ tests 8`, `ℹ pass 8` sur le site allégé ; `ℹ pass 6`, `ℹ f
 1, « a-propos/index.html (375 × 812) : images rendues jamais chargées :
 /captures/uservoice/analyse.webp (page.waitForFunction: Timeout 30000ms
 exceeded.) ». Test : 200 lignes.
+
+Avant le tour 3 : commit `8cfc0ea`, brief `4262c00`
+(`prompts/0132-revue-3.md`) ; `npm run verifier` sur `8cfc0ea` : `ℹ tests
+388`, `ℹ pass 388`, `ℹ fail 0`, `verifier : VERT -- build 10 s, tests
+105 s, check 24 s, total 140 s`.
+
+**Tour 3** (agent neuf, rôle revue, ciblé : diff `357adaa..8cfc0ea`,
+95 328 tokens au harnais) : **PASSE**. Aucune adresse d'image du site à
+fragment, `%`, `?` ou hors ASCII (34 adresses distinctes) ; une copie
+d'`a-propos` avec `analyse.webp#x` et `tableau-nps.webp?v=1#y` : vert,
+8 sur 8 ; K1 sur cette copie : rouge, les deux images signalées ; trois
+cassures de `oublieesDe` (garde muette, hors site gardé, coupure sur `?`),
+toutes rouges ; message d'une image jamais chargée : chemin du site, page,
+largeur ; test intact vert sur le site allégé, rouge sur l'ancien
+(UserVoice seule). Remarques non bloquantes : le message garde le fragment
+de l'adresse écrite ; `startsWith(base)` compare des chaînes, une adresse
+sur un autre port préfixé passerait pour le site (impossible sur les pages
+réelles, adresses relatives ; les tiers relèvent de `tiers.test.mjs`).
+
+| Tour | Verdict | Nature | Défauts | Tests manquants | Même famille ou nés d'une correction |
+|---|---|---|---|---|---|
+| 1 | NE PASSE PAS | complet, sur `91cf744` ; rendu PASSE SOUS RÉSERVE, compté NE PASSE PAS (R1 change le code) | 1 (R1, message muet d'une attente bloquée) | 2 (R2 collecte, largeurs) | 0 |
+| 2 | NE PASSE PAS | ciblé, sur `0473ba5` ; rendu PASSE SOUS RÉSERVE, compté NE PASSE PAS (R3 change le code) | 1 (R3, fragment d'adresse) | 1 (la garde elle-même) | 1 (R3 né de la correction de R2) |
+| 3 | PASSE | ciblé, sur `8cfc0ea` | 0 | 0 | 0 |
+
+## Intégration de `main`
+
+`main` a avancé pendant la revue (fusion de 0133, `7f342b3`). `git
+merge-tree --write-tree HEAD origin/main` : code 0, sans conflit. `git
+merge --no-ff --no-commit origin/main`, `npm ci` (code 0, le verrou a
+changé), `npm run verifier` sur le résultat : `verifier : 31 fichiers de
+tests`, `ℹ tests 404`, `ℹ pass 404`, `ℹ fail 0`, `verifier : VERT --
+build 15 s, tests 121 s, check 22 s, total 158 s` ; commit `da7579e`.
+`tests/outils.mjs` réexporte ce que le test importe (`DIST`, `exigerDist`,
+`pagesHtml`, `fichiersDuSite`, `liste`) depuis `ops/commun/site.mjs` ;
+`tests/serveur.mjs` ne lit pas `tests/outils.mjs`.
+
+## Clôture
+
+**Coût réel : 684** (milliers de tokens, convention de registre/0111) :
+
+| rôle | estimé | réel |
+|---|---|---|
+| session | 300 | 333 (`get_usage` : 333 014 au relevé de clôture) |
+| revue | 200, deux tours | 351, trois tours : 135 (134 739), 121 (120 707), 95 (95 328) |
+| autres | 0 | 0 |
+| total | 500 | 684, écart ×1,37 |
+
+**Cause de l'écart** : la revue a pris trois tours au lieu de deux (+151).
+Les tours 1 et 2 ont rendu PASSE SOUS RÉSERVE ; chacun a été compté NE
+PASSE PAS, sa réserve changeant le code du test (attente muette, puis
+fragment d'adresse, né de la correction de la collecte). La session tient
+presque son estimation (+33), malgré deux mesures (statique, puis
+Chromium) et l'intégration de `main`. Mesure complète : aucun sous-agent
+sans relevé.
+
+**Écart médian, méthode session seule** (cinq derniers clos, 0132
+compris) : 0129 ×0,95, 0130 ×1,03, 0131 ×0,46, 0133 ×0,81, 0132 ×1,37,
+médiane **×0,95**, sous ×1,5 : aucune ligne à relever.
+
+**Modèles** : `claude-opus-5-5` pour la session et les trois relecteurs ;
+aucun modèle d'exécution, aucune remontée.
+
+**Décisions hors spec** : l'attente « plus aucune requête en cours » est
+retirée du test (« Réalisation ») ; la garde de la collecte, les messages
+nommés et la garde des largeurs viennent de la revue. Le reste est au
+tranché de Jean.
+
+## Reste
+
+- Captures futures : un nouveau PNG ou JPG n'est pas converti d'office ;
+  seul le plafond le rattrape. La conversion s'est faite par un script hors
+  du dépôt (Pillow, WebP sans perte pour un PNG, q85 pour une photo).
+- La démo DentalSoft reste hors du plafond (tranché 3) : 95,2 ko dans
+  Chromium.
+- La garde de la collecte ne voit que les `<img>` : ni image de fond CSS,
+  ni `<image>` d'un SVG en ligne (aucune en http aujourd'hui, tour 2).
+- Le test de poids prend de 10 s seul à 57 s sous la charge de `verifier`.
+- CI `deploy.yml` de la fusion de 0132 dans `main` : relevée ci-dessous
+  après l'envoi.

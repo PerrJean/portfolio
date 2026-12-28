@@ -157,3 +157,21 @@ Les suites techniques de 0127 à 0130, regroupées par Jean : plus de cache npm 
 - Signaux atteints : aucun
 - Mesures pour le modèle : aucune
 - Migrations appliquées : aucune
+
+### 2026-12-28 — Budget de poids servi par page (registre/0132)
+
+Un plafond de 350 ko par page du portfolio, page entière, mesuré dans Chromium par `tests/poids-navigateur.test.mjs` (rouge au-delà, message à 80 %, rouge si une ressource demandée manque ou si une image rendue échappe au compte) ; les captures passent en WebP (PNG sans perte, identiques au pixel ; JPG q85), UserVoice de 372 à 172 ko, la plus lourde à 243,5 ko (tableau de bord, 70 %) ; le serveur des tests navigateur est mis en commun (`tests/serveur.mjs`) ; `CONTRAT.md` reçoit la règle « Léger ». Tranché par Jean : portfolio seul, sans la démo DentalSoft ; `blocs.json` inchangé.
+
+#### Bloc de vague
+
+- Constats :
+  - mineur | mesure | la carte compte toute image citée (matrice : 608 505 octets gzip, registre/0127) quand Chromium charge 194,3 ko pour la même page : la grille complète (374 ko) est dans un `<details>` fermé, jamais chargée, et la CSS cite 29 fichiers de police quand Chromium en charge 3 (37,5 ko au lieu de 83,6) (`mesure-poids.mjs` et `mesure-navigateur.mjs`, hors du dépôt, registre/0132) | une lecture statique ne sait ni le chargement différé, ni les plages `unicode-range`, ni les blocs repliés | dans la skill architecte, « Marche mal quand » : le poids servi d'une page à images différées ou à polices découpées se mesure dans un navigateur ; au modèle, un exemple de contrôle de poids par navigateur | test de poids dans Chromium, page entière
+  - mineur | revue | deux tours rendus PASSE SOUS RÉSERVE, comptés NE PASSE PAS parce que leur réserve changeait le code du test (attente muette, puis fragment d'adresse né de la correction de la collecte) : trois tours au lieu de deux, revue 351 pour 200 (registre/0132) | dans un chantier dont le livrable est un test, la frontière « il ne manque que des tests » / « défaut de code » se brouille : le test est le code | dans la skill chantier, « Cassures et verdict » : dire comment compter une réserve sur un test qui est le livrable | compté NE PASSE PAS, tour ciblé à chaque fois
+- Fiches closes : 0132, estimé 500, réel 684 (session 333, revue 351 en trois tours), écart ×1,37
+- Vérification : `npm run verifier` complet : 140 s sur `81ad149`, état de référence, 380 tests (check 31 s) ; 148 s sur `91cf744`, 385 tests ; 135 s sur `0473ba5`, 387 tests ; 140 s sur `8cfc0ea`, 388 tests ; 158 s après l'intégration de `main` (fusion de 0133), 404 tests ; le test de poids seul : 10 s, sous la charge de `verifier` : 48 à 57 s ; hook en vitesse rapide à chaque commit, vert ; CI : `deploy.yml` sur `7f342b3` (fusion de 0133), run 52366277360, succès, 105 s ; celui de la fusion de 0132 relevé dans la fiche
+- Allers-retours avec l'auteur :
+  - plafond : 1 retour, « on en gère que les pages de portfolio ici non ? », reposée avec le périmètre (portfolio seul ou avec la démo)
+- Signaux atteints : aucun (réel ×1,37 de l'estimé, sous le double)
+- Mesures pour le modèle :
+  - 4.8, `M49-1`, entrée par écran | poids servi des 21 pages par `tests/poids-navigateur.test.mjs` : de 43,8 à 243,5 ko, page entière ; carte : démo DentalSoft seule, 57 509 octets gzip (`carte.py --racine .`) | écart face au contrôle de poids du projet | atteint : le contrôle existe ; la carte majore (matrice : 608 505 contre 194 300 dans Chromium, avant allègement)
+- Migrations appliquées : aucune
