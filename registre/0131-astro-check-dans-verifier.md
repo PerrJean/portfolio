@@ -139,3 +139,21 @@ revenu à ses 3 lignes.
 
 `.claude/rules/code.md` : la ligne de `npm run verifier` nomme `astro
 check`.
+## Cassures avant la revue
+
+Jouées par la session (`node <scratchpad>\cassures-0131.mjs .`) : une
+édition de `ops/verifier.mjs` à la fois, `node --test
+tests/verifier-bout-en-bout.test.mjs`, puis le fichier rétabli ; à la fin
+`git diff --exit-code HEAD -- ops/verifier.mjs` : 0.
+
+| famille | cassure (`ops/verifier.mjs`) | test qui rougit |
+|---|---|---|
+| 4, branche hors garde | `!options.rapide &&` retiré | astro check : joué sans `--rapide` … jamais avec `--rapide` |
+| 3, cas combinés | la seconde cause écrase la première | tests et astro check rouges : les deux causes |
+| 2, mauvais retour | `check.status === 0` retiré (vert quel que soit le code) | astro check rouge ; tests et astro check rouges |
+| 4, garde | `verifierTypes` appelé aussi au build rouge | build rouge : astro check ne tourne pas |
+| 1, bornes | sans objet : aucun seuil ni comparaison d'ordre | — |
+| 5, geste réel | joué sur le vrai dépôt (annotation retirée, ROUGE, rétablie) | voir « Geste réel » plus haut |
+
+Contrôle de masse : sans objet (ni calcul pur, ni analyse de texte, ni
+règle de dates).
