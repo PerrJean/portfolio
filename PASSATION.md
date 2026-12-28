@@ -7,7 +7,7 @@ savoir pour reprendre.
 ## 2026-12-28 18:30 — Vague du 28 décembre : sécurité, 4.8, outillage (discussion maître)
 
 - **Fait**, tout sur `main` et poussé, CI « Publier sur GitHub Pages »
-  verte sur `c63d6cf` (`gh run list -L 1`) :
+  verte sur `f880e8c` (`gh run list -L 1`) :
   - en session maître : 0123 (`213291c`, skills de relecture), 0125
     (`396e212`, alertes et PR Dependabot montrées au démarrage) ; analyse de
     secrets et protection au push activées sur le dépôt ;
@@ -17,7 +17,8 @@ savoir pour reprendre.
     contrôles du registre (`6950cf4`), 0129 actions en v7 (`d527020`),
     0130 dépendances (`63976a7`), 0131 `astro check` (`efd8793`), 0133
     hygiène CI et tests (`7f342b3`), 0132 budget de poids (`f692f01`,
-    `c63d6cf`) ;
+    `c63d6cf`), 0134 chemins du profil hors du dépôt, tenus par un test
+    (`f880e8c`) ;
   - hors dépôt : CLAUDE.md global aligné sur vibe-coding 4.8 ;
     `PLAYWRIGHT_BROWSERS_PATH` hors d'AppData ; `ligne-editoriale` en
     jonction vers `claude-config` ; Portfolio inscrit dans
@@ -25,19 +26,16 @@ savoir pour reprendre.
 - **Reste, au registre** : 0004 `ouvert` ; 0005, 0006, 0007 `gelé`, tous du
   temps 2 ; aucune PR Dependabot ouverte (`gh pr list`).
 - **Reste, non inscrit** :
-  1. Le chemin du profil (`~\…`) est écrit dans 59
-     fichiers suivis, surtout `prompts/` et `registre/` (`git grep -l`) :
-     question posée à Jean, laisser ou nettoyer.
-  2. Blocs `outillage` et `tests` de `blocs.json` à 78 % et 76 % de leur
-     budget (registre/0133) : le prochain chantier de code passera l'alerte
-     de 80 %.
-  3. Installer le Portfolio sur `PC-fixe-Jean` : demande à coller fournie à
+  1. Bloc `tests` de `blocs.json` à 80,7 %, au-dessus de l'alerte, budget
+     gardé par Jean ; bloc `outillage` à 78 % (registre/0133 et 0134) : une
+     refacto du bloc `tests` est notée au « Reste » de 0134.
+  2. Installer le Portfolio sur `PC-fixe-Jean` : demande à coller fournie à
      Jean (clone, `~\.portfolio` depuis `claude-config`, Chromium hors
      d'AppData, hook).
-  4. `claude-config` : le `settings.json` de la racine est modifié, pas par
+  3. `claude-config` : le `settings.json` de la racine est modifié, pas par
      cette session ; à Jean.
 - **Décisions de Jean (2026-12-28)** : toutes inscrites dans les fiches 0123
-  à 0133 (questionnaires) ; « pas de CodeQL » ; dossier
+  à 0134 (questionnaires) ; « pas de CodeQL » ; dossier
   `AppData\Local\ms-playwright` mis à la Corbeille.
 - **Prochaine commande** : `/chantier 0004` (l'acte III, par questionnaire).
 - **Ne pas committer** : rien ne traîne dans l'arbre (`git status
