@@ -51,6 +51,33 @@ toutes modérées, et 49 (GHSA-42h4-gpjh-8xhf), haute. **Restent 9 alertes
 ouvertes** (3 hautes, 6 modérées), toutes domutils ou css-what sous svgo,
 pour la raison commune qui suit.
 
+Les 9 alertes ouvertes portent sur **deux paquets seulement**, domutils
+(2 hautes, 4 modérées ; la 49 haute s'ajoute à la 45) et css-what
+(3 modérées) : des dépendances **transitives** qu'Astro déclare en
+**runtime**, au sens de npm. Le site est statique : elles tournent au build,
+sur la machine qui construit, jamais chez le visiteur.
+
+## Les PR Dependabot ouvertes
+
+Relevées par la session maître le 2026-12-28 ; réglages du dépôt
+(alertes, correctifs de sécurité automatiques, mises à jour hebdomadaires,
+`.github/dependabot.yml`, `registre/0027` et `0029`) inchangés.
+
+| PR | mise à jour | sort |
+|---|---|---|
+| #24 | http-cache-semantics 4.2.0 → 4.3.0 | fermée : `main` porte déjà 4.3.0 |
+| #23 | astro 7.3.5 → 7.4.12 | fermée : `main` porte 7.5.3, plancher `^7.5.3` |
+| #21 | @astrojs/markdown-satteri 0.4.2 → 0.4.10 | intégrée ici (`^0.4.10`), fermée |
+| #20 | @astrojs/sitemap 3.7.4 → 3.7.5 | intégrée ici, en 3.7.8 (`^3.7.8`), fermée |
+| #22 | playwright 1.64.1 → 1.65.1 | **laissée ouverte, à Jean** : la version suivante exige un nouveau Chromium (révision 1260) à télécharger dans `AppData\Local\ms-playwright` ; sans lui, les tests en navigateur tombent |
+| #16 | typescript 6 → 7 | **majeure, laissée ouverte, à Jean** |
+| #3 | actions/setup-node 4 → 7 | **majeure, laissée ouverte, à Jean** |
+| #2 | actions/checkout 5 → 7 | **majeure, laissée ouverte, à Jean** |
+| #1 | actions/setup-python 5 → 7 | **majeure, laissée ouverte, à Jean** |
+
+Après l'intégration : `npm run verifier` vert (build 7 s, tests 68 s,
+total 75 s).
+
 ## Les alertes restantes et leur raison
 
 - **Pas de correctif compatible en amont** : svgo 4.1.0, la dernière
