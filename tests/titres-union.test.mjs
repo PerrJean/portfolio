@@ -156,14 +156,30 @@ test('garde : fichier en union absent du disque refusé', () => {
   assert.deepEqual(fautesGarde(['PASSATION.md', 'JOURNAL_METHODE.md'], () => true), []);
 });
 
-test('les fichiers en union du dépôt n\'ont aucun titre en double ni bloc ouvert', () => {
-  const union = fichiersEnUnion();
-  const fautes = fautesGarde(union, (f) => existsSync(join(RACINE, f)));
-  for (const f of union.filter((u) => existsSync(join(RACINE, u)))) {
-    const { doubles, blocOuvert } = titresEnDouble(readFileSync(join(RACINE, f), 'utf8'));
+/** Fautes de titres des fichiers lus : doubles et bloc ouvert (lire : fichier → texte). */
+function fautesTitres(fichiers, lire) {
+  const fautes = [];
+  for (const f of fichiers) {
+    const { doubles, blocOuvert } = titresEnDouble(lire(f));
     for (const d of doubles) fautes.push(...messageDouble(f, d));
     if (blocOuvert) fautes.push(`${f}:${blocOuvert} : bloc de code jamais refermé, les titres qui suivent échappent au contrôle`);
   }
+  return fautes;
+}
+
+test('contrôle des titres : un double et un bloc ouvert font chacun une faute', () => {
+  const textes = { 'A.md': '# A\n```\n', 'B.md': '# B\n## X\n## X\n', 'C.md': '# C\n## X\n' };
+  const fautes = fautesTitres(Object.keys(textes), (f) => textes[f]);
+  assert.equal(fautes.length, 2);
+  assert.match(fautes[0], /^A\.md:2 : bloc de code jamais refermé/);
+  assert.match(fautes[1], /^B\.md:3 : « ## X »/);
+});
+
+test('les fichiers en union du dépôt n\'ont aucun titre en double ni bloc ouvert', () => {
+  const union = fichiersEnUnion();
+  const presents = union.filter((u) => existsSync(join(RACINE, u)));
+  const fautes = [...fautesGarde(union, (f) => existsSync(join(RACINE, f))),
+    ...fautesTitres(presents, (f) => readFileSync(join(RACINE, f), 'utf8'))];
   assert.deepEqual(fautes, [], `\n${fautes.join('\n')}`);
 });
 

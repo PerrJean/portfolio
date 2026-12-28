@@ -315,3 +315,42 @@ Contrôle de masse, graine 128, 500 cas chacun, verts :
 « 500 documents tirés n'ont aucun double ni bloc ouvert », « une section
 feuille recopiée après elle-même fait un double… », « coutDe rend le verdict
 de la famille sur 500 fiches tirées ». Après les ajouts : 42 tests, 42 verts.
+
+## Revue
+
+**Tour 1** (agent neuf, rôle revue, `claude-opus-5-5`, `prompts/0128-revue.md`,
+119 144 tokens au harnais), complet, sur `8d59093` ; avant lui,
+`npm run verifier` sur `8d59093` : `371 tests, 371 verts`,
+`verifier : VERT -- build 15 s, tests 164 s, total 179 s`. Verdict
+**NE PASSE PAS** :
+1. défaut : `fautesExceptions` lisait `colonnes.get('statut').startsWith`
+   sans garde : une fiche d'exception sans colonne `statut` levait une
+   `TypeError` et arrêtait le contrôle du dépôt avant sa boucle ;
+2. à 5. tests manquants : boucle des titres du dépôt (bloc ouvert ignoré),
+   boucle du coût du dépôt (`v === 'chiffré'` → `v !== 'vide'` non vu),
+   `enTete` sans `.trim()` dans les accents graves, `enTete` sur une ligne de
+   valeurs courte. Famille manquante au tableau des cassures : les boucles
+   qui contrôlent le dépôt.
+
+Remarques non bloquantes : clôture ```` ```sh ```` lue comme fermante
+(au « Reste ») ; colonnes en double gardées à la dernière (cas artificiel) ;
+deux instructions sur une ligne (corrigé) ; mélange du contrôle de masse non
+uniforme, sans effet sur le verdict.
+
+**Corrections** (session, petite correction : deux fichiers de test,
+quelques lignes, pas de relais) :
+- la garde : toute colonne lue par `fautesExceptions` peut manquer,
+  `(colonnes.get('statut') ?? '')`, comme `coutDe` ; autres chemins cherchés :
+  `coutDe` et `statutDe` lisent déjà sans lever ; deux cas ajoutés au test de
+  la garde (sans colonne `statut`, en-tête réduit) ;
+- les deux boucles du dépôt deviennent des fonctions pures,
+  `fautesTitres(fichiers, lire)` et `fautesCouts(lues, exceptions)`, chacune
+  avec son test sur des textes inventés ;
+- un test pour `enTete` : `` ` 514 ` `` chiffré, ligne de valeurs courte lue
+  `vide` ;
+- les deux retours à la ligne perdus.
+
+Rejeu des cinq cassures du relecteur (script, chaque fichier rétabli) :
+chacune rougit 1 test ; code intact : 45 tests, 45 verts (contrôles de masse
+compris). `wc -l` : `tests/titres-union.test.mjs` 238,
+`tests/registre-statut.test.mjs` 273.

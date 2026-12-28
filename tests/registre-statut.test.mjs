@@ -98,7 +98,13 @@ const fiche = (cols, { eol = '\n', avant = '' } = {}) => {
   const noms = Object.keys(c).filter((n) => c[n] !== null);
   return ['# 0999 — Essai', '', avant, `| ${noms.join(' | ')} |`, `|${noms.map(() => '---|').join('')}`,
     `| ${noms.map((n) => c[n]).join(' | ')} |`, '', '**Origine**'].join(eol);
-};const verdict = (cols, opts) => coutDe(fiche(cols, opts)).verdict;
+};
+const verdict = (cols, opts) => coutDe(fiche(cols, opts)).verdict;
+
+test('enTete : espaces dans les accents graves retirées, ligne de valeurs courte lue vide', () => {
+  assert.equal(verdict({ cout_reel: '` 514 `' }), 'chiffré');
+  assert.equal(coutDe('| nature | statut | cout_reel |\n|---|---|---|\n| chantier | clos 2026-12-28 |\n').verdict, 'vide');
+});
 
 test('enTete : colonnes par leur nom, accents graves et espaces bordantes retirés', () => {
   const { colonnes } = enTete(fiche({ cout_reel: ' 1 220 ' }));
@@ -186,7 +192,7 @@ function fautesExceptions(exceptions, lire) {
     const t = lire(n);
     const { colonnes } = t ? enTete(t) : {};
     const v = colonnes?.get('cout_reel') ?? '';
-    const ok = colonnes?.get('nature') === 'chantier' && colonnes.get('statut').startsWith('clos') && v !== '' && !/\d/.test(v);
+    const ok = colonnes?.get('nature') === 'chantier' && (colonnes.get('statut') ?? '').startsWith('clos') && v !== '' && !/\d/.test(v);
     if (!ok) fautes.push(`registre/${n} : exception caduque, à retirer du test (${source})`);
   }
   return fautes;
@@ -205,15 +211,38 @@ test('garde des exceptions : fiche absente, ouverte, autre nature ou chiffrée :
   assert.equal(cas(fiche({ nature: '`arbitrage`', cout_reel: '—' })).length, 1);
   assert.equal(cas(fiche({ cout_reel: '120' })).length, 1);
   assert.equal(cas(fiche({ cout_reel: '' })).length, 1);
+  assert.equal(cas(fiche({ statut: null, cout_reel: '—' })).length, 1);
+  assert.equal(cas('| nature | cout_reel |\n|---|---|\n| chantier | — |\n').length, 1);
+});
+
+/** Chantiers clos sans coût chiffré, hors exceptions : fiches en [nom, texte]. */
+function fautesCouts(lues, exceptions) {
+  const fautes = [];
+  for (const [f, texte] of lues) {
+    const { verdict: v, valeur } = coutDe(texte);
+    if (v === 'sans objet' || v === 'chiffré' || exceptions.has(f.slice(0, 4))) continue;
+    fautes.push(`registre/${f} : chantier clos, cout_reel « ${valeur} » : relever le coût réel (compteurs de l'outil à la clôture, registre/0111), en nombre seul (1 220 admis).`);
+  }
+  return fautes;
+}
+
+test('contrôle du coût : seul un chantier clos chiffré, ou en exception, passe', () => {
+  const lues = [
+    ['0900-a.md', fiche({ cout_reel: '514' })],
+    ['0901-b.md', fiche({ cout_reel: '514 (revue)' })],
+    ['0902-c.md', fiche({ cout_reel: null })],
+    ['0903-d.md', fiche({ cout_reel: '' })],
+    ['0904-e.md', fiche({ cout_reel: '—' })],
+    ['0905-f.md', fiche({ statut: '`ouvert`', cout_reel: '' })],
+  ];
+  const fautes = fautesCouts(lues, new Map([['0904', SRC]]));
+  assert.deepEqual(fautes.map((f) => f.slice(9, 13)), ['0901', '0902', '0903']);
+  assert.match(fautes[0], /cout_reel « 514 \(revue\) » : relever le coût réel/);
 });
 
 test('chaque chantier clos du registre a un coût réel chiffré, sauf les exceptions nommées', () => {
-  const fautes = fautesExceptions(EXCEPTIONS, lireFiche);
-  for (const f of fiches) {
-    const { verdict: v, valeur } = coutDe(readFileSync(join(REGISTRE, f), 'utf8'));
-    if (v === 'sans objet' || v === 'chiffré' || EXCEPTIONS.has(f.slice(0, 4))) continue;
-    fautes.push(`registre/${f} : chantier clos, cout_reel « ${valeur} » : relever le coût réel (compteurs de l'outil à la clôture, registre/0111), en nombre seul (1 220 admis).`);
-  }
+  const lues = fiches.map((f) => [f, readFileSync(join(REGISTRE, f), 'utf8')]);
+  const fautes = [...fautesExceptions(EXCEPTIONS, lireFiche), ...fautesCouts(lues, EXCEPTIONS)];
   assert.deepEqual(fautes, [], `\n${fautes.join('\n')}`);
 });
 
@@ -239,6 +268,7 @@ test('masse : coutDe rend le verdict de la famille sur 500 fiches tirées', () =
     for (const k of Object.keys(val).sort(() => a() - 0.5)) cols[k] = sansColonne && k === 'cout_reel' ? null : val[k];
     const clos = nature === 'chantier' && statut.startsWith('clos');
     const voulu = !clos ? 'sans objet' : sansColonne ? 'pas de colonne' : attendu;
-    const texte = fiche(cols, { eol: a() < 0.5 ? '\n' : '\r\n' });    assert.equal(coutDe(texte).verdict, voulu, `cas ${n} : ${nature} / ${statut} / « ${valeur} »${sansColonne ? ' sans colonne' : ''}`);
+    const texte = fiche(cols, { eol: a() < 0.5 ? '\n' : '\r\n' });
+    assert.equal(coutDe(texte).verdict, voulu, `cas ${n} : ${nature} / ${statut} / « ${valeur} »${sansColonne ? ' sans colonne' : ''}`);
   }
 });
