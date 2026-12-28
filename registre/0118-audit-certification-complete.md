@@ -4,7 +4,8 @@
 |---|---|---|---|---|---|
 | `chantier` | `contenu` | `clos 2026-11-09` | 150 | 282 | `claude-opus-5-5` |
 
-Méthode : texte seul (ajoutée par registre/0126)
+Méthode : texte seul
+(ligne ajoutée par registre/0126)
 
 **Demande de Jean (2026-11-09)**, dans la suite de 0117 : la page Audit
 contenu ne parle que du premier parcours audité. En novembre 2026, l'audit a

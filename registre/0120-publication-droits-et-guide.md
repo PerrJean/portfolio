@@ -4,7 +4,8 @@
 |---|---|---|---|---|---|
 | `chantier` | `outil` | `clos 2026-11-09` | 30 | 344 | `claude-opus-5-5` |
 
-Méthode : skill complète (ajoutée par registre/0126)
+Méthode : skill complète
+(ligne ajoutée par registre/0126)
 
 **Demande de Jean (2026-11-09)** : les suites relevées à la clôture de 0119,
 à lancer **après la fusion de 0107**, qui modifie aussi `deploy.yml`.

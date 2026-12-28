@@ -4,7 +4,8 @@
 |---|---|---|---|---|---|
 | `chantier` | `contenu` | `clos 2026-11-09` | 100 | 462 | `claude-opus-5-5` |
 
-Méthode : skill complète (ajoutée par registre/0126)
+Méthode : skill complète
+(ligne ajoutée par registre/0126)
 
 **Demande de Jean (2026-11-09)**, sur le retour d'une proche : la phrase
 « ne me valorise pas suffisamment », elle est « trop terre à terre » et

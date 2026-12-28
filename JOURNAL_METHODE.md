@@ -20,12 +20,12 @@ Chaque section finit par son bloc de vague, titré `#### Bloc de vague` : sept p
 
 ### 2026-12-28 — Migration vers 4.8
 
-Migration du modèle 4.2 vers 4.8, puis évaluation de la section « à paraître » (registre/0126). Le Portfolio n'a jamais copié le modèle : chaque action se compare à son équivalent (`npm run verifier`, `ops/hooks/`, `tests.yml` et `deploy.yml`). `CLAUDE.md` passe sous 400 mots, ses règles par fichier dans `.claude/rules/`. `M42-1` et `M49-1` sont reportées à registre/0127 (ouvert) ; `M60-1`, de la section à paraître, reste non notée jusqu'à sa clôture : le signal du démarrage la rappelle, et avec elle 0127.
+Migration du modèle 4.2 vers 4.8, puis évaluation de la section « à paraître » (registre/0126). Le Portfolio n'a jamais copié le modèle : chaque action se compare à son équivalent (`npm run verifier`, `ops/hooks/`, `tests.yml` et `deploy.yml`). `CLAUDE.md` passe sous 400 mots, ses règles par fichier dans `.claude/rules/`. `M42-1` et `M49-1` sont reportées à registre/0127 (ouvert) ; `M60-1`, de la section à paraître, reste non notée jusqu'à la clôture de 0127 : le signal du démarrage la rappelle, et avec elle 0127.
 
 #### Bloc de vague
 
 - Constats :
-  - mineur | migration | sur 20 actions notées, 11 écartées (dont 2 reportées à registre/0127), 5 adaptées, 4 appliquées, dont 2 sans rien à retirer (cette puce 7) ; la plupart visent des fichiers que le projet n'a pas (`./verifier`, `.githooks/`, `SESSIONS_PARALLELES.md`) | le projet suit la doctrine sans avoir copié le modèle : outillage propre en Node | dans le guide, dire par action ce qui vaut pour un projet qui n'a pas copié `./verifier` | classement à la main, une ligne par action, dans registre/0126
+  - mineur | migration | sur 20 actions notées, 11 écartées (dont 2 reportées à registre/0127), 5 adaptées, 4 appliquées, dont `M54-1` et `M72-1` sans rien à retirer ; la plupart visent des fichiers que le projet n'a pas (`./verifier`, `.githooks/`, `SESSIONS_PARALLELES.md`) | le projet suit la doctrine sans avoir copié le modèle : outillage propre en Node | dans le guide, dire par action ce qui vaut pour un projet qui n'a pas copié `./verifier` | classement à la main, une ligne par action, dans registre/0126
 - Fiches closes : aucun
 - Vérification : aucun
 - Allers-retours avec l'auteur :
@@ -34,8 +34,8 @@ Migration du modèle 4.2 vers 4.8, puis évaluation de la section « à paraîtr
 - Mesures pour le modèle :
   - à paraître après 4.8, `M73-1`, règles chargées à la demande | `CLAUDE.md` de 768 à 400 mots (`wc -w CLAUDE.md`, avant : `git show 396e212:CLAUDE.md \| wc -w`) ; quatre fichiers de règles, 388 mots (`cat .claude/rules/{code,tests,redaction,chantier}.md \| wc -w`) ; relecture par un agent neuf : 1 règle perdue (plafond de `CONTRAT.md`, rétablie), 1 affaiblie (« règle vérifiable : test, de processus : hook », répétée dans `chantier.md`), 5 pertes mineures acceptées (registre/0126) | sous 400 mots sans règle perdue | atteint après correction ; lecture des règles avant le premier fichier de code : à mesurer sur les cinq chantiers de code suivants
 - Migrations appliquées :
-  - `M42-1` | écartée | reportée : `blocs.json` par la skill architecte dans registre/0127, avant le prochain chantier de code (choix de Jean, 2026-12-28)
-  - `M49-1` | écartée | reportée avec `M42-1` à registre/0127 : pas de `blocs.json` à ce jour
+  - `M42-1` | écartée | reportée, pas abandonnée : `blocs.json` par la skill architecte dans registre/0127, avant le prochain chantier de code (choix de Jean, 2026-12-28)
+  - `M49-1` | écartée | reportée, pas abandonnée, avec `M42-1` à registre/0127 : pas de `blocs.json` à ce jour
   - `M45-1` | écartée | vérifieur propre (`ops/verifier.mjs`), sans budget ni journal de durées
   - `M46-1` | adaptée | aucune ligne à remplacer : « Utilitaire, script ou skill : chercher-l-existant » ajoutée au socle de `CLAUDE.md` (3b6ec39)
   - `M46-2` | appliquée | ce journal créé avec la sixième puce
@@ -49,7 +49,7 @@ Migration du modèle 4.2 vers 4.8, puis évaluation de la section « à paraîtr
   - `M54-1` | appliquée | aucune règle de revue de code à retirer dans `CLAUDE.md` ni `.claude/rules/`
   - `M71-1` | écartée | pas de CI sur l'envoi d'une branche, le poste juge chaque tour ; choix de Jean le 2026-12-28
   - `M71-2` | adaptée | le `pre-merge-commit` juge tout arbre fusionné sur le poste ; écart : il juge le disque, pas l'index
-  - `M58-1` | adaptée | ligne `Méthode :` et estimation par rôle dans `registre/0000`, `Méthode :` ajoutée aux cinq dernières fiches closes de chaque méthode connue, sans script
+  - `M58-1` | adaptée | ligne `Méthode :` et estimation par rôle dans `registre/0000`, `Méthode :` ajoutée aux cinq dernières fiches closes `skill complète` et `texte seul` (aucune fiche `session seule` récente n'en a reçu), sans script
   - `M77-1` | écartée | écart voulu : sans CI de branche, le `pre-merge-commit` juge chaque fusion sur le poste
   - `M72-1` | appliquée | aucun plafond relevé sans avis ; l'exception DentalSoft est un arbitrage de Jean (registre/0108)
   - `M73-1` | adaptée | `CLAUDE.md` de 768 à 400 mots ; quatre fichiers de règles (code, tests, rédaction, chantier) au lieu de deux (3b6ec39)

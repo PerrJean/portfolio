@@ -4,7 +4,8 @@
 |---|---|---|---|---|---|
 | `chantier` | `contenu` | `clos 2026-11-09` | 120 | 229 | `claude-opus-5-5` |
 
-Méthode : texte seul (ajoutée par registre/0126)
+Méthode : texte seul
+(ligne ajoutée par registre/0126)
 
 **Demande de Jean (2026-11-09)**, sur le retour d'une relectrice extérieure :
 aborder le projet 06 « plutôt comme du mentorat, de l'accompagnement d'un

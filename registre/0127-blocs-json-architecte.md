@@ -21,5 +21,7 @@ Avec le même chantier :
 - comparer chaque écran à ce que mesurent déjà les tests du projet (plafond
   de lignes, registre/0108) : le contrôle du projet fait foi.
 
-**Coût estimé** : 350 (convention, registre/0111) : session 150, regard neuf
-de la skill architecte 100, revue 100.
+**Coût estimé** : 350 (convention, registre/0111), somme des rôles :
+- session : 150 ;
+- autre (regard neuf de la skill architecte) : 100 ;
+- revue : 100, un tour.

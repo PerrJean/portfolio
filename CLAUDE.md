@@ -45,7 +45,7 @@ C1 à C4 : tenues par le hook, termes **hors du dépôt**.
 
 ## Avant d'écrire
 
-Lis ses règles, sauf si déjà en contexte : contenu du site,
+Lis les règles du fichier visé, si besoin : contenu du site,
 `.claude/rules/redaction.md` ; code ou test, `code.md` et `tests.md` ;
 chantier, `chantier.md`. Utilitaire, script ou skill :
 chercher-l-existant.

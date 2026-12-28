@@ -203,6 +203,8 @@ Par Jean, 2026-12-28, au questionnaire (« question par question ») :
   désormais `.claude/rules/code.md` (commentaire et message, guide point 5).
   Les autres renvois trouvés sont dans des briefs de chantiers clos
   (`prompts/0108-test.md`, `0110-revue.md`, `9-verifier.md`) : laissés.
+  Ce test n'a changé que dans un commentaire et un message : la voie du
+  texte seul est gardée, et le dit ici.
 - **Relecture règle par règle** (sous-agent neuf, rôle revue, 89 milliers de
   tokens), contre `git show 396e212:CLAUDE.md` : NE PASSE PAS, une règle
   perdue, le plafond de 100 lignes de `CONTRAT.md` (le hook le tenait) :

@@ -4,7 +4,8 @@
 |---|---|---|---|---|---|
 | `chantier` | `contenu` | `clos 2026-10-25` | 400 | 366 | `claude-opus-5-5` |
 
-Méthode : texte seul (ajoutée par registre/0126)
+Méthode : texte seul
+(ligne ajoutée par registre/0126)
 
 **Demande de Jean (2026-10-25)** : appliquer au HTML la révision
 éditoriale qu'il a rédigée après le relevé 0096 et une seconde relecture

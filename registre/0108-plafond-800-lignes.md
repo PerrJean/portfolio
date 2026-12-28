@@ -4,7 +4,8 @@
 |---|---|---|---|---|---|
 | `chantier` | `outil` | `clos 2026-11-09` | 50 | 153 | `claude-opus-5-5` |
 
-Méthode : skill complète (ajoutée par registre/0126)
+Méthode : skill complète
+(ligne ajoutée par registre/0126)
 
 **Demande de Jean (2026-11-05)**, commandements v4 (partie 2, la forme du
 code) : le plafond de 500 lignes, 800 en limite dure, vaut pour tous les

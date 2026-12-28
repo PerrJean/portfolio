@@ -4,7 +4,8 @@
 |---|---|---|---|---|---|
 | `chantier` | `outil` | `clos 2026-11-09` | 50 | 563 | `claude-opus-5-5` |
 
-Méthode : skill complète (ajoutée par registre/0126)
+Méthode : skill complète
+(ligne ajoutée par registre/0126)
 
 **Demande de Jean (2026-11-05)**, dans la mise en conformité avec les
 commandements v4 (règle 11) : une seule commande, la même pour Jean, pour

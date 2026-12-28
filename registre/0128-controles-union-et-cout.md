@@ -24,5 +24,8 @@ de migration), tranchés par Jean le 2026-12-28 : « fiche à part ».
 un seuil de 15 000 au modèle) et « outil absent » (`node --test` et le hook
 échouent déjà).
 
-**Coût estimé** : 550 (convention, registre/0111) : session 150, tests 100,
-code 100, revue deux tours 200.
+**Coût estimé** : 550 (convention, registre/0111), somme des rôles :
+- session : 150 ;
+- tests : 100 ;
+- code : 100 ;
+- revue : 200, deux tours de 100.

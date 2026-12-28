@@ -41,8 +41,9 @@ La fiche commence par :
   sous-agent se relève par la session qui l'a lancé. Un chantier mené en
   session principale n'a aucun coût mesurable : il passe par un sous-agent.
 - Sous le tableau, dès le lancement, la ligne `Méthode : <valeur>` : `skill
-  complète` (tests, code et revue par sous-agents), `texte seul` ou `session
-  seule` (aucun sous-agent). La dernière ligne de ce nom fait foi
+  complète` (tests, code et revue par sous-agents), `texte seul` (ne touche
+  ni script, ni test, ni configuration exécutée ; relecture par un sous-agent
+  neuf) ou `session seule` (aucun sous-agent). La dernière ligne de ce nom fait foi
   (registre/0126).
 - À la clôture, une ligne par tour de revue, en un tableau dont les deux
   premières colonnes sont `Tour`, un numéro seul, et `Verdict`
@@ -98,8 +99,8 @@ Arbitrage de Jean du 2026-11-09 (`registre/0111`), en vigueur à partir de
   outillage du commit).
 - **Estimation par rôle** (registre/0126, guide 4.8) : sous le tableau, une
   ligne par rôle (session, spec, tests, code, revue, corrections, essai,
-  autre), partie des valeurs ci-dessus et ajustée à la taille du chantier ;
-  la revue vaut un tour multiplié par les tours prévus. `cout_estime` est
+  autre), chacune prise aux valeurs ci-dessus ; la revue vaut un tour multiplié
+  par les tours prévus. `cout_estime` est
   leur somme, jamais multipliée par l'écart médian, qui sert de contrôle.
 - **Écart médian** : la médiane de `cout_reel / cout_estime` sur les cinq
   derniers chantiers clos de même méthode (ligne `Méthode :`), calculée à la
