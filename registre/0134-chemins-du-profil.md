@@ -254,3 +254,50 @@ masse retiré). Arbitrage des refactos en attente du bloc (skill architecte,
 « Arbitrer ») : aucune inscrite au registre ; la carte relève un doublon
 `tests/infobulles-navigateur.test.mjs:246` et
 `tests/menu-navigateur.test.mjs:86` (6 fenêtres), au « Reste ».
+
+## Revue
+
+Avant le tour : commit `6bf61b7` (remplacements, test, brief
+`prompts/0134-revue.md`) ; `npm run verifier` sur le même code : `VERT --
+build 9 s, tests 84 s, check 29 s, total 122 s`, `ℹ tests 407`, `ℹ pass 407`.
+
+**Tour 1** (agent neuf, rôle revue, `claude-opus-5-5`, 115 454 tokens au
+harnais), complet, sur `6bf61b7` : **PASSE SOUS RÉSERVE**, « code juste ».
+Vérifié par le relecteur : diff mot à mot des 61 fichiers, seuls des chemins
+changent ; noms du CV et du fichier téléchargé disparus ; message d'échec
+sans le nom ; `execFileSync` sans shell ; même entrée pour `check-attr` ;
+`npm run verifier` : `VERT -- build 9 s, tests 119 s, check 21 s, total
+150 s`, 407/407. Réserves :
+1. `PASSATION.md:66` : `git -C "~\claude-config"` ne s'exécute plus (`~`
+   entre guillemets n'est pas développé par PowerShell) ;
+2. rien ne vérifie que la lecture lit les fichiers : cassures B3 (lecture
+   `utf16le`), B4 (binaires sautés), B5 (un fichier sur deux) restent vertes ;
+3. contrôle de masse : 1 texte sur 4 000 porte un chemin ; cassure B2
+   (`.` retiré du regard arrière) verte ; « accord total » faux quand deux
+   chemins se chevauchent ;
+4. le nom écartait aussi l'accent grave, `'` et `"`, hors du tranché 3 ;
+5. échappent (limites) : chemin coupé juste après `Users\` ou après le
+   lecteur, `//c/Users/<nom>`, `\\wsl$\…\mnt\c\Users\<nom>`, forme encodée
+   `%5C`, UTF-16, flux compressés (PDF, woff2 ; 39 flux du PDF décompressés
+   par le relecteur : aucun chemin), fichier absent du disque sauté, contenu
+   du disque et non de l'index.
+
+**Après la réserve** :
+1. `PASSATION.md:66` : `"$HOME\claude-config"` (chemin seul). Les mêmes
+   commandes dans les fiches et briefs clos (`python "~\…\carte.py"`)
+   restent : historiques, la fiche dit `~` = `$HOME`.
+2. `fautesDuFichier(rel, octets)` sortie de la boucle ; un cas sur des
+   octets (`89 00 ff` puis un chemin) ; la boucle compte lus et absents, qui
+   doivent faire le nombre de fichiers suivis.
+3. Contrôle de masse position par position (motif collé `y` contre la
+   version naïve en chaque début), cinq morceaux de chemins entiers ajoutés :
+   2 166 débuts de chemin sur 4 000 textes (seuil vérifié : au moins 1 000).
+4. Le nom n'écarte plus que blanc, barres et `<`, `%`, `$`, `{` (tranché
+   3) ; le cas permis « accent grave » retiré.
+
+Cassures rejouées sur le test corrigé (une à la fois, fichier rétabli,
+`ℹ pass 3` à la fin) : B1 (`\s` retiré du nom), B2, B3, B4, B5 : `ℹ fail 1`
+chacune ; `$` retiré des modèles : `ℹ fail 2`.
+
+Le code du test a changé après la réserve (réserves 2 à 4) : le tour 1
+compte comme un NE PASSE PAS ; tour 2 ciblé dû.

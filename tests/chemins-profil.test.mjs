@@ -16,9 +16,10 @@ import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { RACINE, fichiersSuivis, liste, mulberry32 } from './outils.mjs';
 
-const NOM = String.raw`[^\s\\/<%$\{\x60'"]`; // premier caractère d'un nom, hors modèles et guillemets
-const PROFIL = new RegExp(
-  String.raw`[a-z]:[\\/]+users[\\/]+${NOM}|(?<![\w.~/-])/(?:mnt/)?[a-z]/users/${NOM}|[a-z]--users-${NOM}`, 'gi');
+const NOM = String.raw`[^\s\\/<%$\{]`; // premier caractère d'un nom ; <, %, $ et { ouvrent un modèle
+const MOTIF = String.raw`[a-z]:[\\/]+users[\\/]+${NOM}|(?<![\w.~/-])/(?:mnt/)?[a-z]/users/${NOM}|[a-z]--users-${NOM}`;
+const PROFIL = new RegExp(MOTIF, 'gi');
+const EN = new RegExp(MOTIF, 'iy'); // collé à une position : le contrôle de masse juge chaque début
 
 /** Les chemins de profil d'un texte : [{ ligne, forme }], la forme sans le nom. */
 function cheminsDeProfil(texte) {
@@ -28,14 +29,20 @@ function cheminsDeProfil(texte) {
   }));
 }
 
+/** Les fautes d'un fichier lu en octets ; latin1 garde chaque octet, binaires compris. */
+const fautesDuFichier = (rel, octets) =>
+  cheminsDeProfil(octets.toString('latin1')).map(({ ligne, forme }) => `${rel}:${ligne} : ${forme}`);
+
 test('aucun fichier suivi ne contient de chemin absolu de profil', () => {
-  const fautes = [];
-  for (const rel of fichiersSuivis()) {
+  const suivis = fichiersSuivis(), fautes = [];
+  let lus = 0, absents = 0;
+  for (const rel of suivis) {
     const complet = join(RACINE, rel);
-    if (!existsSync(complet) || !statSync(complet).isFile()) continue;
-    const texte = readFileSync(complet).toString('latin1');
-    for (const { ligne, forme } of cheminsDeProfil(texte)) fautes.push(`${rel}:${ligne} : ${forme}`);
+    if (!existsSync(complet) || !statSync(complet).isFile()) { absents++; continue; }
+    fautes.push(...fautesDuFichier(rel, readFileSync(complet)));
+    lus++;
   }
+  assert.ok(lus > 0 && lus + absents === suivis.length, `${lus} lus, ${absents} absents, ${suivis.length} suivis`);
   assert.equal(fautes.length, 0, `Chemins de profil (registre/0134), à écrire ~\\… :\n${liste(fautes)}`);
 });
 
@@ -48,19 +55,21 @@ const REFUSES = [
 const PERMIS = [
   '~\\Portfolio\\.claude', ['C:', U, '<nom>'].join('\\'), ['C:', U, '%USERNAME%'].join('\\'),
   ['C:', U, '$env:USERNAME'].join('\\'), `/c/${U}/{user}`, 'C:\\Program Files\\Git', 'git diff HEAD~1',
-  `https://exemple.org/a/${U}/nom`, `C:\\${U}`, ['`C:', U, '`'].join('\\'),
+  `https://exemple.org/a/${U}/nom`, `C:\\${U}`,
 ];
 
 test('le motif refuse chaque forme et laisse les modèles', () => {
   for (const t of REFUSES) assert.equal(cheminsDeProfil(t).length, 1, `non vu : ${t}`);
   for (const t of PERMIS) assert.deepEqual(cheminsDeProfil(t), [], `refusé à tort : ${t}`);
   assert.equal(cheminsDeProfil(`a\n\n${REFUSES[0]}`)[0].ligne, 3);
+  const binaire = Buffer.concat([Buffer.from([0x89, 0, 0xff]), Buffer.from(REFUSES[0], 'latin1')]);
+  assert.equal(fautesDuFichier('x.png', binaire).length, 1, 'chemin non vu dans des octets');
 });
 
 /** Version naïve, sans expression régulière : vrai si un chemin de profil commence en i. */
 function naif(t, i) {
   const bas = t.toLowerCase(), lettre = (c) => c >= 'a' && c <= 'z', sep = (c) => c === '\\' || c === '/';
-  const nom = (c) => c !== undefined && !/\s/.test(c) && !'\\/<%${`\'"'.includes(c);
+  const nom = (c) => c !== undefined && !/\s/.test(c) && !'\\/<%${'.includes(c);
   const apres = (j, mot) => (bas.startsWith(mot, j) ? j + mot.length : -1);
   if (lettre(bas[i]) && t[i + 1] === ':' && sep(t[i + 2])) {
     let j = i + 2; while (sep(t[j])) j++;
@@ -74,12 +83,19 @@ function naif(t, i) {
   return lettre(bas[i]) && (i = apres(i + 1, '--users-')) > 0 && nom(t[i]);
 }
 
-test('masse : 4 000 textes tirés, motif et version naïve d’accord', () => {
+test('masse : 4 000 textes tirés, motif et version naïve d’accord à chaque position', () => {
   const hasard = mulberry32(134);
-  const morceaux = ['C:', 'c:', '\\', '/', '\\\\', U, 'users', '-', '--', 'mnt', 'c', 'x', 'N', '~1', '<', '%', '$', '{', ' ', '\n', '`', '.', '_'];
+  const morceaux = ['C:', 'c:', '\\', '/', '\\\\', U, 'users', '-', '--', 'mnt', 'c', 'x', 'N', '~1', '<', '%', '$', '{', ' ',
+    '\n', '`', '.', '_', `C:\\${U}\\`, `c:/${U}/`, `/c/${U}/`, `/mnt/c/${U}/`, `C--${U}-`];
+  let debuts = 0;
   for (let k = 0; k < 4000; k++) {
     let t = ''; for (let n = 1 + Math.floor(hasard() * 12); n > 0; n--) t += morceaux[Math.floor(hasard() * morceaux.length)];
-    const attendu = [...t].map((_, i) => i).filter((i) => naif(t, i)).length;
-    assert.equal(cheminsDeProfil(t).length, attendu, `désaccord sur ${JSON.stringify(t)}`);
+    for (let i = 0; i < t.length; i++) {
+      EN.lastIndex = i;
+      const vu = EN.test(t);
+      assert.equal(vu, naif(t, i), `désaccord en ${i} sur ${JSON.stringify(t)}`);
+      if (vu) debuts++;
+    }
   }
+  assert.ok(debuts >= 1000, `trop peu de chemins tirés : ${debuts}`);
 });

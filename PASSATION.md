@@ -63,7 +63,7 @@ savoir pour reprendre.
   1. **`claude-config`** : `sauvegarder.ps1` a recopié le `CLAUDE.md` global
      (ligne « Installés » : node par fnm hors d'AppData, registre/0121) ;
      le script ne committe rien, l'écart attend Jean (`git -C
-     "~\claude-config" status --short`).
+     "$HOME\claude-config" status --short`).
   2. **Proposition pour la skill `passation` du dépôt vibe-coding** (Jean la
      traitera là-bas) : la passation d'un chantier interrompu reste sur sa
      branche, avec le code qu'elle décrit ; la fiche du registre sur `main`
