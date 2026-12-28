@@ -252,3 +252,13 @@ identique) :
 | 5, geste réel | sans objet : aucun fichier en union n'a de bloc aujourd'hui ; les deux contrôles sur le vrai dépôt restent verts | — |
 
 pm run verifier\ : \VERT -- build 5 s, tests 63 s, check 14 s, total 81 s\, \ℹ tests 394\, \ℹ pass 394\.
+
+## Point 4 : police 5.3.1 (PR #28)
+
+`npm install '@fontsource/atkinson-hyperlegible-next@^5.3.1'` : diff de
+`package.json` et `package-lock.json` identique à celui de la PR #28 (`gh pr
+diff 28`), même intégrité (`sha512-1rns40sm…`). Version installée : 5.3.1 ;
+les WOFF 1 lus par `police.mjs` (latin 400, 700, 800) sont présents.
+`npm run verifier` : `VERT -- build 10 s, tests 63 s, check 14 s, total
+87 s`, `ℹ tests 394`, `ℹ pass 394`. La PR se ferme après la fusion, avec un
+commentaire qui renvoie au commit de fusion et à cette fiche.
