@@ -141,3 +141,19 @@ Les 3 erreurs d'`astro check` dans `astro.config.mjs` corrigées par deux annota
 - Signaux atteints : aucun
 - Mesures pour le modèle : aucune
 - Migrations appliquées : aucune
+
+### 2026-12-28 — Hygiène de la CI et des tests (registre/0133)
+
+Les suites techniques de 0127 à 0130, regroupées par Jean : plus de cache npm dans la CI (gain mesuré : 2 s par run) ; `ops/commun/site.mjs` coupe la dépendance de l'outillage vers les tests ; les clôtures des blocs de code se lisent comme au rendu Markdown, dans une règle commune aux deux contrôles ; police 5.3.1 (PR #28) ; un test voit l'absence des WOFF 1 que lit `ops/images/commun/police.mjs`.
+
+#### Bloc de vague
+
+- Constats :
+  - mineur | environnement | deux écritures de la fiche par `bash -c` lancé depuis PowerShell l'ont abîmée : `` `n `` lu par PowerShell comme un saut de ligne (deux lignes, relevées par la revue), puis des accents graves lus par bash comme une substitution de commande, qui a relancé `npm run verifier` et collé sa sortie dans la fiche (`git diff --stat HEAD~1 -- registre/` : +350 au lieu de +50, commit `9438fc8`) | une ligne Markdown pleine d'accents graves passée par deux interpréteurs | au modèle : dans le `CLAUDE.md` global, écrire un texte qui contient des accents graves par un fichier ou un script (Python, Write), jamais par `printf` dans `bash -c` depuis PowerShell | lignes rétablies, fiche coupée, la session a écrit la suite en Python
+  - mineur | architecture | le test des WOFF 1 charge `ops/images/commun/police.mjs` : la carte a relevé `tests -> images` hors du sens déclaré, que l'estimation de l'étape 1 n'avait pas prévu (`carte.py --racine .`, « Dépendances hors du sens déclaré (1) ») | l'étape « Architecte » estime les lignes par bloc, pas les imports nouveaux | dans la skill chantier, étape 1 : relever aussi les imports qu'un fichier neuf ajoutera entre blocs | `depend_de` de `tests` complété, décision inscrite dans la fiche
+- Fiches closes : 0133, estimé 500, réel 403 (session 257, revue 146 en un tour), écart ×0,81
+- Vérification : `npm run verifier` complet : 91 s à l'état de référence (380 tests, `efd8793`), puis 80, 76, 81, 87, 102 et 109 s aux étapes (382 à 396 tests) ; CI : `deploy.yml` sur `efd8793` (fusion de 0131), run 52356397860, succès ; celui de la fusion de 0133 à relever par la vague suivante
+- Allers-retours avec l'auteur : aucun (un questionnaire de quatre questions puis une question, chacune répondue en une fois)
+- Signaux atteints : aucun
+- Mesures pour le modèle : aucune
+- Migrations appliquées : aucune

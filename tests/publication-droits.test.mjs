@@ -13,7 +13,12 @@
 //   (pas même `toJSON(secrets)`) : les scripts d'installation des paquets ne
 //   voient pas les listes pendant qu'ils tournent. Un processus qu'ils
 //   laisseraient en arrière-plan, le build et les tests, eux, peuvent les
-//   lire : la protection ne couvre que le temps de l'installation.
+//   lire : la protection ne couvre que le temps de l'installation ;
+// - dans deploy.yml et tests.yml, aucun cache npm (registre/0133) :
+//   actions/setup-node pose `package-manager-cache: false`, sans entrée
+//   `cache`, et aucune étape n'utilise actions/cache. Un cache altéré
+//   pourrait faire publier un site modifié ou lire les secrets ; il ne
+//   faisait gagner que 2 s.
 //
 // Les fichiers se lisent en texte, sans parseur YAML, lignes de commentaire
 // écartées.
@@ -168,6 +173,46 @@ for (const rel of [DEPLOY_YML, TESTS_YML]) {
     assert.ok(
       listes < verifier && entre.length === 0,
       `${rel} : l'étape des listes doit précéder immédiatement « npm run verifier ». Étapes entre les deux :\n${entre.join('\n')}`,
+    );
+  });
+}
+
+/** Les étapes qui utilisent une action (`uses: <action>@…`) : leurs lignes, tiret compris. */
+function etapes(ls, action) {
+  const motif = new RegExp(`^\\s*-?\\s*uses:\\s*['"]?${action}@`);
+  const res = [];
+  ls.forEach((l, i) => {
+    if (!motif.test(l)) return;
+    let debut = i;
+    while (debut > 0 && !/^\s*-\s/.test(ls[debut])) debut--;
+    const base = indentation(ls[debut]);
+    const bloc = [ls[debut]];
+    for (let j = debut + 1; j < ls.length && (ls[j].trim() === '' || indentation(ls[j]) > base); j++) bloc.push(ls[j]);
+    res.push(bloc);
+  });
+  return res;
+}
+
+for (const rel of [DEPLOY_YML, TESTS_YML]) {
+  test(`${rel} : aucun cache npm`, () => {
+    const ls = lignes(rel);
+    const nodes = etapes(ls, 'actions/setup-node');
+    assert.ok(nodes.length > 0, `${rel} : aucune étape actions/setup-node.`);
+    for (const e of nodes) {
+      assert.ok(
+        e.some((l) => /^\s*package-manager-cache:\s*false\s*$/.test(l)),
+        `${rel} : actions/setup-node doit poser « package-manager-cache: false » : un cache altéré pourrait faire publier un site modifié ou lire les secrets (registre/0133).`,
+      );
+      assert.deepEqual(
+        e.filter((l) => /^\s*cache(-dependency-path)?\s*:/.test(l)),
+        [],
+        `${rel} : actions/setup-node ne doit pas avoir d'entrée « cache » (registre/0133).`,
+      );
+    }
+    assert.deepEqual(
+      ls.filter((l) => /^\s*-?\s*uses:\s*['"]?actions\/cache\b/.test(l)),
+      [],
+      `${rel} : actions/cache réintroduit un cache (registre/0133).`,
     );
   });
 }
