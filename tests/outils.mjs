@@ -208,3 +208,18 @@ export function elements(html) {
   }
   return tous;
 }
+
+/**
+ * Tirage pseudo-aléatoire reproductible pour les contrôles de masse
+ * (mulberry32) : même graine, même suite de nombres dans [0, 1[
+ * (registre/0128).
+ */
+export function mulberry32(graine) {
+  let a = graine;
+  return () => {
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
