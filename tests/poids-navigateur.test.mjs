@@ -64,11 +64,21 @@ async function chargerEntiere(page, ici) {
   try {
     await page.waitForFunction(`${rendues}.every((i) => i.complete)`);
   } catch (erreur) {
-    const enAttente = await page.evaluate(`${rendues}.filter((i) => !i.complete).map((i) => i.currentSrc || i.src)`);
+    const enAttente = await page.evaluate(`${rendues}.filter((i) => !i.complete).map((i) => (i.currentSrc || i.src).replace(location.origin, ''))`);
     throw new Error(`${ici} : images rendues jamais chargées : ${enAttente.join(', ')} (${erreur.message.split('\n')[0]})`);
   }
   await page.evaluate(() => document.fonts.ready.then(() => true));
   return page.evaluate(`${rendues}.map((i) => i.currentSrc || i.src)`);
+}
+
+/** Garde de la collecte : les images rendues (adresses absolues) qu'aucune demande
+ *  notée ne couvre, en chemins du site. Le fragment (« #… ») ne part pas avec la
+ *  requête : il est retiré avant la comparaison. Les adresses hors du site (data:) sont écartées. */
+function oublieesDe(images, demandes, base) {
+  return images
+    .map((a) => a.split('#')[0])
+    .filter((a) => a.startsWith(base) && !demandes.has(a))
+    .map((a) => a.slice(base.length));
 }
 
 /** Mesure une page : { poids, fichiers: [[nom, octets]], manquants: [adresse], oubliees: [adresse] }. */
@@ -81,9 +91,7 @@ async function mesurer(contexte, base, rel, largeur) {
   await page.goto(base + url(rel), { waitUntil: 'load' });
   const images = await chargerEntiere(page, `${rel} (${largeur})`);
   await page.close();
-  // Garde de la collecte : une image rendue que les demandes n'ont pas vue
-  // échapperait au compte.
-  const oubliees = images.filter((a) => a.startsWith(base) && !demandes.has(a)).map((a) => a.slice(base.length));
+  const oubliees = oublieesDe(images, demandes, base);
   const fichiers = new Map();
   const manquants = [];
   for (const adresse of demandes) {
@@ -120,6 +128,12 @@ describe('poids servi (registre/0132) : les règles du compte', () => {
   });
   test('une image rendue absente des requêtes comptées est une faute, même dans une page légère', () => {
     assert.equal(juger('p', 'l', mesure(1, [], ['/captures/x.webp'])).fautes.length, 1);
+  });
+  test('garde de la collecte : fragment retiré, hors site écarté, image non demandée signalée', () => {
+    const base = 'http://127.0.0.1:1';
+    const demandes = new Set([`${base}/a.webp`, `${base}/b.webp?v=1`]);
+    const images = [`${base}/a.webp#x`, `${base}/b.webp?v=1`, 'data:image/png;base64,AAAA', `${base}/c.webp`];
+    assert.deepEqual(oublieesDe(images, demandes, base), ['/c.webp']);
   });
   test('deux largeurs : téléphone et bureau', () => {
     assert.deepEqual(LARGEURS.map((l) => l.viewport.width), [375, 1280]);

@@ -334,3 +334,40 @@ Timeout 30000ms exceeded.) », de même à 1280 ; test rétabli. Test intact :
 `ℹ tests 7`, `ℹ pass 7` sur le site allégé ; `ℹ pass 5`, `ℹ fail 2` sur le
 site d'avant (UserVoice). Tableau des cassures rejoué en entier : toutes
 vues, hachage du test inchangé. Test : 186 lignes.
+
+Avant le tour 2 : commit `0473ba5`, brief `357adaa`
+(`prompts/0132-revue-2.md`) ; `npm run verifier` sur `0473ba5` : `ℹ tests
+387`, `ℹ pass 387`, `ℹ fail 0`, `verifier : VERT -- build 10 s, tests
+108 s, check 17 s, total 135 s`.
+
+**Tour 2** (agent neuf, rôle revue, ciblé : diff `4ab2e3b..0473ba5`,
+120 707 tokens au harnais) : **PASSE SOUS RÉSERVE, code juste**. K1 rougit
+sur les deux sites et nomme chaque image, `<picture>` compris ; K5 nomme
+page, largeur et image ; sur une copie à cas de bord (`?v=1`, `data:`,
+`srcset`, `<picture>` à repli absent, image en double), aucune fausse faute
+sauf une ; `currentSrc` nécessaire (sa cassure M1, `i.src` seul : 12
+fausses fautes) ; test intact vert sur le site allégé, rouge sur l'ancien.
+Réserve R3 : la garde rougit à tort sur une image dont l'adresse porte un
+`#` (`currentSrc` garde le fragment, la requête non) ; aucune page réelle
+n'a ce cas. Remarques non bloquantes : rien ne tient la garde elle-même
+(K1 et source vidée : vert) ; adresse complète avec le port dans le message
+de R1 ; texte du message de R1 non tenu ; une image en double signalée deux
+fois ; une erreur d'une autre nature dans l'attente porterait le même
+message ; la garde ne voit que les `<img>`.
+
+R3 change le code : le tour compte comme un NE PASSE PAS (le deuxième) ;
+un tour ciblé est dû.
+
+**Corrections** (garde en défaut : la comparaison des adresses) : la garde
+passe dans une fonction pure, `oublieesDe(images, demandes, base)`, qui
+retire le fragment avant la comparaison et écarte les adresses hors du site ;
+son cas (`#x`, `?v=1`, `data:`, image non demandée) tient aussi la garde
+elle-même (première remarque). Le message de R1 donne le chemin du site
+sans l'origine. Cassure « fragment gardé » (`.map((a) => a.split('#')[0])`
+→ `.map((a) => a)`) : « ✖ garde de la collecte : fragment retiré, hors
+site écarté, image non demandée signalée », `ℹ fail 1` ; rétabli. Test
+intact : `ℹ tests 8`, `ℹ pass 8` sur le site allégé ; `ℹ pass 6`, `ℹ fail
+2` sur le site d'avant. K1 rejouée : code 1 sur les deux sites ; K5 : code
+1, « a-propos/index.html (375 × 812) : images rendues jamais chargées :
+/captures/uservoice/analyse.webp (page.waitForFunction: Timeout 30000ms
+exceeded.) ». Test : 200 lignes.
