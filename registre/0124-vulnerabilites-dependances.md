@@ -2,7 +2,7 @@
 
 | nature | etape | statut | cout_estime | cout_reel | modele |
 |---|---|---|---|---|---|
-| `defaut` | `outil` | `clos 2026-12-28` | 150 | 112 | `claude-opus-5-5` |
+| `defaut` | `outil` | `clos 2026-12-28` | 150 | 136 | `claude-opus-5-5` |
 
 **Relevé** : au push du 2026-12-28, GitHub annonce 8 vulnérabilités sur
 `main` (2 hautes, 5 modérées, 1 basse ; onglet Security > Dependabot). Le
@@ -14,7 +14,8 @@ l'outillage, corriger par `npm audit fix` sans `--force` ; une montée de
 version majeure se signale à Jean avant d'être faite.
 
 **Coût estimé** : 150, la session seule (aucun sous-agent prévu). **Coût
-réel** : 112, le contexte de la session à la clôture (`get_usage`).
+réel** : 136, le contexte de la session à la clôture (`get_usage`),
+traitement des PR Dependabot compris.
 
 ## Les 8 alertes
 
