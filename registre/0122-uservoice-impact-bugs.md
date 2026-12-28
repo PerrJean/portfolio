@@ -4,6 +4,8 @@
 |---|---|---|---|---|---|
 | `chantier` | `contenu` | `clos 2026-11-10` | 350 | 387 | `claude-opus-5-5` |
 
+Méthode : texte seul (ajoutée par registre/0126)
+
 **Demande de Jean (2026-11-10)**, depuis une session du dépôt UserVoice :
 donner à la page UserVoice un impact mesuré plutôt que « le projet Audit
 contenu est né de ce constat ». L'impact : la baisse des bugs, obtenue en

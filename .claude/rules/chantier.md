@@ -14,6 +14,7 @@ propre au portfolio :
 - Le sous-agent travaille sur un brief de `prompts/` qui ne nomme pas plus de
   deux fichiers à lire.
 - **Pousser sur GitHub** (compte personnel de Jean) à chaque chantier clos.
+- Une règle vérifiable devient un **test**, une règle de processus un **hook**.
 
 ## Ce qui reste ouvert
 

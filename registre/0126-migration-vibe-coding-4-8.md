@@ -191,6 +191,44 @@ Par Jean, 2026-12-28, au questionnaire (« question par question ») :
   puis « Non, écarter » (recommandé).
 - Q6 : contrôles en fiche à part (recommandé) : registre/0128.
 
+## Fait
+
+- `3b6ec39` : `CLAUDE.md` de 768 à 400 mots (`wc -w CLAUDE.md`) ; règles
+  déplacées mot pour mot dans `.claude/rules/` : `code.md` (règles de code,
+  « Comment on lance »), `tests.md` (« un test attend une condition, jamais
+  une durée », 4.5), `redaction.md` (relevé des lourdeurs, postes visés),
+  `chantier.md` (« Ouvrir un chantier », « Ce qui reste ouvert ») ; C1 à C8
+  mot pour mot ; tampons à 4.8 ; ligne chercher-l-existant (`M46-1`). Le
+  renvoi de `tests/plafond-lignes.test.mjs` vers « Les règles de code » vise
+  désormais `.claude/rules/code.md` (commentaire et message, guide point 5).
+  Les autres renvois trouvés sont dans des briefs de chantiers clos
+  (`prompts/0108-test.md`, `0110-revue.md`, `9-verifier.md`) : laissés.
+- **Relecture règle par règle** (sous-agent neuf, rôle revue, 89 milliers de
+  tokens), contre `git show 396e212:CLAUDE.md` : NE PASSE PAS, une règle
+  perdue, le plafond de 100 lignes de `CONTRAT.md` (le hook le tenait) :
+  rétabli ; une affaiblie, « une règle vérifiable devient un test, une règle
+  de processus un hook », chargée sur le code seul : répétée dans
+  `chantier.md`. Pertes mineures acceptées : « six champs », « sur
+  maquettes », « le dépôt public fait foi », les postes visés lus seulement
+  avec le contenu, la justification « projet personnel » de la règle Git.
+  Motifs `paths:` jugés justes ; rien avant le premier `---` ; `git ls-files
+  .claude/rules` liste les cinq fichiers.
+- Convention (`registre/0000`) : tampon 4.8, ligne `Méthode :`, tableau
+  `Tour | Verdict`, estimation par rôle et écart médian à la main (`M58-1`,
+  `M79-1`). `Méthode :` ajoutée à 0107, 0108, 0115, 0117, 0120 (`skill
+  complète`) et 0100, 0113, 0116, 0118, 0122 (`texte seul`), classées à la
+  lecture de leur texte ; tableau des tours aux cinq premières.
+- `.gitattributes` : `PASSATION.md` et `JOURNAL_METHODE.md` en union.
+- `JOURNAL_METHODE.md` : gabarit 4.8, sans la ligne « Migrations comprises à
+  la copie » (elle marquerait comme faites des actions que le projet n'a
+  pas), section de la migration, 20 identifiants notés. Lu par
+  `outils/migrations.py` du modèle : version 4.8, 20 notées, mesure `M73-1`
+  revenue, « 1 action de migration non notée (M60-1) » : voulu, le rappel de
+  registre/0127.
+- Fiches inscrites : registre/0127 (`blocs.json`, `M42-1`, `M49-1`,
+  `M60-1`) et registre/0128 (titres en double des fichiers en union,
+  `cout_reel` des chantiers clos).
+
 ## Reste
 
 - Hors du dépôt, pour la discussion maître : le `CLAUDE.md` global du poste
@@ -200,3 +238,11 @@ Par Jean, 2026-12-28, au questionnaire (« question par question ») :
   `global/` ». Le Portfolio n'est pas inscrit dans `outils/projets-lus.json`.
 - Trois tests sans source citée (`accessibilite`, `brouillons`, `liens`) :
   à compléter au passage d'un chantier qui les touche.
+- `tests/infobulles-navigateur.test.mjs` attend des durées (`setTimeout`
+  1500 en plafond, l. 115 ; `waitForTimeout(100)`, l. 423, 491, 510) : la
+  règle de `.claude/rules/tests.md` (4.5) les vise ; à reprendre au passage.
+- Le budget de 400 mots de `CLAUDE.md` n'est tenu par aucun test : à ajouter
+  à registre/0128 si Jean le veut.
+- Le chargement des quatre fichiers de règles (en-tête `paths:` avec un
+  commentaire de tampon, comme au modèle) n'a pas été vu dans `/memory` :
+  à regarder une fois dans une session qui écrit un fichier visé.

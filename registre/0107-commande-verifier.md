@@ -4,6 +4,8 @@
 |---|---|---|---|---|---|
 | `chantier` | `outil` | `clos 2026-11-09` | 50 | 563 | `claude-opus-5-5` |
 
+Méthode : skill complète (ajoutée par registre/0126)
+
 **Demande de Jean (2026-11-05)**, dans la mise en conformité avec les
 commandements v4 (règle 11) : une seule commande, la même pour Jean, pour
 l'agent, pour le hook et pour la CI.
@@ -222,3 +224,10 @@ joue tout ; publication réelle verte après la fusion, site en ligne inchangé.
      `npx astro build` puis `DIST=X npm test` ; il pourrait citer
      `npm run verifier`.
   3. PowerShell 7 (MSIX) ne voit pas le `node` de fnm sur le poste de Jean.
+
+## Tours de revue (ajouté par registre/0126)
+
+| Tour | Verdict |
+|---|---|
+| 1 | NE PASSE PAS |
+| 2 | PASSE |

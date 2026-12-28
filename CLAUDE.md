@@ -13,7 +13,7 @@ se développe avant le go de Jean sur l'étape en cours.**
 
 ## Par où on entre
 
-- `CONTRAT.md` : ce qui entre, ce qui sort, ce qui ne sort jamais.
+- `CONTRAT.md` : ce qui entre, ce qui sort, ce qui ne sort jamais (100 lignes, tenu par le hook).
 - `SPEC.md` : le pourquoi (lecteur, récit, forme, ce qu'on a écarté).
 - `registre/` : un point de décision par fichier, convention en `0000` ; il fait foi sur ce qui reste ouvert.
 - [Guide vibe coding](https://github.com/PerrJean/vibe-coding), **version suivie 4.8**, sans copie ici.
@@ -45,14 +45,14 @@ C1 à C4 : tenues par le hook, termes **hors du dépôt**.
 
 ## Avant d'écrire
 
-Lis ses règles, sauf si elles sont déjà en contexte : contenu du site,
+Lis ses règles, sauf si déjà en contexte : contenu du site,
 `.claude/rules/redaction.md` ; code ou test, `code.md` et `tests.md` ;
 chantier, `chantier.md`. Utilitaire, script ou skill :
 chercher-l-existant.
 
 ## Git
 
-**Commit, push et fusion sans demander** (décision de Jean, 2026-11-09) :
+**Commit, push et fusion sans demander** (Jean, 2026-11-09) :
 commit à chaque étape, push dans la foulée ; chantier clos, fusion dans
-`main` (`--no-ff`, hook vert), puis `main` poussé. Un conflit de fusion
-s'arrête et se signale à Jean.
+`main` (`--no-ff`, hook vert), puis `main` poussé. Conflit de fusion : arrêt,
+signalé à Jean.

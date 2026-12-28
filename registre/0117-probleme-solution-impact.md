@@ -4,6 +4,8 @@
 |---|---|---|---|---|---|
 | `chantier` | `structure` | `clos 2026-11-09` | 200 | 474 | `claude-opus-5-5` |
 
+Méthode : skill complète (ajoutée par registre/0126)
+
 **Demande de Jean (2026-11-09)**, sur le retour d'une relectrice extérieure :
 rendre le flux « problème, solution, résultat ou impact » beaucoup plus
 explicite sur chaque projet ; l'information est là, mais implicite, alors
@@ -152,3 +154,9 @@ Matrice 79,0. Total 473,5, arrondi à 474 ; la session principale n'est pas
 comptée (convention 0000). Un tour de revue, aucune remontée. Hors spec :
 aucune décision de code ; la page Matrice n’a pas eu de vérification visuelle
 propre (gabarit déjà vu sur trois pages, texte tenu par le test B).
+
+## Tours de revue (ajouté par registre/0126)
+
+| Tour | Verdict |
+|---|---|
+| 1 | PASSE |
