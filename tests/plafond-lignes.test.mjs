@@ -1,5 +1,5 @@
 // Plafond de 800 lignes par fichier, tous langages, tous dossiers.
-// Source : CLAUDE.md, « Les règles de code » (500 lignes, 800 en limite dure) ;
+// Source : .claude/rules/code.md (500 lignes, 800 en limite dure) ;
 // registre/0108. Ne demande pas le site construit.
 //
 // Fichiers comptés : ceux que suit git (git ls-files) ; un fichier suivi mais
@@ -80,7 +80,7 @@ test(`aucun fichier suivi ne dépasse ${PLAFOND} lignes`, () => {
   assert.equal(
     fautes.length,
     0,
-    `Fichiers au-delà de ${PLAFOND} lignes (CLAUDE.md, règles de code ; 0108) :\n${liste(fautes)}`,
+    `Fichiers au-delà de ${PLAFOND} lignes (.claude/rules/code.md ; 0108) :\n${liste(fautes)}`,
   );
 });
 
