@@ -225,3 +225,93 @@ verifier : VERT -- build 12 s, tests 117 s, total 129 s
 - `python ~/.claude/skills/architecte/outils/carte.py --racine . --paires 0` :
   code 0, 0 hors carte, `tests` sous 5 760 ; `wc -l` des deux fichiers de
   test : chacun sous 500.
+
+## Tests et code
+
+- **Tests** (sous-agent neuf, `claude-sonnet-5-5`, `prompts/0128-tests.md`,
+  107 768 tokens au harnais) : `tests/titres-union.test.mjs` (neuf) et
+  `tests/registre-statut.test.mjs`, fonctions en souches. Sur les souches :
+  38 tests, 16 verts, 22 rouges, chacun par une assertion (comportement
+  absent), aucun par un import ou un nom.
+- **Mise en commun** : `mulberry32` écrit deux fois par l'agent des tests,
+  une par fichier (deuxième cas d'une même logique) ; la session l'a mise dans
+  `tests/outils.mjs` (export, 15 lignes), avant le code. Pas de commit de
+  refacto à part : le hook joue les tests du disque et refuse un commit aux
+  souches rouges ; pour la même raison, pas de point d'étape avant l'agent du
+  code. Après : 38 tests, 16 verts, 22 rouges, inchangés.
+- **Code** (sous-agent neuf, `claude-sonnet-5-5`, `prompts/0128-code.md`,
+  87 390 tokens au harnais) : corps de `titresEnDouble`, `enTete`,
+  `coutDe` ; 38 tests, 38 verts. Choix hors plan rendus : `parent` est le
+  titre parent immédiat en chaîne (`''` sans parent), la clé de comparaison
+  prend toute la chaîne des parents ; un titre en trois exemplaires donne une
+  paire [premier, copie] par copie ; `enTete` refait en ligne le saut des
+  blocs de code (deux fichiers de test indépendants) ; `coutDe` rend
+  `sans objet` quand `enTete` refuse. Aucun test touché.
+- Commit `c826ea2` : hook en vitesse rapide, 358 tests, 358 verts
+  (`verifier : VERT -- build 33 s, tests 12 s, total 45 s`).
+- Lignes (`wc -l`) : `tests/titres-union.test.mjs` 214,
+  `tests/registre-statut.test.mjs` 235 (61 avant), `tests/outils.mjs` 225
+  (210 avant) ; ajout 403 pour 320 prévus.
+
+## Cassures et contrôle de masse
+
+Agent neuf, rôle tests (`claude-sonnet-5-5`, `prompts/0128-cassures.md`,
+111 855 tokens au harnais), sur `c826ea2`. Chaque cassure rétablie octet pour
+octet (`git diff --exit-code -- tests/` en 0). 29 cassures, 4 non vues,
+chacune couverte par un test ajouté, rouge sur sa cassure et vert sur le code
+intact ; 3 mutants équivalents. Aucune famille sans objet.
+
+| Famille | Fonction | Cassure (fichier:ligne, remplacement) | Test qui rougit |
+|---|---|---|---|
+| 1 bornes | titresEnDouble | titres-union:40, `p.niveau < niveau` → `<=` | 11 tests, dont « même titre sous le même parent » |
+| 1 | titresEnDouble | titres-union:37, `/^#+ /` → `/^#{1,6} /` | « plus de six # », masse « section feuille » |
+| 1 | titresEnDouble | titres-union:39, `indexOf(' ')` → `+1` | aucun : équivalent, seul l'ordre des niveaux compte |
+| 1 | coutDe | registre-statut:62, `[1-9]\d*` → `\d*` | « décimal, zéro… », masse |
+| 1 | coutDe | registre-statut:62, `\d{0,2}( \d{3})+` → `( \d{2,3})+` | « … mauvais groupes », masse |
+| 1 | enTete | registre-statut:40, `hors[debut+2]` → `debut+1` | 14 tests |
+| 2 absent | titresEnDouble | titres-union:25, `split(/\r?\n/)` → `split('\n')` | aucun : équivalent, `trimEnd` retire le `\r`, clôtures lues en début de ligne |
+| 2 | enTete | registre-statut:38, retrait de `debut < 0 \|\|` | aucun : équivalent, sans tableau `hors[1]` ne commence pas par `\|` |
+| 2 | enTete | registre-statut:38, garde de la ligne de valeurs → `false` | non vue, ajouté : « enTete : en-tête sans ligne de valeurs, refus nommé » |
+| 2 | coutDe | registre-statut:60, branche `vide` retirée | « cout_reel vide », « CRLF », masse |
+| 2 | coutDe | registre-statut:58, branche `pas de colonne` retirée | « sans colonne cout_reel », masse |
+| 3 combinés | titresEnDouble | titres-union:43, `else vus.set` → `; vus.set` | non vue, ajouté : « trois exemplaires : deux doubles, chacun renvoyé au premier exemplaire » |
+| 3 | titresEnDouble | titres-union:41, clé réduite au dernier parent | les deux masses |
+| 3 | enTete | registre-statut:41, `valeurs[i]` → `valeurs[0]` | 14 tests |
+| 4 branches | titresEnDouble | titres-union:27, branche `~~~` retirée | 5 tests |
+| 4 | enTete | registre-statut:32, branche `~~~` retirée | « un tableau dans un bloc de code ne compte pas » |
+| 4 | titresEnDouble | titres-union:46, `blocOuvert` → `null` | « bloc non refermé… » |
+| 4 | titresEnDouble | titres-union:29, `marque === cloture` → `marque` | « n'est refermée que par », masses |
+| 4 | coutDe | registre-statut:55, retrait de `!colonnes \|\|` | non vue, ajouté : « coût : une fiche sans tableau est sans objet » |
+| 4 | coutDe | registre-statut:55, test de `nature` retiré | « sans objet », dépôt, masse |
+| 4 | coutDe | registre-statut:55, `clos` neutralisé | idem |
+| gardes | fautesGarde | titres-union:66, `length === 0` → `< 0` | non vue, ajouté : « garde : liste vide, la faute dit que .gitattributes est mal lu » |
+| gardes | fautesGarde | titres-union:67, `!fichiers.includes(f)` → `false` | « PASSATION.md ou JOURNAL_METHODE.md absents » |
+| gardes | fautesGarde | titres-union:68, `!existe(f)` → `false` | « fichier en union absent du disque » |
+| gardes | fichiersEnUnion | titres-union:55, `'union'` → `'set'` | contrôle du dépôt |
+| gardes | fautesExceptions | registre-statut:181, retrait de `!/\d/` | « garde des exceptions… » |
+| gardes | fautesExceptions | registre-statut:181, retrait de `v !== ''` | « garde des exceptions… » |
+| gardes | fautesExceptions | registre-statut:181, `startsWith('clos')` → `true` | « garde des exceptions… » |
+
+Famille 5, geste réel (dépôt git jetable, `PASSATION.md merge=union`, la
+fonction recopiée telle quelle dans un script) :
+- même section ajoutée **en fin de fichier** par deux branches : git voit un
+  ajout identique, aucune recopie, `doubles: []` ;
+- même titre, corps différents : pas de titre recopié, les corps se mêlent
+  sous une seule section, `doubles: []` (hors de portée du contrôle) ;
+- même section ajoutée **à deux endroits** (fin, et avant `## Z`) : l'union la
+  recopie, `{"titre":"## Section A","parent":"# Passation","lignes":[6,12]}` :
+  le cas que garde le contrôle.
+
+Critères de la spec, copie jetable (`git worktree add --detach`, retirée) :
+| Cassure de données | Code | Message |
+|---|---|---|
+| section `## 2026-11-09 22:10 — …` recopiée en fin de `PASSATION.md` | 1 | `PASSATION.md:74 : « ## 2026-11-09 22:10 — File d'outillage v4 (discussion maître) » sous « # Passation », déjà ligne 36 : …` |
+| `cout_reel` de 0127 vidé | 1 | `registre/0127-blocs-json-architecte.md : chantier clos, cout_reel «  » : relever le coût réel …` |
+| `cout_reel` de 0003 : `—` → `120` | 1 | `registre/0003 : exception caduque, à retirer du test (registre/0128, tranché 1)` |
+| `PASSATION.md merge=union` retiré | 1 | `PASSATION.md n'est plus en union` |
+
+Contrôle de masse, graine 128, 500 cas chacun, verts :
+`node --test tests/titres-union.test.mjs tests/registre-statut.test.mjs` :
+« 500 documents tirés n'ont aucun double ni bloc ouvert », « une section
+feuille recopiée après elle-même fait un double… », « coutDe rend le verdict
+de la famille sur 500 fiches tirées ». Après les ajouts : 42 tests, 42 verts.

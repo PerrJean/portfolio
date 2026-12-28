@@ -117,6 +117,14 @@ test('enTete : pas de tableau, refus nommé', () => {
   assert.deepEqual(enTete('# 0999\n\nrien\n'), { refus: 'pas de tableau en tête' });
 });
 
+test('enTete : en-tête sans ligne de valeurs, refus nommé', () => {
+  assert.deepEqual(enTete('| nature | statut |\n|---|---|\n'), { refus: 'pas de tableau en tête' });
+});
+
+test('coût : une fiche sans tableau est sans objet', () => {
+  assert.equal(coutDe('# 0999\n\nrien\n').verdict, 'sans objet');
+});
+
 test('coût : une fiche qui n\'est pas un chantier clos est sans objet', () => {
   assert.equal(verdict({ nature: '`arbitrage`', cout_reel: '' }), 'sans objet');
   assert.equal(verdict({ statut: '`ouvert`', cout_reel: '' }), 'sans objet');

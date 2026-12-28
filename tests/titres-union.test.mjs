@@ -77,6 +77,10 @@ test('même titre sous le même parent : un double, premier exemplaire d\'abord'
   assert.match(String(un('# P\n## X\n## X')[0]?.parent), /# P/);
 });
 
+test('trois exemplaires : deux doubles, chacun renvoyé au premier exemplaire', () => {
+  assert.deepEqual(dbl('# A\n## X\n## X\n## X\n'), [['## X', [2, 3]], ['## X', [2, 4]]]);
+});
+
 test('même titre sous deux parents : permis', () => {
   assert.deepEqual(dbl('# A\n## X\n# B\n## X\n'), []);
 });
@@ -136,6 +140,10 @@ test('le message nomme le fichier, la ligne de la copie, le parent et le premier
 
 test('garde : liste vide refusée', () => {
   assert.notDeepEqual(fautesGarde([], () => true), []);
+});
+
+test('garde : liste vide, la faute dit que .gitattributes est mal lu', () => {
+  assert.ok(fautesGarde([], () => true).some((f) => f.includes('.gitattributes mal lu')));
 });
 
 test('garde : PASSATION.md ou JOURNAL_METHODE.md absents de la liste refusés', () => {
