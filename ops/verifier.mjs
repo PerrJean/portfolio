@@ -1,10 +1,11 @@
 // Une seule commande de vérification (registre/0107) : `npm run verifier`.
 // Construit le site dans un dossier jetable, lance tous les tests dessus
 // (variable DIST), puis supprime le dossier, vert ou rouge. La même commande
-// pour Jean, l'agent, le hook de pre-commit et la CI.
+// pour Jean, l'agent, le hook de pre-commit et la CI. Sans --rapide, joue
+// ensuite `astro check`, le contrôle des types (registre/0131).
 //
-//   npm run verifier                         build + tous les tests
-//   npm run verifier -- --rapide             sans tests/*-navigateur.test.mjs
+//   npm run verifier                         build + tous les tests + astro check
+//   npm run verifier -- --rapide             sans tests/*-navigateur.test.mjs, sans astro check
 //   npm run verifier -- --garder .dist-<nom>  construit là, et l'y laisse
 //
 // Le dossier est vidé avant le build : `--garder` n'accepte qu'un nom
@@ -108,6 +109,24 @@ function listerTests(rapide) {
 
 const secondes = (debut) => `${Math.round((Date.now() - debut) / 1000)} s`;
 
+/** `astro check` sur tout le projet ; sa sortie ne s'affiche qu'en cas
+ *  d'échec. Ajoute sa durée à `durees`, rend vrai s'il passe. */
+function verifierTypes(durees) {
+  console.log('verifier : astro check');
+  const debutCheck = Date.now();
+  const check = spawnSync(process.execPath, [binaireAstro(), 'check'], {
+    cwd: RACINE,
+    encoding: 'utf8',
+    maxBuffer: 256 * 1024 * 1024,
+  });
+  durees.push(`check ${secondes(debutCheck)}`);
+  if (!check.error && check.status === 0) return true;
+  process.stdout.write(check.stdout || '');
+  process.stderr.write(check.stderr || '');
+  if (check.error) console.error(check.error.message);
+  return false;
+}
+
 const options = lireOptions(process.argv.slice(2));
 const dossier = options.garder === null ? resolve(RACINE, PAR_DEFAUT) : controlerGarder(options.garder);
 const nomDossier = relative(RACINE, dossier).split(sep).join('/');
@@ -144,6 +163,11 @@ try {
     });
     durees.push(`tests ${secondes(debutTests)}`);
     if (run.error || run.status !== 0) rouge = 'des tests echouent';
+    // Les types, sans --rapide seulement, après les tests (registre/0131,
+    // tranché 1 et 2) : rouge sur une erreur, pas sur un avertissement.
+    if (!options.rapide && !verifierTypes(durees)) {
+      rouge = rouge === null ? 'astro check echoue' : `${rouge}, astro check echoue`;
+    }
   }
 } catch (erreur) {
   console.error(erreur);

@@ -23,6 +23,10 @@ function langueDu(ctx, chemin) {
   return chemin.split('\\').join('/').match(/\/(fr|en)\/[^/]+\.md$/)?.[1];
 }
 
+// Le type d'une entrée de `hastPlugins`, pour `astro check` (registre/0131) :
+// sans lui, `type: 'raw'` se lit comme une chaîne quelconque, et
+// astro.config.mjs refuse le plugin.
+/** @type {NonNullable<import('@astrojs/markdown-satteri').SatteriProcessorOptions['hastPlugins']>[number]} */
 export const rehypeSchemas = {
   name: 'schemas',
   raw(noeud, ctx) {

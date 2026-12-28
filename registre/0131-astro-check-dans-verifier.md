@@ -79,3 +79,63 @@ Aucun ajout n'atteint l'alerte ni la moitié d'une marge (outillage : marge
      avertissements restent affichés.
   3. **Méthode** : « Session + relecture ». La session écrit test et code,
      un agent neuf relit et casse.
+
+Précision après le questionnaire : la « variable inutilisée » citée dans la
+question des avertissements est un indice (`hint`), pas un avertissement.
+`astro check` affiche les `ts(6133)` avec l'étiquette `warning` mais les
+compte en indices : `0 warnings, 10 hints` (six `ts(6133)` dans
+`ops/images` et `tests`). Le choix « Erreurs seules » n'en change pas.
+
+## Corrections des types
+
+Deux annotations JSDoc, sans code exécuté changé :
+- `astro.config.mjs` : `/** @returns {import('astro').AstroIntegration} */`
+  sur `labo` donne leur type à `command` et `injectRoute` (2 erreurs
+  `ts(7031)`) ;
+- `src/components/schemas/rehype-schemas.mjs` : `/** @type
+  {NonNullable<import('@astrojs/markdown-satteri').SatteriProcessorOptions['hastPlugins']>[number]} */`
+  sur `rehypeSchemas` : sans lui, `type: 'raw'` se lit comme une chaîne
+  quelconque et l'objet ne passe pas pour un `HastPluginEntry` (1 erreur
+  `ts(2322)`). Le type vient de notre dépendance directe, pas de `satteri`,
+  qu'elle tire.
+
+`npm run check` après : `Result (110 files): 0 errors, 0 warnings, 10
+hints`, code 0, 16 s.
+
+**Site inchangé** : `npx astro build --outDir .dist-avant` sur `bcdbfc9`,
+puis `--outDir .dist-apres` après les corrections, comparés par
+`Get-FileHash` fichier par fichier : 78 fichiers de part et d'autre, aucun
+en plus ni en moins, **0 fichier différent**.
+
+## `astro check` dans `verifier`
+
+`ops/verifier.mjs` : une fonction `verifierTypes` lance `astro check` par le
+même binaire que le build (node, sans npx ni shell), après les tests, sans
+`--rapide` seulement (tranché 1), et seulement si le build a réussi ; sortie
+affichée au rouge seulement, comme le build ; la dernière ligne donne
+`check N s` et, au rouge, `ROUGE (astro check echoue)`, ou
+`ROUGE (des tests echouent, astro check echoue)` quand les deux échouent.
+Code de sortie d'`astro check` : 1 sur une erreur, 0 sur avertissements et
+indices (tranché 2, comportement par défaut d'`astro check`). 158 → 182
+lignes (`(Get-Content ops/verifier.mjs).Count`).
+
+**Test** : `tests/verifier-bout-en-bout.test.mjs` révisé pour ce qui
+change : son faux `astro` sait `check` (trace à la racine factice, sortie
+1 si `FAUX_CHECK_ROUGE`). Quatre cas nouveaux : joué sans `--rapide` et
+durée notée, jamais avec `--rapide` même rouge ; check rouge : code 1,
+ROUGE nommé, sa sortie affichée, dossier jetable supprimé ; tests et check
+rouges : les deux causes ; build rouge : pas de check. Avant le code :
+`ℹ tests 20`, `ℹ pass 17`, `ℹ fail 3` (les trois premiers, comportement
+absent ; le quatrième est une garde, vraie avant comme après) ; après :
+`ℹ pass 20`.
+
+**`npm run verifier`** après : `verifier : VERT -- build 5 s, tests 59 s,
+check 13 s, total 78 s`, `ℹ tests 380`, `ℹ pass 380`, `ℹ fail 0`
+(référence 0130 : 61 à 108 s sans check). **Geste réel** : l'annotation de
+`labo` retirée d'`astro.config.mjs`, `npm run verifier` : code 1,
+`Result (110 files): - 2 errors`, `verifier : ROUGE (astro check echoue) --
+build 5 s, tests 59 s, check 13 s, total 77 s` ; fichier rétabli, diff
+revenu à ses 3 lignes.
+
+`.claude/rules/code.md` : la ligne de `npm run verifier` nomme `astro
+check`.
