@@ -96,6 +96,15 @@ plus. Aucun test ne joue ces scripts (`git grep -ln "ops/images" -- tests` :
 planches) : `verifier` resterait vert et la casse ne se verrait qu'au
 prochain passage des scripts d'images.
 
+**Suite** (tranché, 2026-12-28) : écartée. Règle `ignore` relue par
+`uv run --no-project --with pyyaml python -I -c "…"` :
+`[[{"dependency-name": "typescript", "update-types":
+["version-update:semver-major"]}, {"dependency-name":
+"@fontsource/atkinson-hyperlegible-next", "update-types":
+["version-update:semver-major"]}], null]`. `npm run verifier` :
+`verifier : VERT -- build 5 s, tests 56 s, total 61 s`, `ℹ tests 376`,
+`ℹ pass 376`, `ℹ fail 0`.
+
 ## #26 : playwright 1.65.1 → 1.66.1
 
 Notes de version lues (`gh api repos/microsoft/playwright/releases`) :
