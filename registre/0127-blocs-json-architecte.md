@@ -25,3 +25,141 @@ Avec le même chantier :
 - session : 150 ;
 - autre (regard neuf de la skill architecte) : 100 ;
 - revue : 100, un tour.
+
+Méthode : texte seul (`blocs.json` est une donnée lue par la carte, ni
+script, ni test, ni configuration exécutée ; skill `chantier`, « Texte
+seul »). Estimation par rôle reprise à cette méthode, sans changer la
+somme : session 150 ; spec 100 (relecture de la spec par un agent neuf,
+au lieu du regard neuf, qui n'est dû que pour une prévision au seuil) ;
+revue 100, un tour. `cout_estime` reste 350.
+
+**Branche** : `claude/chantier-0127-blocs-27f2b5`, worktree
+`.claude/worktrees/chantier-0116-matrice-654181`, partie de `e2d9c8a`
+(nom `claude/chantier-*` pour les deux vitesses du hook, registre/0106).
+Dépôt public, sans CI sur l'envoi d'une branche (registre/0126, `M71-1`) :
+le poste juge, `npm run verifier`.
+
+## Étape 1 : la carte et les contrôles du projet
+
+Architecte : appelée, cas « aucun fichier de blocs » (c'est l'objet de la
+fiche). Prévision du chantier : `blocs.json` (neuf), cette fiche et
+`JOURNAL_METHODE.md`, tous hors des blocs de code ; aucun bloc budgété
+touché, aucune décision de seuil, donc ni « Décider » ni regard neuf.
+
+Sans `blocs.json`
+(`python ~/.claude/skills/architecte/outils/carte.py --racine .`) : 530
+fichiers lus par `git ls-files`, 12 blocs par défaut, sans budget ; plus gros
+fichier de `src` : `src/layouts/Projet.astro`, 443 lignes.
+
+Contrôles du projet relevés :
+- **lignes par fichier** : `tests/plafond-lignes.test.mjs` (registre/0108),
+  800 lignes au plus pour tout fichier suivi, binaires et `package-lock.json`
+  exclus, exception nommée `public/usecase/dentalsoft/index.html` (2 612
+  lignes). Règle de code (`.claude/rules/code.md`) : 500, 800 en limite dure.
+- **poids servi** : aucun contrôle (`grep -ln "poids\|octets" tests/*.mjs` :
+  seul `plafond-lignes.test.mjs`, qui compte des lignes).
+- **sens des dépendances, doublons, taille des fonctions** : aucun contrôle ;
+  taille des fonctions non mesurée.
+
+### Constat : `"racine_servie": "dist"` refusé par la carte
+
+`dist/` est ignoré par git (`.gitignore`, registre/0109) ; dans un dépôt, la
+carte ne lit que `git ls-files`. Essai :
+
+```
+$ python carte.py --racine . --blocs blocs-dist.json --paires 0
+carte.py : erreur : racine_servie : aucun fichier lu sous ce dossier : dist
+```
+
+De plus, les 21 pages sont des `.astro`, que la carte n'analyse pas
+(analyseurs : JS, TS, HTML, Python, `imports.py`) : une entrée `.astro`
+donnerait le poids du gabarit seul. Le seul écran HTML suivi est la démo
+`public/usecase/dentalsoft/index.html`.
+
+Mesure du site construit, hors git : `npm run build` (21 pages, 23 s), copie
+de `dist/` dans le dossier temporaire de la session, un bloc par page avec son
+`entree`, `"racine_servie": "."`, `"compression": "gzip"` :
+`python carte.py --racine <copie>/dist --blocs blocs-dist.json --paires 0`
+(78 fichiers lus sur le disque). Poids servi gzip, par paire FR / EN :
+
+| Écran | FR | EN | Plus lourd |
+|---|---|---|---|
+| accueil | 21 478 | 21 332 | la page (48 %) |
+| à propos | 10 619 | 10 515 | la page, la CSS commune |
+| mon métier | 11 325 | 11 147 | la page (34 %) |
+| 404 | 11 241 | | la page (34 %) |
+| analyse NPS | 21 536 | 21 073 | la page (49 %) |
+| mises en situation | 21 756 | 21 388 | la page (50 %) |
+| fusion | 49 938 | 48 387 | illustrations SVG (24 %) |
+| audit contenu | 114 033 | 112 254 | captures PNG (49 %) |
+| tableau de bord client | 260 405 | 258 779 | photo JPG (43 %) |
+| UserVoice | 320 628 | 320 487 | captures PNG (51 %) |
+| matrice | 608 505 | 608 321 | captures PNG (60 %) |
+| démo DentalSoft | 57 509 | | la page seule (polices en `url()` non suivies) |
+
+Aucun contrôle de poids au projet : pas d'écart à écrire face à lui. La carte
+compte toute image en `src`, même chargée en différé : ces poids majorent ce
+que reçoit le navigateur à l'ouverture.
+
+### État de référence
+
+`npm run verifier`, sur `e2d9c8a`, dans ce worktree : premier passage rouge,
+9 tests navigateur annulés (`chromium_headless_shell-1248` introuvable) : le
+`node_modules` du worktree avait playwright 1.64.1 quand le verrou dit 1.65.1.
+`npm ci` (code 0, playwright 1.65.1), puis :
+
+```
+verifier : 27 fichiers de tests
+ℹ tests 331
+ℹ pass 331
+ℹ fail 0
+verifier : VERT -- build 18 s, tests 89 s, total 107 s
+```
+
+## Tranché
+
+- **2026-12-28, Jean** (questionnaire, réponse question par question) :
+  1. écrans : `"racine_servie": "public"` (le dossier qu'Astro sert en « / »,
+     suivi par git) et une entrée pour la seule démo DentalSoft ; pages Astro
+     sans entrée, leur poids mesuré une fois ci-dessus ; `M49-1` et `M60-1`
+     notées « adaptées » ;
+  2. budgets de lignes des blocs de code : 1,5 fois la mesure, arrondi ;
+  3. plafond par fichier : 800 partout, celui du test de registre/0108 ;
+     DentalSoft et `package-lock.json` hors plafond, comme dans le test.
+
+## Spec
+
+`blocs.json` à la racine, au format de l'en-tête de `carte.py` (skill
+architecte 1.4).
+
+1. Tête : `"racine_servie": "public"`, `"plafond_lignes": 800`.
+2. Blocs, dans cet ordre (un fichier va au premier bloc qui le couvre) :
+
+| Bloc | Chemins | Lignes (mesure → budget) | Autre |
+|---|---|---|---|
+| `gabarits` | `src/pages/**`, `src/layouts/**`, `src/components/**`, `src/i18n/**`, `src/labo/**`, `src/content.config.ts` | 6 069 → 9 000 | `depend_de` : contenu, styles |
+| `contenu` | `src/contenu/**` | 1 443 → 2 200 | |
+| `styles` | `src/styles/**` | 461 → 700 | |
+| `demo-dentalsoft` | `public/usecase/**` | 2 612, sans budget (figée) | `entree` : `public/usecase/dentalsoft/index.html` ; `plafond_lignes` : null (exception de 0108) |
+| `medias` | `public/**` | sans budget | captures, illustrations, icônes |
+| `images` | `ops/images/**` | 3 141 → 4 700 | `depend_de` : gabarits (`ops/images/404/planche.mjs` lit `src/components/scene/poses.ts`) |
+| `outillage` | `ops/**` | 540 → 800 | `depend_de` : tests (`ops/alertes/phrases-longues.mjs` charge `tests/outils.mjs`) |
+| `tests` | `tests/**` | 4 783 → 7 200 | `depend_de` : outillage (`tests/dependabot.test.mjs`) |
+| `verrou` | `package-lock.json` | sans budget | `plafond_lignes` : null (exclu du test de 0108, fichier généré) |
+| `configuration` | `.github/**`, `.claude/**`, `package.json`, `astro.config.mjs`, `tsconfig.json`, `dev.cmd`, `.gitattributes`, `.gitignore`, `blocs.json` | sans budget | `depend_de` : gabarits (`astro.config.mjs` charge `rehype-schemas.mjs`) |
+| `documentation` | `registre/**`, `prompts/**`, `redaction/**`, `matiere/**`, `docs/**`, `*.md` | sans budget | `doublons` : false (les brouillons de `redaction/` recopient le contenu) |
+
+3. Les quatre `depend_de` hors de `gabarits` consacrent les imports existants
+   entre blocs : décision inscrite ici, au registre (skill architecte,
+   « Mesurer », point 5).
+
+**Critères d'acceptation** :
+- la carte (`carte.py --racine .`) sort en code 0, 0 fichier hors carte,
+  0 dépendance hors du sens déclaré ;
+- chaque bloc budgété est sous 80 % ; aucun fichier en alerte au plafond de
+  800 hors des deux exceptions ;
+- le bloc `demo-dentalsoft` rend un poids servi ;
+- `M49-1` et `M60-1` notées au bloc de vague de `JOURNAL_METHODE.md`
+  (puce « Migrations appliquées ») et le hook de démarrage ne signale plus
+  d'action non notée ;
+- `npm run verifier` vert (331 tests ou plus).
