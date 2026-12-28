@@ -188,3 +188,29 @@ doublons du verrou).
   `python outils\signal_demarrage.py --projet "C:\Users\Jean PERRIER\Portfolio"`
   ne rend plus « action de migration non notée » ;
 - `npm run verifier` vert (331 tests ou plus).
+
+## Relecture
+
+Texte seul (skill `chantier`) : étapes 5 et 6 sautées, aucun test ni code
+écrit ; à leur place, la carte (critères ci-dessus) et `npm run verifier`.
+
+`npm run verifier` sur `24dd974` : code 0.
+
+```
+verifier : 27 fichiers de tests
+ℹ tests 331
+ℹ pass 331
+ℹ fail 0
+ℹ cancelled 0
+verifier : VERT -- build 20 s, tests 151 s, total 171 s
+```
+
+| Tour | Verdict | Nature | Défauts | Tests manquants | Même famille ou nés d'une correction |
+|---|---|---|---|---|---|
+| 1 | NE PASSE PAS | complet, sur `24dd974` (94 118 tokens au harnais) | 2 (journal : puce « Vérification » sans durée, puce « Fiches closes » sans coûts) | 0 | 0 |
+
+Tour 1 : `blocs.json` conforme à la spec point par point ; carte en code 0,
+0 hors carte, `hors_sens` vide pour les onze blocs ; refus de `dist`
+reproduit (code 2). Les deux puces corrigées : les seules de la section qui
+renvoyaient à la fiche au lieu de donner le chiffre (`grep -n "voir registre/0127" JOURNAL_METHODE.md` :
+aucune autre ligne après correction).
