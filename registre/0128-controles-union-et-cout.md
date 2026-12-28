@@ -2,7 +2,7 @@
 
 | nature | etape | statut | cout_estime | cout_reel | modele |
 |---|---|---|---|---|---|
-| `chantier` | `outil` | `ouvert` | 550 | | `claude-opus-5-5` |
+| `chantier` | `outil` | `clos 2026-12-28` | 550 | 1014 | `claude-opus-5-5, claude-sonnet-5-5` |
 
 **Origine** : migration vers le modèle vibe-coding 4.8 (registre/0126),
 contrôles nouveaux du vérifieur du modèle (section « De 4.3 à 4.4 » du guide
@@ -384,3 +384,101 @@ fichiers rétablis) : les quatre cassures du tour 2 et les cinq du tour 1
 rougissent toutes (1 ou 2 tests chacune) ; code intact : 47 tests, 47 verts.
 `wc -l` : `tests/titres-union.test.mjs` 245, `tests/registre-statut.test.mjs`
 285.
+
+**Tour 3** (agent neuf, rôle revue, `claude-opus-5-5`, `prompts/0128-revue-3.md`,
+102 674 tokens au harnais), ciblé sur les corrections du tour 2, sur
+`1104e0e` ; avant lui, `npm run verifier` sur `1104e0e` : `376 tests, 376
+verts`, `verifier : VERT -- build 10 s, tests 127 s, total 138 s`. Verdict
+**PASSE SOUS RÉSERVE** (« code juste ») : les problèmes du tour 2 corrigés à
+la garde, `fautesRegistre` et `fautesUnion` aux mêmes messages, ordre et
+verdict ; une lecture de colonne non tenue par un test, dans `coutDe`
+(`(colonnes.get('statut') ?? '')` remplacé par sa lecture nue ou par
+`?? 'clos'` : 47 verts). Remarques non bloquantes : le test de `fautesUnion`
+vérifie le premier mot de chaque faute ; le passage des exceptions à
+`fautesCouts` n'était tenu que par le test du dépôt.
+
+**Après la réserve** (session, aucun code changé, pas de nouveau tour) : un
+cas `chantier` sans colonne `statut` au test « sans objet » de `coutDe` ; une
+exception non chiffrée (`—`) qui doit passer, au test de `fautesRegistre`.
+Rejeu des douze cassures des trois tours (script, fichiers rétablis) : toutes
+rougissent (1 ou 2 tests) ; code intact : 47 tests, 47 verts.
+
+| Tour | Verdict | Nature | Défauts | Tests manquants | Même famille ou nés d'une correction |
+|---|---|---|---|---|---|
+| 1 | NE PASSE PAS | complet, sur `8d59093` | 1 (garde des exceptions sans colonne `statut`) | 4 | 0 |
+| 2 | NE PASSE PAS | ciblé, sur `dd1a47a` ; rendu PASSE SOUS RÉSERVE, compté NE PASSE PAS (l'assemblage extrait pour être testé) | 0 | 3 | 3 (colonne absente de la garde ; assemblage des boucles du dépôt, famille manquante du tour 1) |
+| 3 | PASSE SOUS RÉSERVE | ciblé, sur `1104e0e` | 0 | 1 | 1 (colonne absente, dans `coutDe`) |
+
+## Clôture
+
+**Coût réel : 1014** (milliers de tokens, convention de registre/0111) :
+contexte de la session au relevé de clôture, 271 (`get_usage` : 270 545
+tokens, relevé avant l'écriture de cette section), plus chaque sous-agent au
+harnais.
+
+| Rôle | Estimé (550 ; nouvelle somme 650) | Réel |
+|---|---|---|
+| session | 150 (220) | 271 (270 545) |
+| spec | 0 (50) | 114 (114 041) |
+| tests | 100 | 220 : série de la spec, 108 (107 768) ; cassures, 112 (111 855) |
+| code | 100 | 87 (87 390) |
+| revue | 200, deux tours (180) | 323 en trois tours : 119 (119 144), 101 (100 847), 103 (102 674) |
+| corrections | 0 | 0 (faites par la session, comptées dans son contexte) |
+| total | 550 (650) | 1014, écart ×1,84 (×1,56 sur la nouvelle somme) |
+
+**Cause de l'écart** : la revue a pris trois tours au lieu de deux (+143 sur
+les 180 de la nouvelle somme), les tours 2 et 3 venant de la même famille
+(une lecture de colonne qui peut manquer, l'assemblage des contrôles du
+dépôt) ; les tests ont coûté deux agents, la série de la spec et les
+cassures, chacun au prix d'un sous-agent entier (+120) ; la spec par un
+sous-agent manquait à l'estimation d'origine (+114) ; la session dépasse sa
+nouvelle somme de 51 (recensement, deux questionnaires, quatre verifiers
+complets). Le code seul est sous son estimation. Mesure complète : aucun
+sous-agent sans relevé.
+
+**Écart médian, méthode skill complète** (cinq derniers clos, 0128 compris,
+calculé à la main) : 0108 ×3,06, 0115 ×4,62, 0117 ×2,37, 0120 ×11,47, 0128
+×1,84 ; médiane **×3,06** (avant 0128 : ×4,62). Au-delà de ×1,5 : les quatre
+autres fiches sont estimées avant la règle de registre/0111 ; par rôle, ce
+sont la revue et les tests qui dépassent ici. Pour un chantier de code
+`skill complète` : prévoir trois tours de revue de 100, et deux agents de
+tests (spec, cassures).
+
+**Modèles** : `claude-opus-5-5` pour la session, la spec et les trois
+revues ; `claude-sonnet-5-5` pour les tests, les cassures et le code ; aucune
+remontée.
+
+**Mise en commun** : `mulberry32` dans `tests/outils.mjs` (15 lignes, faite
+avant le code, sans commit à part : hook rouge aux souches) ; aucun
+remplacement hors des fichiers du chantier, aucun refusé.
+
+**Plafond** : bloc `tests` remesuré
+(`python ~/.claude/skills/architecte/outils/carte.py --racine . --paires 0`,
+sur `1104e0e`) : 5 267 lignes pour 7 200 (73 %), sous l'alerte (5 760) ;
+ajout réel 484 lignes pour 250 prévus à l'étape 1 et 320 à la spec (masse,
+puis tests de l'assemblage) ; 0 hors carte, code 0. Fichiers :
+`tests/titres-union.test.mjs` 245, `tests/registre-statut.test.mjs` 286,
+sous 500.
+
+**Décisions hors spec** : le parent d'un double rendu comme le titre parent
+immédiat (choix du code) ; l'assemblage des deux contrôles du dépôt extrait en
+fonctions (`fautesTitres`, `fautesCouts`, `fautesRegistre`, `fautesUnion`)
+pour être testé, à la demande des revues.
+
+**CI** : aucune sur l'envoi d'une branche (`M71-1` écartée) ; `deploy.yml`
+sur `0a926f6` (fusion de 0127), run 52306167431, succès, 94 s
+(`gh run list --workflow deploy.yml`) ; celui de la fusion de 0128 se relève à
+la vague suivante.
+
+## Reste
+
+- Clôture avec langue (```` ```sh ````) : `titresEnDouble` et `enTete` la
+  lisent comme une fermeture (`startsWith`), règle du modèle ; au rendu
+  Markdown, une clôture fermante n'a pas de langue. Faux vert et faux rouge
+  possibles (revue, tour 1), aucun cas dans `PASSATION.md` ni
+  `JOURNAL_METHODE.md` aujourd'hui. À trancher par Jean si un fichier en union
+  reçoit des blocs de code.
+- `enTete` garde la dernière de deux colonnes homonymes (l'ancien
+  `indexOf`, la première) : cas artificiel, non testé.
+- Le mélange des colonnes du contrôle de masse (`sort(() => a() - 0.5)`) n'est
+  pas uniforme ; sans effet sur le verdict.

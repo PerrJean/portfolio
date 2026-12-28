@@ -135,6 +135,7 @@ test('coût : une fiche qui n\'est pas un chantier clos est sans objet', () => {
   assert.equal(verdict({ nature: '`arbitrage`', cout_reel: '' }), 'sans objet');
   assert.equal(verdict({ statut: '`ouvert`', cout_reel: '' }), 'sans objet');
   assert.equal(verdict({ statut: '`écarté 2026-12-28`', cout_reel: '—' }), 'sans objet');
+  assert.equal(coutDe('| nature | cout_reel |\n|---|---|\n| `chantier` | — |\n').verdict, 'sans objet');
 });
 
 test('coût : colonnes lues par leur nom, quel que soit l\'ordre', () => {
@@ -245,8 +246,8 @@ test('contrôle du coût : seul un chantier clos chiffré, ou en exception, pass
 const fautesRegistre = (lues, lire, exceptions) => [...fautesExceptions(exceptions, lire), ...fautesCouts(lues, exceptions)];
 
 test('contrôle du registre : exception caduque et coût manquant, chacun signalé', () => {
-  const lues = [['0901-b.md', fiche({ cout_reel: '514 (revue)' })], ['0904-e.md', fiche({ cout_reel: '120' })]];
-  const fautes = fautesRegistre(lues, (n) => lues.find(([f]) => f.startsWith(n))?.[1] ?? null, new Map([['0904', SRC]]));
+  const lues = [['0901-b.md', fiche({ cout_reel: '514 (revue)' })], ['0904-e.md', fiche({ cout_reel: '120' })], ['0905-f.md', fiche({ cout_reel: '—' })]];
+  const fautes = fautesRegistre(lues, (n) => lues.find(([f]) => f.startsWith(n))?.[1] ?? null, new Map([['0904', SRC], ['0905', SRC]]));
   assert.equal(fautes.length, 2);
   assert.match(fautes[0], /^registre\/0904 : exception caduque/);
   assert.match(fautes[1], /^registre\/0901-b\.md : chantier clos/);

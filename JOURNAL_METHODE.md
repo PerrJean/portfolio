@@ -75,3 +75,21 @@ Migration du modèle 4.2 vers 4.8, puis évaluation de la section « à paraîtr
   - `M42-1` | appliquée | `blocs.json` écrit par la skill architecte (730cf8d, registre/0127)
   - `M49-1` | adaptée | entrée pour la seule démo DentalSoft, seul écran HTML suivi ; les pages `.astro` n'ont pas d'entrée, la carte ne les lit pas (730cf8d)
   - `M60-1` | adaptée | `"racine_servie": "public"`, le dossier qu'Astro sert en « / » ; `"dist"` refusé par la carte, `dist/` étant hors de git (730cf8d)
+
+### 2026-12-28 — Contrôles de l'union et du coût (registre/0128)
+
+Deux contrôles du vérifieur du modèle 4.4, laissés par la migration (registre/0126, Q6) et menés en tests `node --test` : aucun titre en double sous un même parent dans `PASSATION.md` et `JOURNAL_METHODE.md` (`tests/titres-union.test.mjs`), un `cout_reel` en nombre pour chaque chantier clos (`tests/registre-statut.test.mjs`), avec 28 exceptions nommées par Jean pour les fiches d'avant registre/0111.
+
+#### Bloc de vague
+
+- Constats :
+  - mineur | union | essai dans un dépôt git jetable (`PASSATION.md merge=union`) : une même section ajoutée en fin de fichier par deux branches n'est pas recopiée (git voit un ajout identique, `doubles: []`) ; elle l'est quand elle est ajoutée à deux endroits différents (`lignes: [6, 12]`), et deux corps différents sous un même titre se mêlent sans titre recopié | le commentaire de `modele/.gitattributes` (« ce que l'union recopie deux fois ») laisse croire que tout ajout commun est recopié | dans le guide et `modele/.gitattributes`, dire le cas qui recopie (même section à deux endroits) et celui que le contrôle ne voit pas (corps mêlés) | test écrit tel quel ; le cas réel est joué dans registre/0128, famille 5 des cassures
+  - mineur | méthode | le `pre-commit` joue les tests du disque : aucun commit possible des tests aux souches rouges, ni point d'étape avant l'agent du code, ni commit de refacto à part avant le code | la skill `chantier` (étapes 5 et 6, garde-fous) suppose une branche où un commit rouge passe | dans la skill `chantier`, dire que tests et code se committent ensemble quand le hook du projet joue les tests | tests, mise en commun et code committés ensemble (`c826ea2`)
+  - mineur | migration | `modele/verifier` refuse un `cout_reel` vide seulement : `—` ou `non mesurable` passent, alors que la convention demande un nombre seul | contrôle écrit sur le vide | dans `modele/verifier`, exiger un nombre (espace de milliers admise) et nommer les exceptions | nombre exigé, 28 exceptions nommées, chacune gardée « caduque » si sa fiche change
+- Fiches closes : 0128, estimé 550, réel 1014 (session 271, spec 114, tests 220 en deux agents, code 87, revue 323 en trois tours), écart ×1,84
+- Vérification : `npm run verifier` complet : 129 s (build 12 s, tests 117 s) sur `0a926f6`, état de référence, 331 tests ; 179 s sur `8d59093`, 371 tests ; 138 s sur `dd1a47a`, 374 tests ; 138 s sur `1104e0e`, 376 tests ; hook en vitesse rapide : 45 s sur `c826ea2`, 358 tests ; CI : aucune sur l'envoi d'une branche (`M71-1` écartée) ; `deploy.yml` sur `0a926f6` (fusion de 0127), run 52306167431, succès, 94 s ; celui de la fusion de 0128 à relever par la vague suivante
+- Allers-retours avec l'auteur : aucun (un questionnaire de quatre questions et la validation de la spec, chacun répondu en une fois)
+- Signaux atteints : aucun (réel ×1,84 de l'estimé, sous le double)
+- Mesures pour le modèle :
+  - 4.4, contrôles nouveaux du vérifieur (titres en double d'un fichier en union, `cout_reel` d'un chantier clos) | 0 titre en double dans les deux fichiers en union (`node --test tests/titres-union.test.mjs`) ; 30 chantiers clos sans nombre seul recensés, 28 en exception nommée, 2 à espace de milliers admis (registre/0128) ; 12 cassures jouées, toutes vues | une recopie par l'union rougit le vérifieur | atteint : section recopiée sur une copie jetable, code 1 et la ligne de la copie citée
+- Migrations appliquées : aucune (l'action « `verifier`, contrôles nouveaux » de registre/0126 n'a pas d'identifiant M)
