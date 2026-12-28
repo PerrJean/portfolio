@@ -12,8 +12,14 @@ updates:
     # typescript 5 ou 6, et npm ci échoue avec 7 (registre/0129). À retirer
     # quand une version de @astrojs/check accepte typescript 7
     # (`npm view @astrojs/check peerDependencies`).
+    # La police reste en 5 : la 6 ne fournit plus de WOFF 1, que lit
+    # ops/images/commun/police.mjs pour dessiner les illustrations ; le
+    # texte du site n'y gagne rien de visible (registre/0130). À retirer si
+    # police.mjs apprend à lire le WOFF 2.
     ignore:
       - dependency-name: typescript
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@fontsource/atkinson-hyperlegible-next'
         update-types: ['version-update:semver-major']
   - package-ecosystem: github-actions
     directory: /
