@@ -2,7 +2,7 @@
 
 | nature | etape | statut | cout_estime | cout_reel | modele |
 |---|---|---|---|---|---|
-| `chantier` | `outil` | `en cours` | 450 | | `claude-opus-5-5` |
+| `chantier` | `outil` | `clos 2026-12-28` | 450 | 814 | `claude-opus-5-5` |
 
 Méthode : texte seul
 
@@ -193,7 +193,8 @@ Par Jean, 2026-12-28, au questionnaire (« question par question ») :
 
 ## Fait
 
-- `3b6ec39` : `CLAUDE.md` de 768 à 400 mots (`wc -w CLAUDE.md`) ; règles
+- `3b6ec39`, puis les corrections de revue : `CLAUDE.md` de 768 à 399 mots
+  (`wc -w CLAUDE.md`) ; règles
   déplacées mot pour mot dans `.claude/rules/` : `code.md` (règles de code,
   « Comment on lance »), `tests.md` (« un test attend une condition, jamais
   une durée », 4.5), `redaction.md` (relevé des lourdeurs, postes visés),
@@ -231,6 +232,33 @@ Par Jean, 2026-12-28, au questionnaire (« question par question ») :
   `M60-1`) et registre/0128 (titres en double des fichiers en union,
   `cout_reel` des chantiers clos).
 
+## Tours de revue
+
+| Tour | Verdict | Nature | Défauts | De la famille d'avant ou nés de la correction |
+|---|---|---|---|---|
+| 1 | NE PASSE PAS | complet, `CLAUDE.md` d'avant contre d'après | 1 règle perdue, 1 affaiblie | — |
+| 2 | NE PASSE PAS | complet, tout le diff | 1 bloquant (estimation « ajustée », contraire à 0111), 9 mineurs | 0 |
+| 3 | NE PASSE PAS | ciblé, corrections du tour 2 | 1 (« si besoin » laissait sauter la lecture) | 1, né de la correction du point 7 |
+| 4 | PASSE | ciblé, une ligne de `CLAUDE.md` | 0 | 0 |
+
+Le tour 4 dépasse le plafond de trois tours de la skill (texte seul) : Jean
+l'a demandé le 2026-12-28 (« Un 4e tour ciblé »), plutôt que de clore sans.
+
+## Clôture (2026-12-28)
+
+- **Vérification** : `npm run verifier` sur `85eee02` plus la ligne du tour
+  4 (texte seul) : 331 tests, 331 verts, 76 s ; hook complet vert à
+  l'intégration de `main` (`cd10115`, `f76061a` compris, playwright 1.65.1).
+- **Coût réel** : 814, relevé au harnais (registre/0111) : session
+  340 (`get_usage`), sous-agents 474 : spec 109, revue tour 1 89, tour
+  2 118, tour 3 87, tour 4 73. Estimé 450 : session 150 pour 340 réels,
+  sous-agents 300 (trois prévus) pour 474 (cinq).
+- **Cause de l'écart** : deux tours de revue de plus que prévu, nés de la
+  compression de `CLAUDE.md` et d'une phrase de la convention écrite au-delà
+  du tranché ; une session longue (six sections du guide et le CHANGELOG
+  lus, deux séries de questions, une reposée).
+- Aucune remontée de modèle ; un seul modèle.
+
 ## Reste
 
 - Hors du dépôt, pour la discussion maître : le `CLAUDE.md` global du poste
@@ -238,6 +266,13 @@ Par Jean, 2026-12-28, au questionnaire (« question par question ») :
   vérification (4.5), ni « Tout refus de hook se corrige ou se signale »
   (CHANGELOG) ; reports à la main que nomment les sections « Côté
   `global/` ». Le Portfolio n'est pas inscrit dans `outils/projets-lus.json`.
+- Relevé par la relecture du tour 2, hors de ce chantier : le texte de
+  registre/0124 venu de `main` écrit le chemin du profil du poste
+  (`…\.local\share\ms-playwright`) dans le dépôt public ; registre/0121 le
+  faisait déjà. À confirmer avec Jean.
+- `CLAUDE.md` : l'exception « sauf si déjà en contexte » de la consigne de
+  lecture est tombée au tour 3 ; relire une règle déjà lue ne coûte que des
+  tokens.
 - Trois tests sans source citée (`accessibilite`, `brouillons`, `liens`) :
   à compléter au passage d'un chantier qui les touche.
 - `tests/infobulles-navigateur.test.mjs` attend des durées (`setTimeout`
