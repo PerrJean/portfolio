@@ -2,7 +2,7 @@
 
 | nature | etape | statut | cout_estime | cout_reel | modele |
 |---|---|---|---|---|---|
-| `chantier` | `outil` | `en cours` | 300 | | `claude-opus-5-5` |
+| `chantier` | `outil` | `clos 2026-12-28` | 300 | 285 | `claude-opus-5-5` |
 
 **Origine** : registre/0124, « Majeures » : les PR Dependabot #16
 (typescript 6.0.3 → 7.0.2), #1 (actions/setup-python 5 → 7), #2
@@ -47,7 +47,7 @@ Entrées utilisées par nos workflows : `checkout` aucune ; `setup-node`
 
 | action | de → à | ruptures lues | effet ici |
 |---|---|---|---|
-| checkout | v5 → v7 | v6 : identifiants persistés dans un fichier à part ; v7 : refus d'extraire une PR de fork sous `pull_request_target` et `workflow_run`, module ESM | aucun : aucune étape git après l'extraction, workflows en `push` et `pull_request` |
+| checkout | v5 → v7 | v6 : identifiants persistés dans un fichier à part ; v7 : refus d'extraire une PR de fork sous `pull_request_target` et `workflow_run`, module ESM | aucun : aucune étape git après l'extraction, workflows en `push`, `workflow_dispatch` et `pull_request` ; les PR de Dependabot partent d'une branche du dépôt, pas d'un fork |
 | setup-node | v4 → v7 | v5 : action en Node 24 (runner ≥ 2.327.1), cache automatique si `packageManager` ; v6 : cache automatique limité à npm ; v7 : export factice de `NODE_AUTH_TOKEN` retiré, ESM | aucun : runners hébergés par GitHub, `cache: npm` déclaré, pas de `packageManager`, aucune publication npm |
 | setup-python | v5 → v7 | v6 : action en Node 24 ; v7 : entrée `pip-install` retirée, ESM | aucun : `pip-install` non utilisé |
 
@@ -78,6 +78,64 @@ Jean, 2026-12-28, questionnaire (« question par question ») :
 3. **Méthode** : « Session + une relecture ». La session fait les montées,
    un sous-agent neuf relit le diff, `verifier` et la CI jugent.
 
+## Montées
+
+Une à la fois, chacune suivie de `npm run verifier` complet, puis d'un
+commit (le hook joue la vitesse rapide des branches `claude/chantier-*`) et
+d'un envoi de la branche. Aucun test ne fige les versions des actions
+(`git grep -nE "@v[0-9]|setup-node|setup-python|checkout" -- tests` : rien).
+
+| montée | commit | `npm run verifier` | hook |
+|---|---|---|---|
+| checkout 5 → 7 (PR #2) | `9e0a867` | VERT, 376/376, 73 s | VERT, 367 tests, 18 s |
+| setup-node 4 → 7 (PR #3) | `c2c6f01` | VERT, 376/376, 66 s | VERT, 14 s |
+| setup-python 5 → 7 (PR #1) | `c962d81` | VERT, 376/376, 66 s | VERT, 13 s |
+| typescript : règle `ignore` (PR #16) | `c377016` | VERT, 376/376, 81 s | VERT, 15 s |
+
+La règle `ignore` relue par
+`uv run --no-project --with pyyaml python -c "…"` :
+`[[{"dependency-name": "typescript", "update-types":
+["version-update:semver-major"]}], null]` (écosystème npm seul).
+
+## Revue
+
+**Tour 1** (agent neuf, rôle revue, `claude-opus-5-5`, `prompts/0129-revue.md`,
+100 525 tokens au harnais), complet, sur `c377016` : **PASSE**. Tags `v7`
+présents et alignés sur la dernière version (checkout v7.0.1, setup-node
+v7.2.0, setup-python v7.1.0) ; entrées `node-version`, `cache`,
+`python-version` présentes dans l'`action.yml` de `v7` ; fiche conforme aux
+notes, à `npm view` et `npm ls` ; règle `ignore` valide contre le schéma
+SchemaStore `dependabot-2.0.json`. Cinq cassures, toutes vues :
+`update-types` sans préfixe, `dependency_name`, `update-types` en scalaire
+(refusés par le schéma), tag `v8` (HTTP 404), `pip-install` (1 dans
+l'`action.yml` de `v6`, 0 dans celui de `v7`). Remarque non bloquante
+reprise : `deploy.yml` a aussi `workflow_dispatch` (tableau des notes).
+
+| Tour | Verdict | Nature | Défauts | Tests manquants | Même famille ou nés d'une correction |
+|---|---|---|---|---|---|
+| 1 | PASSE | complet, sur `c377016` | 0 | 0 | 0 |
+
+## Clôture
+
+**Coût réel : 285** (milliers de tokens, convention de registre/0111) :
+
+| rôle | estimé | réel |
+|---|---|---|
+| session | 200 | 184 (`get_usage`, contexte de la session à la clôture : 184 354) |
+| revue | 100, un tour | 101 (100 525 au harnais), un tour |
+| autres | 0 | 0 |
+| total | 300 | 285, écart ×0,95 |
+
+**Cause de l'écart** : aucune à corriger ; un seul tour de revue, comme
+prévu, et pas d'agent de tests ni de code (tranché 3).
+
+**Écart médian, méthode session seule** : aucune autre fiche close ne porte
+`Méthode : session seule` (`git grep -l "^Méthode : session seule"
+registre` : 0129 seule) ; médiane sur une fiche, **×0,95**.
+
+**CI** : aucune sur l'envoi d'une branche (`M71-1` écartée) ; la CI qui
+juge est `deploy.yml` sur le commit de fusion poussé dans `main`.
+
 ## Reste
 
 - `astro check` porte 3 erreurs dans `astro.config.mjs` et n'est joué par
@@ -86,3 +144,6 @@ Jean, 2026-12-28, questionnaire (« question par question ») :
 - `actions/upload-pages-artifact@v5` et `actions/deploy-pages@v5`, dans
   `deploy.yml`, hors du champ de ce chantier : Dependabot les proposera
   s'il en sort une majeure.
+- setup-node v7 documente un risque d'empoisonnement du cache (PR #1567 de
+  `actions/setup-node`) ; `cache: npm` de `deploy.yml` non évalué à ce
+  titre (revue, remarque non bloquante).
