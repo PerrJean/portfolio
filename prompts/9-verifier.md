@@ -6,7 +6,7 @@ et critères d'acceptation : c'est ton plan, en entier), puis
 registre/0106).
 
 Tu travailles dans le worktree que te donne la session, sur sa branche,
-jamais dans `C:\Users\Jean PERRIER\Portfolio` lui-même : d'autres sessions y
+jamais dans `~\Portfolio` lui-même : d'autres sessions y
 travaillent. Cette branche ne s'appelle pas `chantier/*` : chaque commit y
 joue le hook complet, bloquant ; c'est connu (voir la fiche). Ne committe pas,
 la session le fera.

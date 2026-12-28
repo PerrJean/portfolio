@@ -6,7 +6,7 @@ tu ne modifies aucun fichier du site, Jean valide avant.
 
 ## Ce que tu lis
 
-1. La ligne éditoriale : `C:\Users\Jean PERRIER\.claude\skills\ligne-editoriale\SKILL.md`.
+1. La ligne éditoriale : `~\.claude\skills\ligne-editoriale\SKILL.md`.
 2. Le texte **tel que le recruteur le lit** : construis le site
    (`npx astro build --outDir .dist-releve`) et lis le texte visible des huit
    pages (accueil, deux projets, à propos, en FR et en EN). Retrouve ensuite

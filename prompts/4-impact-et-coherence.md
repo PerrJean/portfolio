@@ -3,7 +3,7 @@
 Le portfolio de Jean (Astro, FR puis EN en miroir) a été relu par un agent en
 contexte neuf et par un recruteur. Jean a tranché ; tu appliques. Deux
 fichiers à lire d'abord : `redaction/revue-complete.md` (les constats, avec
-fichier:ligne) et `C:\Users\Jean PERRIER\.claude\skills\ligne-editoriale\SKILL.md`.
+fichier:ligne) et `~\.claude\skills\ligne-editoriale\SKILL.md`.
 Les textes vivent dans `src/contenu/projets/{fr,en}/*.md`, le schéma dans
 `src/components/schemas/chaine-audit.mjs`, la référence dans
 `redaction/*.fr.md` (à aligner).

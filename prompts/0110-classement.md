@@ -1,6 +1,6 @@
 # 0110 — Brief : proposer un statut pour les fiches anciennes du registre
 
-Worktree : `C:\Users\Jean PERRIER\Portfolio\.claude\worktrees\chantier-0110-registre-4f4bc8`.
+Worktree : `~\Portfolio\.claude\worktrees\chantier-0110-registre-4f4bc8`.
 Windows : Git Bash ou PowerShell 7 ; chemins du profil entre guillemets.
 
 Les fiches du registre antérieures au 2026-11-05 n'ont pas de colonne

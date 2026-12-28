@@ -43,7 +43,7 @@ quelques tests) : rien de cela n'est touché ici.
 
 ## Carte des blocs
 
-`python "C:\Users\Jean PERRIER\.claude\skills\architecte\outils\carte.py"
+`python "~\.claude\skills\architecte\outils\carte.py"
 --racine .` sur `efd8793` : code 0, « Hors carte : aucun fichier ».
 
 | bloc touché | mesure | plafond | marge (moitié) | ajout estimé |

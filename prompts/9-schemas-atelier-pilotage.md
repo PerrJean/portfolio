@@ -60,7 +60,7 @@ le script `planche.mjs` (SVG composé puis `sharp`, déjà installé, aucun
 paquet ; police en chemins comme la Fusion). **Regarde la planche** (outil
 Read) et corrige ce qui se lit mal. Passe chaque SVG au vérificateur avec
 des **chemins Windows** (`python ops/hooks/verifier_confidentialite.py
-<chemin>` depuis `C:\Users\Jean PERRIER\Portfolio`) : il doit se taire.
+<chemin>` depuis `~\Portfolio`) : il doit se taire.
 
 Pour chaque schéma, propose aussi son texte alternatif (`alt`) et sa
 légende, FR et EN, dans ton rapport. Tu ne touches ni à `src/`, ni aux

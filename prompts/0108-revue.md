@@ -1,6 +1,6 @@
 # 0108 — Brief : revue du test du plafond de 800 lignes
 
-Worktree : `C:\Users\Jean PERRIER\Portfolio\.claude\worktrees\chantier-0108-plafond-800-82639d`.
+Worktree : `~\Portfolio\.claude\worktrees\chantier-0108-plafond-800-82639d`.
 Windows : Git Bash ou PowerShell 7, `node` dans le PATH.
 
 Tu n'as vu ni la spec s'écrire ni le test s'écrire. Lis :

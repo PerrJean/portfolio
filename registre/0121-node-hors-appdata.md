@@ -18,10 +18,10 @@ n'existe pas hors de ce cache : seuls les processus lancés par l'app Claude
 terminal ouvert hors de Claude, non. `dev.cmd` hors de Claude non plus.
 
 **Correction** (session principale, accord de Jean « ok go ») :
-- `FNM_DIR` (variable utilisateur) = `C:\Users\Jean PERRIER\.local\share\fnm`,
+- `FNM_DIR` (variable utilisateur) = `~\.local\share\fnm`,
   hors d'AppData, comme les outils de `uv` ; `fnm install 24.20.0` ;
 - dans le PATH utilisateur, l'entrée `AppData\Roaming\fnm\…\installation`
-  remplacée par `C:\Users\Jean PERRIER\.local\share\fnm\node-versions\
+  remplacée par `~\.local\share\fnm\node-versions\
   v24.20.0\installation` (copie de `HKCU\Environment` prise avant) ;
 - `dev.cmd` et le secours de `ops/hooks/pre-commit` pointent le nouveau
   dossier (le secours du hook passe aussi de `$APPDATA`, chemin Windows qui

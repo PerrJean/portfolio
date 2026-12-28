@@ -5,7 +5,7 @@ Le portfolio de Jean (site statique Astro 7, FR par défaut, EN en miroir sous
 maquette. Tu les portes dans le site. Deux fichiers à lire d'abord, hors du
 dépôt : la maquette validée, une feuille posée par-dessus `dist/` et le
 script de son panneau —
-`C:/Users/JEANPE~1/AppData/Local/Temp/claude/C--Users-Jean-PERRIER-AuditContenu/92ad5454-895c-455c-bb53-093f784c6edb/scratchpad/maquette/maquette.css`
+`maquette/maquette.css`, dans le scratchpad de la session qui l'a validée,
 et `maquette.js` dans le même dossier. Le registre/0089 dit le pourquoi et
 les valeurs retenues.
 

@@ -1,8 +1,8 @@
 # 0128 — Brief : revue (tour 1, complet)
 
-Worktree : `C:\Users\Jean PERRIER\Portfolio\.claude\worktrees\chantier-0110-registre-4f4bc8`
+Worktree : `~\Portfolio\.claude\worktrees\chantier-0110-registre-4f4bc8`
 (travaille là, et nulle part ailleurs ; copies jetables sous
-`C:\Users\Jean PERRIER\AppData\Local\Temp\claude\s\467199083747\scratchpad`).
+le scratchpad de la session).
 Windows : PowerShell 7 ou Git Bash, `node` 24 dans le PATH.
 
 Tu n'as vu ni les tests ni le code s'écrire. Tu juges le diff contre la spec.
@@ -27,7 +27,7 @@ Tu n'as vu ni les tests ni le code s'écrire. Tu juges le diff contre la spec.
      exceptions est exactement celle du tranché ;
    - vert sur le poste seul : rien ne dépend du shell, de la locale, de
      `core.autocrlf`, de l'ordre de `readdirSync`, du chemin du dépôt (espace
-     dans `C:\Users\Jean PERRIER`) ; `git` lancé avec `cwd: RACINE` ;
+     dans le chemin du profil) ; `git` lancé avec `cwd: RACINE` ;
    - sécurité : `execFileSync` sans shell, aucune entrée tirée d'un fichier
      passée en argument de commande ;
    - règles de code : fonction au plus 80 lignes, fichier sous 500 ;

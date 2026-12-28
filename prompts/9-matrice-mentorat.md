@@ -90,6 +90,6 @@ s'affiche : `npx astro build --outDir .dist-redaction`, puis supprime
 six H2 en FR, et toute phrase où tu as hésité sur la règle de l'écart.
 
 Environnement : Windows, Git Bash, worktree
-`C:\Users\Jean PERRIER\Portfolio\.claude\worktrees\chantier-0116-matrice-654181`
+`~\Portfolio\.claude\worktrees\chantier-0116-matrice-654181`
 (travaille là, nulle part ailleurs). Node, s'il manque :
 `export PATH="$APPDATA/fnm/node-versions/v24.20.0/installation:$PATH"`.

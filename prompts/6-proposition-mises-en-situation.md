@@ -23,7 +23,7 @@ page, à valider par Jean.
   **Figma et tout ce qui ne se lit pas** : ne force rien, note-le dans la
   liste des documents inaccessibles.
 - Pour la forme d'une page projet : `redaction/audit-contenu.fr.md` et
-  `C:\Users\Jean PERRIER\.claude\skills\ligne-editoriale\SKILL.md`.
+  `~\.claude\skills\ligne-editoriale\SKILL.md`.
 
 ## Tu lis, tu ne fais rien d'autre
 
@@ -71,6 +71,6 @@ Jean en retient. Date, en mois et année.
    URL dans ton rapport (les URL restent dans les notes hors dépôt).
 4. Passe `redaction/mises-en-situation.fr.md` au vérificateur avec un **chemin
    Windows** (`python ops/hooks/verifier_confidentialite.py <chemin>` depuis
-   `C:\Users\Jean PERRIER\Portfolio`) : il doit se taire.
+   `~\Portfolio`) : il doit se taire.
 
 Ne touche à aucun autre fichier du dépôt, ne commite rien.

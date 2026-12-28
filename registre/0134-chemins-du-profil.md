@@ -49,7 +49,7 @@ puis `deploy.yml` sur `main`. Aucune autre session n'écrit dans le dépôt.
 Script de la session (scratchpad), qui lit chaque fichier de `git ls-files`
 en octets, binaires compris, et range chaque début de chemin de profil
 (lecteur, deux-points, `Users`, barres simples ou doublées ; forme Git Bash
-`/c/Users/` ; forme des dossiers de projet de l'agent, lecteur, deux tirets,
+`/c/Users/<nom>` ; forme des dossiers de projet de l'agent, lecteur, deux tirets,
 `Users-`) d'après le dossier qui suit le nom, sur `0157517` :
 
 ```
@@ -66,7 +66,7 @@ en octets, binaires compris, et range chaque début de chemin de profil
    1    1 fichier(s)  autre dossier du profil (claude-config)
    1    1 fichier(s)  autre dossier du profil (auditcontenu)
    1    1 fichier(s)  scratchpad de session (AppData\Local\Temp), nom court
-   1    1 fichier(s)  dossier de projet Claude (C--Users-)
+   1    1 fichier(s)  dossier de projet Claude (C--Users-<nom>)
 ```
 
 Par dossier (`git grep -l` du motif, premier dossier) : `prompts/` 53,
@@ -135,3 +135,122 @@ lecture `git ls-files -z` existe déjà en trois copies dans `tests/` :
 **Le regard neuf** recommande B : la mise en commun est due (quatrième cas),
 une idée par fichier, aucun plafond relevé. La session est d'accord : B,
 posée à Jean au questionnaire (prévision au seuil).
+
+## Tranché
+
+Jean, 2026-12-28, questionnaire (« question par question »), chaque fois
+l'option recommandée :
+
+1. **Budget tests** : « Mise en commun » (option B de l'avis) :
+   `fichiersSuivis()` dans `tests/outils.mjs`, puis un fichier de test neuf ;
+   aucun budget relevé.
+2. **Binaires** : « Les lire aussi » : chaque fichier suivi lu en octets.
+3. **Motif** : « Large, modèles permis » : lecteur et `Users` (barres
+   `\` ou `/`, simples ou doublées), `/c/Users/<nom>`, `/mnt/c/Users/<nom>`, forme
+   des dossiers de l'agent (lecteur, deux tirets, `Users-`), nom court en
+   `~1` compris ; exception nommée dans le test : un nom qui commence par
+   `<`, `%`, `$` ou `{` (modèle, pas un nom).
+
+## Spec
+
+1. **Mise en commun** (commit à part, comportement inchangé) :
+   `fichiersSuivis()` (chemins de `git ls-files -z` depuis `RACINE`) passe
+   dans `tests/outils.mjs` ; `tests/plafond-lignes.test.mjs`,
+   `tests/titres-union.test.mjs` et `tests/produits.test.mjs` l'appellent.
+   Critère : aucune assertion changée ; ces trois fichiers verts avant et
+   après ; `git grep -n "ls-files" tests` ne rend plus que `tests/outils.mjs`
+   et des commentaires.
+2. **Remplacements** (relevé, ci-dessus) : critère, le motif du test ne
+   trouve rien dans aucun fichier suivi ; le sens de chaque phrase reste
+   (diff relu) ; aucun nom de fichier personnel ne reste.
+3. **Test** `tests/chemins-profil.test.mjs` : lit en octets chaque fichier
+   suivi présent sur le disque, binaires compris, et échoue en nommant
+   `fichier:ligne` et la forme trouvée, sans recopier le nom. Le motif est
+   générique (aucun nom dans le dépôt) ; ses cas se bâtissent par morceaux,
+   pour que le fichier du test ne se refuse pas lui-même. Cas : chaque forme
+   du tranché 3 refusée, en minuscules aussi, nom court et chemin coupé en
+   fin de ligne compris ; permis : `~\…`, les modèles `<nom>`, `%USERNAME%`,
+   `$env:USERNAME`, `{user}`, `C:\Program Files`, `HEAD~1`. Critères : rouge
+   sur le dépôt d'avant les remplacements et sur un cas injecté dans un
+   fichier suivi ; vert après.
+4. **Contrôle de masse** (analyse de texte) : des textes tirés à graine fixe
+   (`mulberry32`), faits de morceaux de chemins, comparés à une version
+   naïve du motif écrite sans expression régulière.
+
+Spec validée par Jean, 2026-12-28 (« Valider »).
+
+## Point 1 : mise en commun
+
+Commit `c9aab52`, à part : `fichiersSuivis()` dans `tests/outils.mjs` (+7),
+appelée par `plafond-lignes` (−11 : fonction et import retirés),
+`produits` (−6 : helper `git()` retiré, un seul usage) et `titres-union`
+(une ligne remplacée ; `check-attr --stdin` reçoit les chemins terminés par
+`\0`). Les trois fichiers : `ℹ tests 37`, `ℹ pass 37` après ; verts à l'état
+de référence. `git grep -n "ls-files" tests` : `tests/outils.mjs:18` et deux
+commentaires, plus le message d'`assert` de `produits`. Seule assertion
+retirée : celle du helper de `produits` sur le code de retour de git ;
+`execFileSync` lève l'erreur de git à sa place. Hook du commit : `VERT --
+build 8 s, tests 11 s, total 19 s`, `ℹ pass 387`.
+
+## Point 2 : remplacements
+
+Script de la session (scratchpad), qui applique d'abord les cas
+particuliers, puis `~\` à la place du lecteur, de `Users` et du nom : « 61
+fichiers lus, 92 remplacements » (93 occurrences : la maquette de
+`prompts/8-relief-integration.md` en portait deux dans un même chemin).
+`git diff --numstat` sur ces 61 fichiers : autant de lignes ajoutées que
+retirées dans chacun. Cas particuliers, relus dans le diff :
+- dix scratchpads de sessions closes : « le scratchpad de la session », ou
+  « `revue-0130`, dans le scratchpad de la session » quand un sous-dossier
+  est nommé ;
+- la maquette de `8-relief-integration` (nom court, dossier de projet de
+  l'agent) : « `maquette/maquette.css`, dans le scratchpad de la session qui
+  l'a validée » ;
+- le CV (`7-regard-rh`, `7-regard-recruteur-3`) : « son CV, un fichier Word
+  personnel hors du dépôt », sans chemin ni nom de fichier ;
+- la présentation (`9-usecase-dentalsoft`) : « la présentation DentalSoft
+  téléchargée par Jean (fichier HTML hors du dépôt) » ;
+- le profil seul (`0128-revue`, l. 30) : « dans le chemin du profil » ;
+- le chemin coupé de `registre/0124` (l. 106-107) : réuni en
+  `~\.local\share\ms-playwright`, la coupe déplacée après lui.
+
+Après : `git grep -n -i -P` des formes du tranché 3 (noms seulement, hors
+modèles) : rien, code 1 ; le relevé de la session ne trouve plus que les
+mentions de formes de cette fiche, sans nom.
+
+## Point 3 : test
+
+`tests/chemins-profil.test.mjs` (85 lignes) : le motif, la lecture des
+fichiers suivis en octets (`latin1`), trois cas.
+- Sur le dépôt d'avant les remplacements : `ℹ pass 2`, `ℹ fail 1`, 94
+  fautes (les 93 relevées, plus une mention de cette fiche, corrigée).
+- Cas injectés, puis rétablis par `git restore` : une ligne
+  `<lecteur>:\Users\<un nom>\Documents` dans `prompts/9-verifier.md` et
+  `/mnt/c/Users/<un nom>` entre deux octets nuls à la fin de
+  `public/og/apercu.png` : `ℹ fail 1`, « prompts/9-verifier.md:65 » (forme du lecteur) et
+  « public/og/apercu.png:139 » (forme WSL), le nom remplacé par « … ». Le
+  `git restore` a aussi défait le remplacement de `9-verifier.md`, refait
+  par le script (« 1 fichiers lus, 1 remplacements »).
+- Après : `ℹ tests 3`, `ℹ pass 3`.
+
+Contrôle de masse : `node --test tests/chemins-profil.test.mjs`, cas
+« masse : 4 000 textes tirés » (graine 134 ; 1 à 12 morceaux parmi 23 :
+lecteurs, barres simples et doublées, `Users`, tirets, `mnt`, lettres, `~1`,
+débuts de modèles, espace, saut de ligne, accent grave, point) : motif et
+version naïve sans expression régulière d'accord sur 4 000 textes.
+
+## Mesure après le code
+
+Carte (`carte.py --racine .`, test ajouté à l'index par `git add -N`) :
+code 0, « Hors carte : aucun fichier » ; **`tests` 5 785 / 7 200 lignes,
+80 %, état « alerte »** (alerte à 5 760). Ajout réel : +75 (test 85,
+`outils.mjs` +7, `plafond-lignes` −11, `produits` −6) contre +40 prévus par
+l'avis (test estimé à 45 lignes ; le contrôle de masse et les cas en font
+85). Aucun plafond dépassé.
+
+**Alerte du bloc `tests`** : Jean, 2026-12-28, questionnaire : « Garder,
+alerte notée » (recommandé ; écartés : budget relevé à 7 600, contrôle de
+masse retiré). Arbitrage des refactos en attente du bloc (skill architecte,
+« Arbitrer ») : aucune inscrite au registre ; la carte relève un doublon
+`tests/infobulles-navigateur.test.mjs:246` et
+`tests/menu-navigateur.test.mjs:86` (6 fenêtres), au « Reste ».

@@ -5,7 +5,7 @@ Le portfolio de Jean (Head of Product) présente deux projets « hands on »
 le **leader qui accompagne** : une matrice de compétences pour faire grandir
 un Product Owner de son équipe. Tu rédiges la page en **français**, en
 brouillon à valider par Jean. Deux fichiers à lire :
-`C:\Users\Jean PERRIER\.claude\skills\ligne-editoriale\SKILL.md` (la ligne
+`~\.claude\skills\ligne-editoriale\SKILL.md` (la ligne
 éditoriale) et `redaction/audit-contenu.fr.md` (le modèle de structure et de
 ton d'une page projet déjà validée).
 

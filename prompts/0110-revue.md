@@ -1,6 +1,6 @@
 # 0110 — Brief : revue du statut ajouté aux fiches du registre
 
-Worktree : `C:\Users\Jean PERRIER\Portfolio\.claude\worktrees\chantier-0110-registre-4f4bc8`.
+Worktree : `~\Portfolio\.claude\worktrees\chantier-0110-registre-4f4bc8`.
 Windows : Git Bash ou PowerShell 7, `node` dans le PATH.
 
 Tu n'as vu ni le classement ni le script. Lis :

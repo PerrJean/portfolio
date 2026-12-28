@@ -1,10 +1,10 @@
 # 0133 — Brief : revue (tour 1, complet)
 
-Worktree : `C:\Users\Jean PERRIER\Portfolio\.claude\worktrees\chantier-0116-matrice-654181`
+Worktree : `~\Portfolio\.claude\worktrees\chantier-0116-matrice-654181`
 (travaille là, et nulle part ailleurs ; fichiers jetables sous
-`C:\Users\Jean PERRIER\AppData\Local\Temp\claude\s\128919957294\scratchpad\revue-0133`).
+`revue-0133`, dans le scratchpad de la session).
 Windows : PowerShell 7 ou Git Bash, `node` 24 et `npm` dans le PATH ;
-`PLAYWRIGHT_BROWSERS_PATH` = `C:\Users\Jean PERRIER\.local\share\ms-playwright`
+`PLAYWRIGHT_BROWSERS_PATH` = `~\.local\share\ms-playwright`
 si tu lances `npm run verifier`. Interdits : `git stash`, `checkout`,
 `reset`, `commit`, `push`, `npm install` ou `npm ci`, toute modification
 durable d'un fichier suivi par git ou de `node_modules`. Une cassure se fait
@@ -36,7 +36,7 @@ Tu juges le diff contre la fiche.
 2. **Module commun** : corps déplacés sans changement, `RACINE` juste depuis
    `ops/commun/`, réexport complet (aucun test cassé, aucun import de test
    changé) ; l'alerte des phrases longues rend la même chose ; la carte
-   (`python "C:\Users\Jean PERRIER\.claude\skills\architecte\outils\carte.py"
+   (`python "~\.claude\skills\architecte\outils\carte.py"
    --racine .`) sort en code 0 sans dépendance hors du sens déclaré ;
    `tests/outillage-sans-tests.test.mjs` voit-il un import de `tests/` sous
    ses formes réalistes ?

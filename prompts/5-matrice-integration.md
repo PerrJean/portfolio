@@ -50,7 +50,7 @@ La grille est produite hors du dépôt, dans `~/.portfolio/matrice/`
   seule).
 - `src/contenu/projets/en/skills-matrix.md` : réécriture anglaise (américain,
   pas mot à mot), mêmes faits, mêmes H2 traduits, mêmes règles de la ligne
-  éditoriale (`C:\Users\Jean PERRIER\.claude\skills\ligne-editoriale\SKILL.md`,
+  éditoriale (`~\.claude\skills\ligne-editoriale\SKILL.md`,
   section anglaise). La légende précise que la grille est en français.
 - Adresses : `/projets/matrice-competences/` et
   `/en/projects/skills-matrix/`, jumelles l'une de l'autre (hreflang,

@@ -39,7 +39,7 @@ compétence), ne la corrige pas : signale-la.
   « Senior » ; à gauche, la macro-compétence et la compétence.
 - Passe cette page au vérificateur du portfolio :
   `python ops/hooks/verifier_confidentialite.py <fichier>` depuis
-  `C:\Users\Jean PERRIER\Portfolio` : il doit se taire. N'affiche ni ne cite
+  `~\Portfolio` : il doit se taire. N'affiche ni ne cite
   aucun terme de ses listes.
 - Capture avec Edge sans interface (profil jetable, chemins Windows) :
   `"/c/Program Files (x86)/Microsoft/Edge/Application/msedge.exe" --headless=new

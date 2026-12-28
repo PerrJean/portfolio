@@ -19,7 +19,7 @@ par ToolSearch) :
 
 Et, pour la forme d'une page projet validée :
 `redaction/audit-contenu.fr.md` et
-`C:\Users\Jean PERRIER\.claude\skills\ligne-editoriale\SKILL.md`.
+`~\.claude\skills\ligne-editoriale\SKILL.md`.
 
 ## Ce qui ne sort jamais des documents
 
@@ -61,7 +61,7 @@ projet comme accompli s'il ne l'est pas. Date du projet, en mois et année.
    des plateformes, ou autre), décrite en quelques lignes, sans la dessiner.
 3. Passe `redaction/fusion.fr.md` au vérificateur, avec un **chemin Windows** :
    `python ops/hooks/verifier_confidentialite.py <chemin Windows>` depuis
-   `C:\Users\Jean PERRIER\Portfolio` ; il doit se taire. Ne cite aucun terme
+   `~\Portfolio` ; il doit se taire. Ne cite aucun terme
    de ses listes.
 
 Ne touche à aucun autre fichier du dépôt, ne commite rien.

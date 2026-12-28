@@ -15,7 +15,7 @@ tu n'écris, ne committes et ne modifies aucun fichier ; ni `git stash`, ni
    budgets, `entree`, `compression`, `plafond_lignes`, `doublons`,
    `depend_de`, tête.
 2. Chaque critère d'acceptation vérifiable dans le worktree tient : lance la
-   carte (`python "C:\Users\Jean PERRIER\.claude\skills\architecte\outils\carte.py" --racine .`)
+   carte (`python "~\.claude\skills\architecte\outils\carte.py" --racine .`)
    et colle les lignes qui le prouvent. Le critère du signal de démarrage se
    juge après la fusion : dis seulement si le journal le permet.
 3. La section ajoutée à `JOURNAL_METHODE.md` suit le format décrit en tête

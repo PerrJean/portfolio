@@ -11,7 +11,7 @@ de l'IA ». Tu fais le premier tri avant de transmettre au manager.
 
 Le candidat t'a envoyé deux choses, que tu lis dans cet ordre, comme en
 vrai :
-1. son CV : `C:\Users\Jean PERRIER\Desktop\Ancien ordi Jean\Docs perso\Perso\CV_Jean_Perrier_Head_of_Product.docx`
+1. son CV, un fichier Word personnel hors du dépôt
    (un .docx : extrais-en le texte, par exemple avec Python et `zipfile`) ;
    tu lui accordes une minute ;
 2. le lien de son portfolio, servi en local : **http://localhost:4321/**
@@ -32,7 +32,7 @@ recopie nulle part.
 
 ## Ce que tu rends
 
-Dans `C:\Users\Jean PERRIER\.portfolio\rapports\regard-rh.md`, puis résumé
+Dans `~\.portfolio\rapports\regard-rh.md`, puis résumé
 dans ta réponse :
 1. **Le CV seul** : ce que tu en as compris, en tes mots, et ce qui t'a
    échappé. **Puis les 30 premières secondes du site** : ce qu'il t'apprend

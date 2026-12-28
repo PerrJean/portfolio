@@ -103,8 +103,8 @@ total 75 s).
   vulnérable arrive. Plus aucune alerte ouverte (`node
   ops/alertes/dependabot.mjs`, registre/0125).
 - **PR #22, playwright 1.65.1** : « Chromium hors d'AppData ». Variable
-  utilisateur `PLAYWRIGHT_BROWSERS_PATH` = `C:\Users\Jean
-  PERRIER\.local\share\ms-playwright`, visible par l'app et par les
+  utilisateur `PLAYWRIGHT_BROWSERS_PATH` = `~\.local\share\ms-playwright`,
+  visible par l'app et par les
   terminaux ; Chromium 1255 et son shell headless téléchargés (207 Mo
   compressés, 743 Mo sur le disque). La CI installe toujours son propre
   Chromium. `npm run verifier` vert : 331 tests sur 331, 72 s. L'ancien

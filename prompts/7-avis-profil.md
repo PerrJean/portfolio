@@ -13,7 +13,7 @@ sur la personne, aucun autre site, pas même le lien LinkedIn.
 
 ## Ce que tu rends
 
-Dans `C:\Users\Jean PERRIER\.portfolio\rapports\avis-profil.md`, puis
+Dans `~\.portfolio\rapports\avis-profil.md`, puis
 résumé dans ta réponse :
 1. **Le résumé du portfolio** en dix lignes au plus : qui est cette
    personne, ce qu'elle a fait, projet par projet, en une phrase chacun.

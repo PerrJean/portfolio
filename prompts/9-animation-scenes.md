@@ -67,7 +67,7 @@ variante sont attendus). Captures figées (`document.getAnimations()`,
 pour chaque personnage et chaque instant échantillonné tous les 50 ms,
 qu'aucun bras ne passe au-dessus de l'épaule. Passe le vérificateur de
 confidentialité sur les fichiers modifiés (chemins Windows, depuis
-`C:\Users\Jean PERRIER\Portfolio` :
+`~\Portfolio` :
 `python ops/hooks/verifier_confidentialite.py <chemin>`).
 
 Ne commite rien. Rapport de 300 mots au plus : fichiers, preuve, tests en
