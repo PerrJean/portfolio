@@ -14,7 +14,7 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { RACINE, horsBlocsDeCode, mulberry32 } from './outils.mjs';
+import { RACINE, fichiersSuivis, horsBlocsDeCode, mulberry32 } from './outils.mjs';
 
 /** Les titres en double d'un texte : { doubles: [{ titre, parent, lignes }], blocOuvert }. */
 function titresEnDouble(texte) {
@@ -37,7 +37,7 @@ function titresEnDouble(texte) {
 
 /** Les fichiers dont git rend merge=union (lecture, pas une règle). */
 function fichiersEnUnion() {
-  const suivis = execFileSync('git', ['ls-files', '-z'], { cwd: RACINE, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  const suivis = fichiersSuivis().map((f) => `${f}\0`).join('');
   const sortie = execFileSync('git', ['check-attr', '-z', '--stdin', 'merge'], { cwd: RACINE, encoding: 'utf8', input: suivis, maxBuffer: 64 * 1024 * 1024 });
   const champs = sortie.split('\0');
   const union = [];
