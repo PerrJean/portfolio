@@ -41,9 +41,16 @@ function poidsServi(fichier) {
 const url = (rel) => '/' + rel.replace(/(^|\/)index\.html$/, '$1');
 const nomDe = (fichier) => relative(DIST, fichier).split(sep).join('/');
 
-/** Fait défiler jusqu'en bas, un écran par image, puis attend que chaque image
- *  rendue hors d'un <details> fermé soit chargée (ou en échec) et les polices prêtes. */
-async function chargerEntiere(page) {
+/** Les images rendues hors d'un <details> fermé (dans la page). */
+const IMAGES_RENDUES = () =>
+  [...document.images].filter((i) => i.getClientRects().length > 0 && !i.closest('details:not([open])'));
+
+/** Fait défiler jusqu'en bas, d'un demi-écran par rendu, puis attend que chaque
+ *  image rendue hors d'un <details> fermé soit chargée (ou en échec) et les
+ *  polices prêtes. Rend l'adresse de chaque image rendue. Une image qui ne se
+ *  charge jamais fait échouer l'attente (délai de playwright) : l'erreur
+ *  nomme alors la page, la largeur et ces images. */
+async function chargerEntiere(page, ici) {
   await page.evaluate(async () => {
     const cadre = () => new Promise((ok) => requestAnimationFrame(() => ok()));
     for (let y = 0; y < document.documentElement.scrollHeight; y += window.innerHeight / 2) {
@@ -53,24 +60,30 @@ async function chargerEntiere(page) {
     window.scrollTo(0, document.documentElement.scrollHeight);
     await cadre();
   });
-  await page.waitForFunction(() =>
-    [...document.images]
-      .filter((i) => i.getClientRects().length > 0 && !i.closest('details:not([open])'))
-      .every((i) => i.complete),
-  );
+  const rendues = `(${IMAGES_RENDUES})()`;
+  try {
+    await page.waitForFunction(`${rendues}.every((i) => i.complete)`);
+  } catch (erreur) {
+    const enAttente = await page.evaluate(`${rendues}.filter((i) => !i.complete).map((i) => i.currentSrc || i.src)`);
+    throw new Error(`${ici} : images rendues jamais chargées : ${enAttente.join(', ')} (${erreur.message.split('\n')[0]})`);
+  }
   await page.evaluate(() => document.fonts.ready.then(() => true));
+  return page.evaluate(`${rendues}.map((i) => i.currentSrc || i.src)`);
 }
 
-/** Mesure une page : { poids, fichiers: [[nom, octets]], manquants: [adresse] }. */
-async function mesurer(contexte, base, rel) {
+/** Mesure une page : { poids, fichiers: [[nom, octets]], manquants: [adresse], oubliees: [adresse] }. */
+async function mesurer(contexte, base, rel, largeur) {
   const page = await contexte.newPage();
   // Chaque demande est notée dès qu'elle part ; son poids se lit sur le disque,
   // pas sur le transfert : attendre la fin des transferts n'ajoute rien.
   const demandes = new Set();
   page.on('request', (r) => r.url().startsWith(base) && demandes.add(r.url()));
   await page.goto(base + url(rel), { waitUntil: 'load' });
-  await chargerEntiere(page);
+  const images = await chargerEntiere(page, `${rel} (${largeur})`);
   await page.close();
+  // Garde de la collecte : une image rendue que les demandes n'ont pas vue
+  // échapperait au compte.
+  const oubliees = images.filter((a) => a.startsWith(base) && !demandes.has(a)).map((a) => a.slice(base.length));
   const fichiers = new Map();
   const manquants = [];
   for (const adresse of demandes) {
@@ -79,14 +92,15 @@ async function mesurer(contexte, base, rel) {
     else manquants.push(adresse.slice(base.length));
   }
   const poids = [...fichiers.values()].reduce((s, n) => s + n, 0);
-  return { poids, fichiers: [...fichiers].sort((a, b) => b[1] - a[1]), manquants };
+  return { poids, fichiers: [...fichiers].sort((a, b) => b[1] - a[1]), manquants, oubliees };
 }
 
 /** Les fautes et les alertes d'une mesure, en phrases. */
-function juger(rel, largeur, { poids, fichiers, manquants }) {
+function juger(rel, largeur, { poids, fichiers, manquants, oubliees }) {
   const fautes = [];
   const alertes = [];
   for (const m of manquants) fautes.push(`${rel} (${largeur}) : ${m} demandé, aucun fichier ne lui répond`);
+  for (const o of oubliees) fautes.push(`${rel} (${largeur}) : image ${o} rendue, absente des requêtes comptées`);
   const part = Math.round((poids / PLAFOND) * 100);
   if (poids > PLAFOND) {
     const lourds = fichiers.slice(0, 3).map(([n, o]) => `${n} ${o}`).join(', ');
@@ -96,13 +110,19 @@ function juger(rel, largeur, { poids, fichiers, manquants }) {
 }
 
 describe('poids servi (registre/0132) : les règles du compte', () => {
-  const mesure = (poids, manquants = []) => ({ poids, fichiers: [['a.webp', poids]], manquants });
+  const mesure = (poids, manquants = [], oubliees = []) => ({ poids, fichiers: [['a.webp', poids]], manquants, oubliees });
   test('plafond et alerte : bornes comprises', () => {
     assert.deepEqual(juger('p', 'l', mesure(PLAFOND)).fautes, []);
     assert.equal(juger('p', 'l', mesure(PLAFOND + 1)).fautes.length, 1);
     assert.deepEqual(juger('p', 'l', mesure(PLAFOND * ALERTE)).alertes, []);
     assert.equal(juger('p', 'l', mesure(PLAFOND * ALERTE + 1)).alertes.length, 1);
     assert.deepEqual(juger('p', 'l', mesure(PLAFOND + 1)).alertes, [], 'au-delà du plafond : une faute, pas une alerte');
+  });
+  test('une image rendue absente des requêtes comptées est une faute, même dans une page légère', () => {
+    assert.equal(juger('p', 'l', mesure(1, [], ['/captures/x.webp'])).fautes.length, 1);
+  });
+  test('deux largeurs : téléphone et bureau', () => {
+    assert.deepEqual(LARGEURS.map((l) => l.viewport.width), [375, 1280]);
   });
   test('une ressource demandée sans fichier est une faute, même dans une page légère', () => {
     assert.equal(juger('p', 'l', mesure(1, ['/captures/x.webp'])).fautes.length, 1);
@@ -144,7 +164,7 @@ describe('poids servi (registre/0132) : chaque page du portfolio, page entière,
         const file = [...pages];
         const ouvrier = async () => {
           for (let rel = file.shift(); rel !== undefined; rel = file.shift()) {
-            const jugement = juger(rel, nom, await mesurer(contexte, base, rel));
+            const jugement = juger(rel, nom, await mesurer(contexte, base, rel, nom));
             mesurees.push(rel);
             fautes.push(...jugement.fautes);
             for (const a of jugement.alertes) t.diagnostic(`alerte à 80 % : ${a}`);

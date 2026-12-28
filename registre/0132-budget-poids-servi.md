@@ -284,3 +284,53 @@ hachage du test inchangé.
 | 5, geste réel | site d'avant, captures PNG | avant | UserVoice à 106 % (plus haut) |
 
 Contrôle de masse : sans objet (spec).
+
+## Revue
+
+Avant le tour 1 : commit `91cf744` (code), brief `4ab2e3b`
+(`prompts/0132-revue.md`) ; `npm run verifier` sur `91cf744` : `ℹ tests
+385`, `ℹ pass 385`, `ℹ fail 0`, `verifier : VERT -- build 29 s, tests
+101 s, check 18 s, total 148 s` (test de poids : 48 s sous la charge).
+
+**Tour 1** (agent neuf, rôle revue, `claude-opus-5-5`, 134 739 tokens au
+harnais), complet, sur `91cf744` : **PASSE SOUS RÉSERVE, code juste**.
+Mise en commun sans assertion changée, quatre cas du serveur gardés ;
+compte de page entière juste (sonde : UserVoice 171 953, matrice 141 122
+sans la grille repliée, tableau de bord 243 499 avec les SVG larges) ;
+totaux identiques avec 4 pages en parallèle ou 1 ; PNG identiques au pixel
+(`ImageChops.difference`, `bbox=None` × 7, `VP8L`), JPG de mêmes
+dimensions (écart moyen 1,17 par canal) ; chiffres de la fiche rejoués.
+Deux réserves :
+- R1 : une image rendue jamais chargée bloque l'attente jusqu'au délai de
+  playwright (30 s), et le message ne nomme ni la page ni l'image (sa
+  cassure K5 : image différée hors de l'écran dans une copie d'`a-propos`) ;
+- R2 : rien ne tient la collecte des requêtes ; sa cassure K1 (`&&
+  r.resourceType() !== 'image'` dans le filtre des requêtes) reste verte,
+  même sur le site d'avant.
+
+Remarques non bloquantes : commentaire « un écran par image » inexact (pas
+d'un demi-écran) ; aucune garde sur la liste des largeurs.
+
+R1 change le code du test : le tour compte comme un NE PASSE PAS (skill
+`chantier`, « Après PASSE SOUS RÉSERVE »), un tour ciblé est dû.
+
+**Corrections** (garde en défaut : la collecte et l'attente des images) :
+- R2 : `chargerEntiere` rend l'adresse de chaque image rendue hors d'un
+  `<details>` fermé ; une image rendue absente des requêtes notées est une
+  faute (« image … rendue, absente des requêtes comptées »), avec son cas
+  sur `juger` ;
+- R1 : l'échec de l'attente est repris et relancé avec la page, la largeur
+  et les adresses des images non chargées ;
+- remarques : commentaire corrigé (« d'un demi-écran par rendu ») ; cas
+  « deux largeurs : téléphone et bureau » (375 et 1280).
+
+Rejeu (`cassures-revue.mjs`) : K1 sur le site d'avant, code 1, « image
+/captures/atelier-pilotage/photo-atelier.jpg rendue, absente des requêtes
+comptées » ; sur le site allégé, code 1, même faute pour
+`carnet-relecture.webp` ; K5 sur une copie, code 1 en 62 s,
+« a-propos/index.html (375 × 812) : images rendues jamais chargées :
+http://127.0.0.1:60489/captures/uservoice/analyse.webp (page.waitForFunction:
+Timeout 30000ms exceeded.) », de même à 1280 ; test rétabli. Test intact :
+`ℹ tests 7`, `ℹ pass 7` sur le site allégé ; `ℹ pass 5`, `ℹ fail 2` sur le
+site d'avant (UserVoice). Tableau des cassures rejoué en entier : toutes
+vues, hachage du test inchangé. Test : 186 lignes.
