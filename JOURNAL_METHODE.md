@@ -125,3 +125,19 @@ Les trois PR que Dependabot a ouvertes au push de registre/0129 : playwright 1.6
 - Signaux atteints : aucun
 - Mesures pour le modèle : aucune
 - Migrations appliquées : aucune
+
+### 2026-12-28 — `astro check` dans `verifier` (registre/0131)
+
+Les 3 erreurs d'`astro check` dans `astro.config.mjs` corrigées par deux annotations JSDoc, site construit identique ; `npm run verifier` complet joue désormais `astro check` après les tests et rougit sur une erreur de types (tranché par Jean : complet seul, erreurs seules, session + relecture).
+
+#### Bloc de vague
+
+- Constats :
+  - mineur | estimation | 0131, mené dans la même session que 0130, coûte 209 pour 450 estimés (×0,46) : la charge fixe de session (85 dans la convention) et la lecture des règles sont comptées dans 0130, et 0131 ne prend que l'écart de contexte (`get_usage` : 236 586 puis 316 667) | l'estimation par rôle de la convention suppose une session par chantier | dans la convention du modèle, dire comment estimer et relever le second chantier d'une session (session sans charge fixe, coût réel par écart de contexte) | écart noté dans la fiche, aucune médiane corrigée
+  - mineur | question | la question des avertissements disait « 1 variable inutilisée » ; `astro check` l'affiche `warning ts(6133)` mais la compte en indice (`0 warnings, 10 hints`) | sortie lue sur l'étiquette de ligne, pas sur le résumé | rien au modèle | précision écrite dans la fiche, le choix « erreurs seules » inchangé
+- Fiches closes : 0131, estimé 450, réel 209 (session 80, revue 129 en un tour), écart ×0,46
+- Vérification : `npm run check` : 18 s avant, 16 s après (0 erreur) ; `npm run verifier` complet avec `astro check`, 380 tests verts : 78 s sur `7019756` (check 13 s), 83 s après les libellés du hook (check 15 s) ; référence sans check : 61 à 108 s (registre/0130) ; hook en vitesse rapide, sans check : 16 à 18 s ; CI : `deploy.yml` sur `63976a7` (fusion de 0130), run 52352446271, succès, 98 s ; celui de la fusion de 0131 à relever par la vague suivante
+- Allers-retours avec l'auteur : aucun (un questionnaire de quatre questions, répondu en une fois)
+- Signaux atteints : aucun
+- Mesures pour le modèle : aucune
+- Migrations appliquées : aucune

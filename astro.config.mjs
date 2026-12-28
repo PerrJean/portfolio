@@ -6,6 +6,9 @@ import { rehypeSchemas } from './src/components/schemas/rehype-schemas.mjs';
 
 // Le labo (src/labo/, pages d'essai des animations) : servi par le serveur
 // de dev à /labo/scene/, jamais construit ni publié (registre/0053).
+// Le type, pour `astro check` (registre/0131) : il donne ceux de `command`
+// et `injectRoute`.
+/** @returns {import('astro').AstroIntegration} */
 const labo = () => ({
   name: 'labo',
   hooks: {

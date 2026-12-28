@@ -7,7 +7,9 @@
 // - `git init`, `.gitignore` (`.dist-*/`, `data/`), `ops/verifier.mjs` copié
 //   du vrai dépôt ;
 // - un faux `node_modules/astro` dont le « build » écrit `<outDir>/index.html`,
-//   ou sort en 1 si FAUX_BUILD_ROUGE est posée ;
+//   ou sort en 1 si FAUX_BUILD_ROUGE est posée ; son « check » laisse une
+//   trace à la racine factice, et sort en 1 si FAUX_CHECK_ROUGE est posée
+//   (registre/0131) ;
 // - `tests/a.test.mjs`, qui exige `DIST/index.html` et échoue si
 //   FAUX_TEST_ROUGE est posée ; `tests/b-navigateur.test.mjs`, qui laisse une
 //   trace à la racine factice ;
@@ -49,6 +51,11 @@ function ecrire(rel, texte) {
 
 const FAUX_ASTRO = `import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+if (process.argv[2] === 'check' && process.argv.length === 3) {
+  writeFileSync(join(process.cwd(), 'trace-check.txt'), 'passé');
+  if (process.env.FAUX_CHECK_ROUGE) { console.log('faux astro : 1 error'); process.exit(1); }
+  process.exit(0);
+}
 if (process.env.FAUX_BUILD_ROUGE) { console.error('faux astro : build rouge demandé'); process.exit(1); }
 const i = process.argv.indexOf('--outDir');
 if (process.argv[2] !== 'build' || i < 0 || !process.argv[i + 1]) { console.error('faux astro : attendu « build --outDir X »'); process.exit(3); }
@@ -139,6 +146,7 @@ function verifier(args, envEnPlus = {}) {
 
 const JETABLE = () => join(depot, '.dist-verifier');
 const TRACE = () => join(depot, 'trace-navigateur.txt');
+const TRACE_CHECK = () => join(depot, 'trace-check.txt');
 
 /** Message d'échec commun : la commande et la fin de sa sortie. */
 function contexte(args, r) {
@@ -190,6 +198,50 @@ test('--rapide ne lance aucun test -navigateur ; sans, il tourne', () => {
     `sans --rapide, tests/b-navigateur.test.mjs n'a pas tourné : verifier doit lancer tous les tests.${contexte([], complet)}`,
   );
   rmSync(TRACE(), { force: true });
+});
+
+// astro check (registre/0131, tranché 1 et 2) : joué par verifier complet,
+// après les tests, jamais par --rapide ; une erreur le rend rouge.
+test('astro check : joué sans --rapide, durée notée ; jamais avec --rapide, même rouge', () => {
+  rmSync(TRACE_CHECK(), { force: true });
+  const complet = verifier([]);
+  assert.equal(complet.status, 0, `verifier doit être vert ici.${contexte([], complet)}`);
+  assert.ok(existsSync(TRACE_CHECK()), `sans --rapide, verifier doit lancer « astro check ».${contexte([], complet)}`);
+  assert.match(complet.derniere, /, check \d+ s,/, `la dernière ligne doit donner la durée du check.${contexte([], complet)}`);
+  rmSync(TRACE_CHECK(), { force: true });
+  const rapide = verifier(['--rapide'], { FAUX_CHECK_ROUGE: '1' });
+  assert.equal(rapide.status, 0, `verifier --rapide ne joue pas astro check : vert ici.${contexte(['--rapide'], rapide)}`);
+  assert.ok(!existsSync(TRACE_CHECK()), `--rapide a lancé « astro check » : il ne le doit pas.${contexte(['--rapide'], rapide)}`);
+  assert.doesNotMatch(rapide.derniere, /check/, `--rapide ne doit pas annoncer de check.${contexte(['--rapide'], rapide)}`);
+});
+
+test('astro check rouge : code 1, ROUGE (astro check echoue), sa sortie affichée, dossier jetable supprimé', () => {
+  const r = verifier([], { FAUX_CHECK_ROUGE: '1' });
+  assert.equal(r.status, 1, `une erreur de types doit sortir en 1, jamais en 0.${contexte([], r)}`);
+  assert.match(
+    r.derniere,
+    /^verifier : ROUGE \(astro check echoue\)/,
+    `la dernière ligne doit dire « verifier : ROUGE (astro check echoue) ».${contexte([], r)}`,
+  );
+  assert.match(r.sortie, /faux astro : 1 error/, `la sortie d'astro check doit s'afficher au rouge.${contexte([], r)}`);
+  assert.ok(!existsSync(JETABLE()), `.dist-verifier doit être supprimé même au check rouge.${contexte([], r)}`);
+});
+
+test('tests et astro check rouges : les deux causes dans la dernière ligne', () => {
+  const r = verifier([], { FAUX_TEST_ROUGE: '1', FAUX_CHECK_ROUGE: '1' });
+  assert.equal(r.status, 1, `deux rouges doivent sortir en 1.${contexte([], r)}`);
+  assert.match(
+    r.derniere,
+    /^verifier : ROUGE \(des tests echouent, astro check echoue\)/,
+    `la dernière ligne doit nommer les deux causes.${contexte([], r)}`,
+  );
+});
+
+test('build rouge : astro check ne tourne pas', () => {
+  rmSync(TRACE_CHECK(), { force: true });
+  const r = verifier([], { FAUX_BUILD_ROUGE: '1' });
+  assert.equal(r.status, 1, `un build rouge doit sortir en 1.${contexte([], r)}`);
+  assert.ok(!existsSync(TRACE_CHECK()), `au build rouge, verifier s'arrête : pas d'astro check.${contexte([], r)}`);
 });
 
 test('--garder .dist-x : code 0, le site reste dans .dist-x', () => {

@@ -248,3 +248,24 @@ la branche de registre/0131.
 - `C:\Users\Jean PERRIER\AppData\Local\ms-playwright` (`ffmpeg-1013`,
   `winldd-1007`, `.links`) reste en place, inutilisé par ce projet : sa
   suppression revient à Jean.
+
+## Fusion et PR
+
+Ajouté par la branche de registre/0131, après la clôture.
+
+- **Fusion** : `63976a7` dans `main` (dossier principal), par `git merge
+  --no-ff --no-commit`, puis `npm ci` (une fois), `npx playwright install
+  chromium` (rien de téléchargé : le lien du dossier principal s'inscrit
+  dans `.local\share\ms-playwright\.links`, qui nomme désormais ce dossier et
+  le worktree), puis `git commit` ; le hook complet : `verifier : VERT --
+  build 11 s, tests 64 s, total 75 s`, `ℹ tests 376`, `ℹ pass 376`.
+- **CI** : `deploy.yml` sur `63976a7`, run 52352446271, `success`
+  (17:55:33 → 17:57:11 UTC, 98 s).
+- **PR** : #26 et #27 fermées avec un commentaire qui renvoie à la fusion
+  et à cette fiche. #25 fermée par Dependabot lui-même à 17:55:35 UTC, dès
+  la règle `ignore` arrivée sur `main` (« no longer being updated by
+  Dependabot ») ; le motif de Jean y est ajouté en commentaire
+  (`issuecomment-8159335725`).
+- **Nouvelle PR** : Dependabot ouvre à 17:56:29 UTC la #28, police 5.3.0 →
+  5.3.1, hors du champ de ce chantier. La 5.3.1 garde ses WOFF 1 (`npm
+  pack` : 28 `.woff`, 28 `.woff2`) : `police.mjs` n'y perd rien. À trier.

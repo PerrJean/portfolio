@@ -44,7 +44,7 @@ echo "-> build et tests"
 # l'app donne aux branches des sessions, registre/0106, Tranche du
 # 2026-11-09) : build et tests SANS les passes en
 # navigateur, NON bloquants -- un point d'etape rouge passe. Ailleurs, et pour
-# toute fusion : build et tous les tests, bloquants, comme avant. Tout ce qui
+# toute fusion : build, tous les tests et astro check (registre/0131), bloquants. Tout ce qui
 # precede reste bloquant partout. Une fusion se reconnait a --fusion, que passe
 # pre-merge-commit (git n'ecrit MERGE_HEAD qu'apres ce hook, mesure du
 # 2026-11-05 sur AuditContenu), ou a MERGE_HEAD pour le commit qui conclut une
@@ -56,7 +56,7 @@ if [ "${1:-}" != "--fusion" ] && ! git rev-parse -q --verify MERGE_HEAD >/dev/nu
 fi
 # L'execution passe par la commande unique `verifier` (registre/0107) : build
 # dans .dist-hook, tests dessus. Le dossier est garde pour les alertes de
-# redaction, puis supprime plus bas. Code 1 : rouge (build ou tests). Code 2 :
+# redaction, puis supprime plus bas. Code 1 : rouge (build, tests ou astro check). Code 2 :
 # verifier refuse son appel, donc le hook lui-meme est faux : bloquant dans les
 # deux vitesses.
 # Secours si node manque au PATH : fnm vit hors d'AppData (FNM_DIR, registre/0121).
@@ -73,10 +73,10 @@ if [ "$CODE" -eq 2 ]; then
   echo "REFUS : verifier refuse son appel (code 2) : le hook est faux, lire le message de verifier ci-dessus."; exit 1
 fi
 ROUGE=
-[ "$CODE" -eq 0 ] || ROUGE="verifier est rouge (sa derniere ligne, ci-dessus, dit si c'est le build ou les tests)"
+[ "$CODE" -eq 0 ] || ROUGE="verifier est rouge (sa derniere ligne, ci-dessus, dit si c'est le build, les tests ou astro check)"
 if [ -n "$ROUGE" ]; then
   if [ -n "$RAPIDE" ]; then
-    echo "   ! $ROUGE : NON bloquant sur $BRANCHE ; la fusion jouera build et tests complets"
+    echo "   ! $ROUGE : NON bloquant sur $BRANCHE ; la fusion jouera build, tests complets et astro check"
   else
     rm -rf .dist-hook
     echo "REFUS : $ROUGE."; exit 1
