@@ -2,7 +2,7 @@
 
 | nature | etape | statut | cout_estime | cout_reel | modele |
 |---|---|---|---|---|---|
-| `chantier` | `outil` | `en cours` | 350 | | `claude-opus-5-5` |
+| `chantier` | `outil` | `clos 2026-12-28` | 350 | 361 | `claude-opus-5-5` |
 
 **Origine** : le push de registre/0129 a fait ouvrir à Dependabot trois PR
 sur `PerrJean/portfolio`, le 2026-12-28 :
@@ -108,13 +108,16 @@ prochain passage des scripts d'images.
 ## #26 : playwright 1.65.1 → 1.66.1
 
 Notes de version lues (`gh api repos/microsoft/playwright/releases`) :
-1.66.0 casse `locator.waitForFunction()` (attend la promesse du prédicat)
-et les instantanés d'accessibilité (`[required]`, noms des `<option>`) ;
-1.66.1 corrige des bogues et passe Chromium en 161.0.8219.4. Nos deux tests
-en navigateur (`tests/infobulles-navigateur.test.mjs`,
-`tests/menu-navigateur.test.mjs`) importent `chromium` de `playwright` et
-n'emploient ni l'un ni l'autre (`git grep -n
-"waitForFunction\|ariaSnapshot\|toMatchAriaSnapshot" -- tests` : rien).
+1.66.0 annonce quatre ruptures : `locator.waitForFunction()` (attend la
+promesse du prédicat), les instantanés d'accessibilité (`[required]`, noms
+des `<option>`), ceux du mode IA (liens relatifs, `/baseURI`) et le chemin
+par défaut des cookies ; 1.66.1 corrige des bogues et passe Chromium en
+161.0.8219.4. Nos deux tests en navigateur
+(`tests/infobulles-navigateur.test.mjs`, `tests/menu-navigateur.test.mjs`)
+importent `chromium` de `playwright` et n'emploient aucune de ces API
+(`git grep -nE
+"waitForFunction|ariaSnapshot|AriaSnapshot|addCookies|cookies" -- tests` :
+rien, relevé par la revue).
 
 `npm install --save-dev playwright@1.66.1` : `package.json` passe à
 `^1.66.1`, le verrou à `playwright` et `playwright-core` 1.66.1. Puis
@@ -182,7 +185,66 @@ identique à l'octet.
 - Jean, 2026-12-28, questionnaire, police (#25) : « Écarter, rester en 5 ».
   Options écartées : monter en copiant les trois WOFF 1 de la 5.3.0 dans
   `ops/images` (46 Ko, deux sources de la police), ou apprendre à
-  `police.mjs` à lire le WOFF 2 (chantier de code à part). PR #25 fermée
-  avec ce motif ; règle `ignore` des majeures de
+  `police.mjs` à lire le WOFF 2 (chantier de code à part). PR #25 à fermer
+  avec ce motif après la fusion (voir « Fusion et PR ») ; règle `ignore` des majeures de
   `@fontsource/atkinson-hyperlegible-next` dans `.github/dependabot.yml`,
   commentée, à lever si `police.mjs` lit le WOFF 2.
+
+## Revue
+
+**Tour 1** (agent neuf, rôle revue, `claude-opus-5-5`, `prompts/0130-revue.md`,
+124 155 tokens au harnais), complet, sur `db9e395` (brief `7d60b99`) :
+**PASSE SOUS RÉSERVE**, « code juste ». `package.json`, verrou et
+`.github/dependabot.yml` justes ; police refaite par `npm pack`, fontTools et
+HarfBuzz par nœud de texte (1 155 nœuds, 0 différence ; les contours
+« différents » d'une comparaison naïve ne tiennent qu'au nom d'un composant,
+`uni0307.large` devenu `glyph00198`) ; `police.mjs` joué sur une copie :
+`police(400)` rend 54,288 px pour « Bonjour » en 5, `ENOENT` en 6 ; une seule
+copie de Sätteri, 78 fichiers et 0 différence entre les deux builds ; récit
+de l'ancien Chromium cohérent avec les deux `.links`. Cinq cassures sur
+copie : nom sans guillemets (erreur YAML visible), `update-types` en
+scalaire, nom sans `-next`, nom sans `@` (ces trois-là passent la lecture
+YAML : invisibles sans contrôle de forme), `police.mjs` sur la 6 (casse
+franche, qu'aucun test ne voit).
+
+**Réserve levée** : la fiche disait la PR #25 « fermée » avant qu'elle le
+soit ; elle dit « à fermer après la fusion ». Repris aussi : les quatre
+ruptures de playwright 1.66.0, au lieu de deux. Remarques non bloquantes
+gardées au « Reste ».
+
+| Tour | Verdict | Nature | Défauts | Tests manquants | Même famille ou nés d'une correction |
+|---|---|---|---|---|---|
+| 1 | PASSE SOUS RÉSERVE | complet, sur `db9e395` | 0 (fiche : 1 affirmation anticipée) | 0 | 0 |
+
+## Clôture
+
+**Coût réel : 361** (milliers de tokens, convention de registre/0111) :
+
+| rôle | estimé | réel |
+|---|---|---|
+| session | 250 | 237 (`get_usage`, contexte de la session à la clôture : 236 586) |
+| revue | 100, un tour | 124 (124 155 au harnais), un tour |
+| autres | 0 | 0 |
+| total | 350 | 361, écart ×1,03 |
+
+**Cause de l'écart** : la revue, +24 : elle a refait la comparaison des
+polices (`npm pack`, fontTools, HarfBuzz) et joué `police.mjs` sur la 6.
+Le contexte de la session compte aussi la lecture d'`astro check` faite
+pendant la revue pour préparer registre/0131.
+
+**Écart médian, méthode session seule** : 0129 (×0,95) et 0130 (×1,03) ;
+médiane sur deux fiches, **×0,99**.
+
+**Après la fusion** : CI de `main`, fermeture des trois PR et lien du dossier
+principal à Chromium, relevés dans la section « Fusion et PR », ajoutée par
+la branche de registre/0131.
+
+## Reste
+
+- Aucun test ne voit la casse de `ops/images/commun/police.mjs` si la police
+  monte en 6 par un autre chemin que Dependabot (revue, remarque non
+  bloquante) : un test court « les WOFF 1 que lit `police.mjs` existent »
+  la rendrait visible. À trancher par Jean.
+- `C:\Users\Jean PERRIER\AppData\Local\ms-playwright` (`ffmpeg-1013`,
+  `winldd-1007`, `.links`) reste en place, inutilisé par ce projet : sa
+  suppression revient à Jean.

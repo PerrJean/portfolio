@@ -109,3 +109,19 @@ Les quatre majeures que Dependabot proposait et que registre/0124 avait mises à
 - Signaux atteints : aucun
 - Mesures pour le modèle : aucune
 - Migrations appliquées : aucune
+
+### 2026-12-28 — PR Dependabot de la police, de playwright et de Sätteri (registre/0130)
+
+Les trois PR que Dependabot a ouvertes au push de registre/0129 : playwright 1.66.1 (#26) et `@astrojs/markdown-satteri` 0.5.1 (#27) montés, une montée à la fois ; la police `@fontsource/atkinson-hyperlegible-next` reste en 5 (#25, tranché par Jean), Dependabot en ignore les majeures.
+
+#### Bloc de vague
+
+- Constats :
+  - mineur | environnement | `npx playwright install chromium` (1.66.1, `PLAYWRIGHT_BROWSERS_PATH` sous `.local`) a supprimé de lui-même `chromium-1255` et `chromium_headless_shell-1255`, alors que la consigne demandait de les garder : `.links` de `.local` ne nommait que ce worktree, le dossier principal ayant inscrit son lien dans `AppData\Local\ms-playwright\.links` (`Get-Content` des deux `.links`, registre/0130) | `npm ci` n'inscrit aucun lien (playwright n'a pas de script d'installation) ; seul `npx playwright install` l'inscrit, dans le dossier que désigne la variable au moment de l'appel | dans le `CLAUDE.md` global (Environnement, ligne playwright), dire qu'après `npm ci` d'un dossier qui garde ses navigateurs il faut `npx playwright install chromium` avec la variable posée, pour y inscrire son lien | fiche et Jean prévenus ; `npx playwright install chromium` rejoué dans le dossier principal après la fusion
+  - mineur | dépendances | la police 6.0.0 ne fournit plus de WOFF 1 (`files/*.woff` : 28 en 5.3.0, 0 en 6.0.0) ; `ops/images/commun/police.mjs` les lit, et aucun test ne joue `ops/images` (`git grep -ln "ops/images" -- tests` : `tests/produits.test.mjs`, qui n'en vérifie que les exclusions) : `verifier` serait resté vert sur une montée qui casse les illustrations | un outil hors des tests n'est jugé que par son prochain passage | au modèle : rien ; au projet, un test court sur les WOFF 1, laissé à Jean (registre/0130, Reste) | montée écartée par Jean, règle `ignore` commentée
+- Fiches closes : 0130, estimé 350, réel 361 (session 237, revue 124 en un tour), écart ×1,03
+- Vérification : `npm run verifier` complet, 376 tests verts : 108 s sur `d3fbcda`, état de référence ; 93 s après playwright (`0f91101`), 70 s après Sätteri (`1c8ef95`), 61 s après la règle `ignore` (`db9e395`) ; hook en vitesse rapide : 13 à 22 s ; CI : aucune sur l'envoi d'une branche (`M71-1` écartée) ; `deploy.yml` sur `d527020` (fusion de 0129), run 52330392910, succès ; celui de la fusion de 0130 relevé par la section de registre/0131
+- Allers-retours avec l'auteur : aucun (une question sur la police, répondue en une fois)
+- Signaux atteints : aucun
+- Mesures pour le modèle : aucune
+- Migrations appliquées : aucune
