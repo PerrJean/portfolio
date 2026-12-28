@@ -25,11 +25,9 @@
 
 import { describe, test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import http from 'node:http';
-import { existsSync, readFileSync, statSync } from 'node:fs';
-import { extname, join, normalize, sep } from 'node:path';
 import { chromium } from 'playwright';
 import { DIST, exigerDist, pagesHtml, fichiersDuSite, estHorsGabarit, liste } from './outils.mjs';
+import { servir } from './serveur.mjs';
 
 const MARGE = 2; // px admis hors de l'écran ou hors d'un ancêtre
 const OPACITE_MIN = 0.9; // opacité effective en dessous de laquelle la bulle ne se lit pas
@@ -51,53 +49,6 @@ const PRESENTATION = [
   { nom: '1600 × 900', viewport: { width: 1600, height: 900 }, modes: ['survol', 'clavier'] },
   { nom: '1280 × 720 sombre', viewport: { width: 1280, height: 720 }, sombre: true, modes: ['survol', 'clavier'] },
 ];
-
-const TYPES = {
-  '.html': 'text/html; charset=utf-8',
-  '.css': 'text/css; charset=utf-8',
-  '.js': 'text/javascript; charset=utf-8',
-  '.mjs': 'text/javascript; charset=utf-8',
-  '.json': 'application/json',
-  '.svg': 'image/svg+xml',
-  '.png': 'image/png',
-  '.jpg': 'image/jpeg',
-  '.jpeg': 'image/jpeg',
-  '.webp': 'image/webp',
-  '.avif': 'image/avif',
-  '.gif': 'image/gif',
-  '.woff': 'font/woff',
-  '.woff2': 'font/woff2',
-  '.ico': 'image/x-icon',
-  '.xml': 'application/xml',
-  '.txt': 'text/plain',
-};
-
-/** Sert DIST sur 127.0.0.1, port libre. « /x/ » sert x/index.html. */
-function servir() {
-  const racine = normalize(DIST + sep);
-  const serveur = http.createServer((req, res) => {
-    let chemin;
-    try {
-      chemin = decodeURIComponent(new URL(req.url, 'http://local').pathname);
-    } catch {
-      res.writeHead(400).end();
-      return;
-    }
-    let fichier = normalize(join(DIST, chemin));
-    if (!fichier.startsWith(racine) && fichier !== normalize(DIST)) {
-      res.writeHead(403).end();
-      return;
-    }
-    if (existsSync(fichier) && statSync(fichier).isDirectory()) fichier = join(fichier, 'index.html');
-    if (!existsSync(fichier)) {
-      res.writeHead(404).end();
-      return;
-    }
-    res.writeHead(200, { 'content-type': TYPES[extname(fichier).toLowerCase()] ?? 'application/octet-stream' });
-    res.end(readFileSync(fichier));
-  });
-  return new Promise((ok) => serveur.listen(0, '127.0.0.1', () => ok(serveur)));
-}
 
 const url = (rel) => '/' + rel.replace(/(^|\/)index\.html$/, '$1');
 
@@ -296,7 +247,7 @@ let navigateur, serveur, origine;
 
 before(async () => {
   exigerDist();
-  serveur = await servir();
+  serveur = await servir(DIST);
   origine = `http://127.0.0.1:${serveur.address().port}`;
   navigateur = await chromium.launch();
 });

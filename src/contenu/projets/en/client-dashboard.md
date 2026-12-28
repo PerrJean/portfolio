@@ -39,7 +39,7 @@ So I wanted to start from the decisions clients make when tracking their learner
 ## The workshop
 
 <figure>
-  <a href="/captures/atelier-pilotage/photo-atelier.jpg"><img src="/captures/atelier-pilotage/photo-atelier.jpg" width="1600" height="1200" loading="lazy" decoding="async" alt="Jean Perrier standing by the workshop wall: flip-chart sheets split by stage, covered in sticky notes"></a>
+  <a href="/captures/atelier-pilotage/photo-atelier.webp"><img src="/captures/atelier-pilotage/photo-atelier.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Jean Perrier standing by the workshop wall: flip-chart sheets split by stage, covered in sticky notes"></a>
   <figcaption>The workshop wall, split into three stages</figcaption>
 </figure>
 
@@ -94,12 +94,12 @@ The team’s mockups already met these expectations, and the workshop confirmed 
 The dashboard has been live since 25 June 2026, replacing the old statistics page. It follows what came out of the workshop to the letter.
 
 <figure>
-  <a href="/captures/atelier-pilotage/capture-graphique.jpg"><img src="/captures/atelier-pilotage/capture-graphique.jpg" width="1026" height="631" loading="lazy" decoding="async" alt="The top of the dashboard: average time, the share of learners who are active and on track, then cumulative time against the target line. Dummy data."></a>
+  <a href="/captures/atelier-pilotage/capture-graphique.webp"><img src="/captures/atelier-pilotage/capture-graphique.webp" width="1026" height="631" loading="lazy" decoding="async" alt="The top of the dashboard: average time, the share of learners who are active and on track, then cumulative time against the target line. Dummy data."></a>
   <figcaption>Key figures and cumulative time against the target (dummy data)</figcaption>
 </figure>
 
 <figure>
-  <a href="/captures/atelier-pilotage/capture-tableau.jpg"><img src="/captures/atelier-pilotage/capture-tableau.jpg" width="1026" height="631" loading="lazy" decoding="async" alt="The list of learners, each with their group, their time and where they stand against the target: on track, reached, behind or not started. Dummy data."></a>
+  <a href="/captures/atelier-pilotage/capture-tableau.webp"><img src="/captures/atelier-pilotage/capture-tableau.webp" width="1026" height="631" loading="lazy" decoding="async" alt="The list of learners, each with their group, their time and where they stand against the target: on track, reached, behind or not started. Dummy data."></a>
   <figcaption>Tracking each learner (dummy data)</figcaption>
 </figure>
 

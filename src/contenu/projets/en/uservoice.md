@@ -31,7 +31,7 @@ Answering them meant reading the four sources together. In the shared tool, each
 AI then classifies each piece of feedback: a reported bug, or a comment on satisfaction.
 
 <figure>
-  <a href="/captures/uservoice/analyse.png"><img src="/captures/uservoice/analyse.png" width="1360" height="1406" loading="lazy" decoding="async" alt="Screenshot of the UserVoice Analysis page: four category cards (explanations, ergonomics, exercises, progression), each showing the share of comments that mention it and its curve over four quarters against the year before. Explanations come first, with 22 NPS points to gain."></a>
+  <a href="/captures/uservoice/analyse.webp"><img src="/captures/uservoice/analyse.webp" width="1360" height="1406" loading="lazy" decoding="async" alt="Screenshot of the UserVoice Analysis page: four category cards (explanations, ergonomics, exercises, progression), each showing the share of comments that mention it and its curve over four quarters against the year before. Explanations come first, with 22 NPS points to gain."></a>
   <figcaption>The Analysis page tracks, quarter by quarter, the share of comments that mention each category against the year before, and ranks categories by the NPS points to gain. Synthetic data.</figcaption>
 </figure>
 
@@ -62,6 +62,6 @@ For each piece of feedback, AI proposes a category. When it is not confident, or
 The dashboard has two layers: one shows what is changing, the other offers an explanation. The Monday summary sets the volume of each topic against its handling status.
 
 <figure>
-  <a href="/captures/uservoice/tableau-nps.png"><img src="/captures/uservoice/tableau-nps.png" width="1360" height="1327" loading="lazy" decoding="async" alt="Screenshot of the UserVoice NPS barometer (synthetic data): the overall NPS for the period, the split of scores into detractors, passives and promoters, the response rate, then one NPS bar per product and per market."></a>
+  <a href="/captures/uservoice/tableau-nps.webp"><img src="/captures/uservoice/tableau-nps.webp" width="1360" height="1327" loading="lazy" decoding="async" alt="Screenshot of the UserVoice NPS barometer (synthetic data): the overall NPS for the period, the split of scores into detractors, passives and promoters, the response rate, then one NPS bar per product and per market."></a>
   <figcaption>The NPS barometer: the period’s score, the spread of ratings, and each segment with its confidence interval and reliability level. Synthetic data.</figcaption>
 </figure>
