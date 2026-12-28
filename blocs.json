@@ -1,0 +1,32 @@
+{
+  "racine_servie": "public",
+  "plafond_lignes": 800,
+  "blocs": [
+    {"nom": "gabarits", "role": "Gabarits Astro : pages, mises en page, composants, libellés FR et EN.",
+     "chemins": ["src/pages/**", "src/layouts/**", "src/components/**", "src/i18n/**", "src/labo/**", "src/content.config.ts"],
+     "lignes": 9100, "depend_de": ["contenu", "styles"]},
+    {"nom": "contenu", "role": "Contenu des projets, FR et EN, et sa liste.",
+     "chemins": ["src/contenu/**"], "lignes": 2200, "depend_de": []},
+    {"nom": "styles", "role": "Feuilles de style globales du site.",
+     "chemins": ["src/styles/**"], "lignes": 700, "depend_de": []},
+    {"nom": "demo-dentalsoft", "role": "Démo statique DentalSoft, figée, hors plafond de lignes (registre/0108).",
+     "chemins": ["public/usecase/**"], "entree": "public/usecase/dentalsoft/index.html",
+     "compression": "gzip", "plafond_lignes": null, "depend_de": []},
+    {"nom": "medias", "role": "Fichiers servis tels quels : captures, illustrations, icônes, téléchargements.",
+     "chemins": ["public/**"], "depend_de": []},
+    {"nom": "images", "role": "Scripts qui génèrent et vérifient les illustrations.",
+     "chemins": ["ops/images/**"], "lignes": 4700, "depend_de": ["gabarits"]},
+    {"nom": "outillage", "role": "Vérifieur, hooks git et alertes du démarrage.",
+     "chemins": ["ops/**"], "lignes": 800, "depend_de": ["tests"]},
+    {"nom": "tests", "role": "Tests node --test du site et de l'outillage.",
+     "chemins": ["tests/**"], "lignes": 7200, "depend_de": ["outillage"]},
+    {"nom": "verrou", "role": "Verrou npm, généré, hors plafond de lignes (registre/0108).",
+     "chemins": ["package-lock.json"], "plafond_lignes": null, "doublons": false, "depend_de": []},
+    {"nom": "configuration", "role": "Configuration du build, de la CI, de l'agent et de cette carte.",
+     "chemins": [".github/**", ".claude/**", "package.json", "astro.config.mjs", "tsconfig.json", "dev.cmd", ".gitattributes", ".gitignore", "blocs.json"],
+     "depend_de": ["gabarits"]},
+    {"nom": "documentation", "role": "Registre, briefs, rédaction, matière et documents de pilotage, sans code.",
+     "chemins": ["registre/**", "prompts/**", "redaction/**", "matiere/**", "docs/**", "*.md"],
+     "doublons": false, "depend_de": []}
+  ]
+}

@@ -54,3 +54,24 @@ Migration du modèle 4.2 vers 4.8, puis évaluation de la section « à paraîtr
   - `M72-1` | appliquée | aucun plafond relevé sans avis ; l'exception DentalSoft est un arbitrage de Jean (registre/0108)
   - `M73-1` | adaptée | `CLAUDE.md` de 768 à 399 mots ; quatre fichiers de règles (code, tests, rédaction, chantier) au lieu de deux (3b6ec39, puis corrections de revue)
   - `M79-1` | adaptée | tableau `Tour \| Verdict` dans la convention et dans les cinq fiches closes `skill complète` ; aucun pour `texte seul`, dont les relectures n'ont pas de verdict PASSE
+
+### 2026-12-28 — Carte des blocs (registre/0127)
+
+`blocs.json` écrit par la skill architecte (« Les conventions du projet »), avant le prochain chantier de code : onze blocs, six budgétés à 1,5 fois leur mesure, plafond de 800 lignes par fichier comme le test de registre/0108. `M42-1`, `M49-1` et `M60-1`, reportées par registre/0126, sont notées ici ; leur classement de la section précédente est remplacé.
+
+#### Bloc de vague
+
+- Constats :
+  - mineur | migration | `"racine_servie": "dist"` refusé par la carte : `carte.py : erreur : racine_servie : aucun fichier lu sous ce dossier : dist` ; `dist/` est ignoré par git (registre/0109) et les 21 pages sont des `.astro`, que la carte n'analyse pas | `M60-1` et `M49-1` supposent un dossier servi suivi par git et des écrans en HTML ; dans un dépôt, `carte.py` ne lit que `git ls-files` | dans le guide, dire quoi déclarer quand le dossier servi est un produit du build (par exemple la carte lancée sur une copie du build, hors de git) ; dans la skill architecte, « Marche mal quand » : pages `.astro` | `"racine_servie": "public"`, entrée de la seule démo DentalSoft ; poids des 22 écrans mesuré une fois sur une copie de `dist/` (registre/0127)
+  - mineur | environnement | premier `npm run verifier` du worktree rouge : 9 tests navigateur annulés, `chromium_headless_shell-1248` introuvable ; playwright 1.64.1 installé, 1.65.1 au verrou | `node_modules` du worktree installé avant la montée de playwright (`7e4811f`) | rien au modèle : la skill chantier, étape 1 bis, installe déjà les dépendances à l'entrée | `npm ci`, puis 331 tests verts
+- Fiches closes : 0127, estimé 350, réel 514 (session 227, spec 112, revue 175 en deux tours), écart ×1,47 (registre/0127, « Clôture »)
+- Vérification : `npm run verifier` complet, 331 tests verts : 107 s (build 18 s, tests 89 s) sur `e2d9c8a`, état de référence ; 171 s (build 20 s, tests 151 s) sur `24dd974` ; CI : aucune sur l'envoi d'une branche (`M71-1` écartée) ; `deploy.yml` sur `e2d9c8a` (fusion de 0126), run 52287481911, succès, 99 s ; celui de la fusion de 0127 à relever par la vague suivante
+- Allers-retours avec l'auteur : aucun
+- Signaux atteints : aucun
+- Mesures pour le modèle :
+  - 4.8, `M49-1`, entrée par écran | poids servi de la démo DentalSoft : 57 509 octets gzip, 1 fichier (`carte.py --racine .`) ; pages Astro : de 10 515 à 608 505 octets gzip sur une copie de `dist/` (registre/0127) ; aucun contrôle de poids au projet (`grep -ln "poids\|octets" tests/*.mjs`) | écart face au contrôle de poids du projet | non mesurable : pas de contrôle de poids
+  - à paraître après 4.8, `M60-1`, racine servie | `"racine_servie": "dist"` : code 2 ; `"public"` : code 0, les liens de la démo restent sans cible suivie (polices en `url()` de CSS) | poids servi par la carte proche du contrôle du projet | non mesurable : pas de contrôle de poids, `dist/` hors de git
+- Migrations appliquées :
+  - `M42-1` | appliquée | `blocs.json` écrit par la skill architecte (730cf8d, registre/0127)
+  - `M49-1` | adaptée | entrée pour la seule démo DentalSoft, seul écran HTML suivi ; les pages `.astro` n'ont pas d'entrée, la carte ne les lit pas (730cf8d)
+  - `M60-1` | adaptée | `"racine_servie": "public"`, le dossier qu'Astro sert en « / » ; `"dist"` refusé par la carte, `dist/` étant hors de git (730cf8d)
