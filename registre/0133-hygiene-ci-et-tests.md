@@ -172,3 +172,36 @@ ni « Cache saved ». Les caches déjà écrits expirent seuls (7 jours sans
 lecture) ; personne ne les lit plus.
 
 `npm run verifier` : `VERT -- build 7 s, tests 59 s, check 13 s, total 80 s`, `ℹ tests 382`, `ℹ pass 382`.
+
+## Point 2 : module commun
+
+**Fait** : `ops/commun/site.mjs` (62 lignes) porte `RACINE` (résolue deux
+dossiers plus haut), `DIST`, `fichiersDuSite`, `lire`, `HORS_GABARIT`,
+`estHorsGabarit`, `pagesHtml`, `sansCode`, corps inchangés, commentaires
+suivis ; `tests/outils.mjs` les importe et les réexporte (225 → 179 lignes),
+aucun fichier de test n'a changé d'import ; `ops/alertes/phrases-longues.mjs`
+charge `../commun/site.mjs`. `blocs.json` : `outillage` a `depend_de: []`,
+son rôle nomme le module.
+
+**Critères** :
+- carte (`carte.py --racine .`, module ajouté à l'index) : code 0, « Hors
+  carte : aucun fichier », trois dépendances : `configuration → gabarits`,
+  `images → gabarits`, `tests → outillage` ; plus d'`outillage → tests` ;
+- `git grep -n "tests/outils" ops` : rien ;
+- alerte des phrases longues sur le même site construit (`npx astro build
+  --outDir .dist-p2`, `DIST=.dist-p2 node ops/alertes/phrases-longues.mjs`),
+  avant et après : sorties identiques (`Get-FileHash`), 46 lignes, « Total :
+  24 phrase(s) ».
+
+**Test** (hors spec, pour que la règle tienne dans `verifier` sans la carte,
+qui vit hors du dépôt) : `tests/outillage-sans-tests.test.mjs` lit les
+imports relatifs de chaque module d'`ops/` (`from`, `import '…'`,
+`import('…')`) et refuse ceux qui mènent sous `tests/` ; un cas vérifie la
+lecture elle-même. Sur l'ancien `phrases-longues.mjs` (`git show HEAD:…`,
+puis rétabli) : `ℹ fail 1`, « ops/alertes/phrases-longues.mjs : charge
+../../tests/outils.mjs » ; après : `ℹ pass 2`.
+
+**Plafond** : `outillage` 564 → 627 lignes (78 %, alerte à 640) : +63 pour
++50 estimés, sous la moitié de la marge (118). Au « Reste ».
+
+`npm run verifier` : `VERT -- build 5 s, tests 56 s, check 14 s, total 76 s`, `ℹ tests 384`, `ℹ pass 384`.
