@@ -1,0 +1,144 @@
+# 0133 — Hygiène de la CI et des tests
+
+| nature | etape | statut | cout_estime | cout_reel | modele |
+|---|---|---|---|---|---|
+| `chantier` | `outil` | `en cours` | 500 | | `claude-opus-5-5` |
+
+**Origine** : les suites techniques des fiches closes le 2026-12-28,
+regroupées par Jean dans un seul chantier (transmis par la session maître) :
+
+1. **Cache npm de la CI** (registre/0129, « Reste ») : `actions/setup-node`
+   documente un risque d'empoisonnement du cache (PR #1567) ; `cache: npm`
+   de `deploy.yml`, qui publie sur Pages, n'a pas été évalué.
+2. **Module commun** (registre/0127, « Reste ») : cycle `outillage` ↔
+   `tests` ; `ops/alertes/phrases-longues.mjs` charge `tests/outils.mjs`.
+3. **Blocs ```` ```sh ````** (registre/0128, « Reste ») : `titresEnDouble`
+   et `enTete` lisent une ligne de clôture avec langue comme une fermeture ;
+   au rendu Markdown, c'est une ouverture (ou du texte dans un bloc ouvert).
+4. **PR Dependabot #28** : `@fontsource/atkinson-hyperlegible-next` 5.3.0 →
+   5.3.1 (garde ses WOFF 1), CI de la PR verte.
+5. **Test des WOFF 1** (registre/0130, « Reste ») : aucun test ne voit
+   l'absence des fichiers WOFF 1 que lit `ops/images/commun/police.mjs`.
+
+**Coût estimé** : 500 (convention, registre/0111), somme des rôles :
+- session : 300 (cinq points, chacun petit : évaluation du cache, module
+  commun, règle de clôture, montée de la police, test des WOFF 1 ; fusion,
+  CI, fermeture de la PR ; 0130 : 237 pour trois points) ;
+- revue : 200, deux tours prévus de 100 (chantier de code ; 0131 : 129 pour
+  un tour) ;
+- spec, tests, code, corrections, essai, autre : 0 (la session écrit tests
+  et code, comme 0130 et 0131 ; un agent neuf relit et casse).
+
+Méthode : session seule (la session écrit tests et code ; s'y ajoute la
+relecture par un sous-agent neuf)
+
+**Écart médian, méthode session seule** : 0129 (×0,95), 0130 (×1,03), 0131
+(×0,46) : ×0,95, sous ×1,5 : aucune ligne relevée.
+
+**Branche** : `claude/chantier-0133-hygiene-8f8e69`, partie de `efd8793`
+(`origin/main`), worktree `.claude/worktrees/chantier-0116-matrice-654181`.
+Dépôt public, aucune CI de branche (`M71-1` écartée) : le poste juge par
+`npm run verifier`, puis `deploy.yml` sur `main`. Le chantier 0132 tourne à
+côté : ni ses images ni son test de poids ne sont touchés ici.
+
+## Carte des blocs
+
+`python "C:\Users\Jean PERRIER\.claude\skills\architecte\outils\carte.py"
+--racine .` sur `efd8793` : code 0, « Hors carte : aucun fichier », quatre
+dépendances, dont `outillage → tests` (`ops/alertes/phrases-longues.mjs:71`)
+et `tests → outillage` (`tests/dependabot.test.mjs:6`).
+
+| bloc touché | mesure | plafond | marge (moitié) | ajout estimé |
+|---|---|---|---|---|
+| tests | 5 320 lignes, 73 % | 7 200 (alerte 5 760) | 1 880 (940) | +80 (point 3 : règle mise en commun et cas ; point 5 : un test) |
+| outillage | 564 lignes, 70 % | 800 (alerte 640) | 236 (118) | +50 si le module commun va dans `ops/` (point 2) |
+| configuration | 725 lignes | sans budget, 800 par fichier | — | +4 (workflows, `blocs.json`) |
+| verrou | 5 339 lignes | sans plafond | — | ±0 (point 4) |
+
+Fichiers touchés, lignes (`(Get-Content <f>).Count`) : `tests/outils.mjs`
+225, `tests/titres-union.test.mjs` 245, `tests/registre-statut.test.mjs`
+287, `ops/alertes/phrases-longues.mjs` 93 : tous loin de 800.
+
+Aucun ajout n'atteint l'alerte (outillage : 564 + 50 = 614, 77 %) ni la
+moitié d'une marge. architecte : non requis.
+
+## Mesures du point 1
+
+- `npm ci` en CI (`deploy.yml`, job `tester`) : 3 s sur cache trouvé (run
+  52356397860, journal « Cache hit for: node-cache-Linux-x64-npm-d3e45… »),
+  5 s sur cache absent (run 52352446271, « npm cache is not found »,
+  « added 277 packages … in 5s ») : le cache fait gagner 2 s par run.
+- Caches présents (`gh api repos/PerrJean/portfolio/actions/caches`) : 5 sur
+  `refs/heads/main`, écrits par `deploy.yml`, 5 sur `refs/pull/<n>/merge`,
+  écrits par `tests.yml`.
+- `package.json` n'a ni `packageManager` ni `devEngines` : sans `cache: npm`,
+  setup-node v7 ne met rien en cache.
+
+## État de référence
+
+`npm run verifier` sur `efd8793`, après `npm ci` : `verifier : VERT --
+build 13 s, tests 61 s, check 16 s, total 91 s`, `ℹ tests 380`, `ℹ pass
+380`, `ℹ fail 0`. Dernière CI de `main` : `deploy.yml` 52356397860, verte.
+
+## Tranché
+
+Jean, 2026-12-28, questionnaire (« question par question »), chaque fois
+l'option recommandée :
+
+1. **Cache npm** : « Retirer des deux » : `package-manager-cache: false`,
+   sans `cache: npm`, dans `deploy.yml` et `tests.yml` (les deux lisent les
+   secrets) ; +2 s par run.
+2. **Module commun** : « `ops/commun/`, bloc outillage » :
+   `ops/commun/site.mjs`, réexporté par `tests/outils.mjs` ; le cycle
+   disparaît sans bloc neuf.
+3. **Blocs ```` ```sh ````** : « Clôtures comme le rendu » : une fermeture
+   est du même caractère, au moins aussi longue, sans rien après ; une règle
+   commune à `titresEnDouble` et `enTete`, avec des cas de test.
+4. **Test WOFF 1** : « Appeler `police()` » pour chaque graisse que lisent
+   les scripts d'images, relevée dans `ops/images`.
+
+## Spec
+
+1. **Cache** : `deploy.yml` et `tests.yml` : `cache: npm` retiré,
+   `package-manager-cache: false` posé, avec un commentaire qui renvoie à
+   cette fiche. Critère : `git grep -n "cache: npm" .github` ne rend rien ;
+   `git grep -c "package-manager-cache: false" .github` rend 1 par workflow.
+   Après la fusion, le journal du job `tester` ne porte plus « Cache hit » ni
+   « Cache saved ».
+2. **Module commun** : `ops/commun/site.mjs` porte `RACINE`, `DIST`,
+   `fichiersDuSite`, `lire`, `HORS_GABARIT`, `estHorsGabarit`, `pagesHtml`,
+   `sansCode`, sans changer leur corps ; `tests/outils.mjs` les réexporte
+   (aucun import de test ne change) ; `ops/alertes/phrases-longues.mjs`
+   charge `../commun/site.mjs`. `blocs.json` : `outillage` a `depend_de: []`.
+   Critères : la carte sort en code 0, sans dépendance `outillage → tests` ;
+   `git grep -n "tests/outils" ops` ne rend que des commentaires ou rien ;
+   l'alerte des phrases longues rend la même sortie avant et après sur le
+   même site construit.
+3. **Clôtures** : une fonction commune dans `tests/outils.mjs`, utilisée par
+   `titresEnDouble` (`tests/titres-union.test.mjs`) et `enTete`
+   (`tests/registre-statut.test.mjs`). Règle, ligne par ligne, hors bloc :
+   une ligne qui commence par trois ``` ` ``` ou trois `~` ou plus ouvre un
+   bloc (pour ``` ` ```, la suite ne contient pas de ``` ` ```) ; dans un
+   bloc : une ligne ferme si elle est faite du même caractère, au moins aussi
+   nombreux qu'à l'ouverture, suivis d'espaces seuls ; toute autre ligne est
+   du contenu. L'indentation reste celle d'aujourd'hui (une clôture
+   indentée n'en est pas une), écart au rendu accepté et dit dans le code.
+   Cas de test : ```` ```sh ```` dans un bloc ouvert ne le ferme pas ;
+   ```` ```sh ```` hors bloc ouvre ; ```` ```` ```` n'est fermé ni par
+   ```` ``` ```` ni par ```` ```sh ````, mais par ```` ````` ```` ;
+   ```` ``` ```` suivi d'espaces ferme ; ```` ```a`b ```` n'ouvre pas ;
+   mêmes cas pour `enTete` (un tableau dans un bloc ```` ```sh ```` ignoré).
+   Les cas existants restent verts.
+4. **Police** : `package.json` et `package-lock.json` à 5.3.1, comme la PR
+   #28 ; `npm run verifier` vert ; PR #28 fermée avec un commentaire qui
+   renvoie au commit de fusion et à cette fiche.
+5. **Test WOFF 1** : `tests/police.test.mjs` relève dans `ops/images/**/*.mjs`
+   les graisses passées à `police(…)` et `avecPolicesTtf([…])`, exige qu'il y
+   en ait au moins une, puis appelle `police(graisse)` de
+   `ops/images/commun/police.mjs` pour chacune : le test rougit si un fichier
+   manque ou n'est plus du WOFF 1. Ne demande pas le site construit.
+
+Contrôle de masse (point 3, analyse de texte) : des textes tirés à graine
+fixe (`mulberry32`) faits de lignes de clôture variées, comparés à une
+version naïve de la règle écrite dans le test ; la fonction commune doit
+rendre le même découpage.
