@@ -70,7 +70,7 @@ de titres d'environ 120 lignes, sur le modèle de
 coût, une soixantaine, plus une éventuelle liste d'exceptions). Après
 l'ajout : 5 033, 70 %, sous l'alerte (5 760) ; 250 reste sous la moitié de
 la marge (1 208). Fichier le plus touché, `tests/registre-statut.test.mjs`,
-62 lignes (`wc -l`) pour 800, ajout 100 au plus, sous la moitié de sa marge
+61 lignes (`wc -l`) pour 800, ajout 100 au plus, sous la moitié de sa marge
 (369). `documentation` (fiche, journal) : sans budget.
 
 Architecte : non requis.
@@ -132,3 +132,96 @@ verifier : VERT -- build 12 s, tests 117 s, total 129 s
      passent sans retouche ;
   3. le test du coût vit **dans `tests/registre-statut.test.mjs`**, qui
      réutilise sa lecture de l'en-tête.
+- **2026-12-28, Jean** : spec validée (« Validée »), avec ses cas ajoutés.
+  Spec écrite par un sous-agent neuf (rôle spec, `prompts/0128-spec.md`,
+  114 041 tokens au harnais).
+
+## Spec
+
+1. **Titres en double**, `tests/titres-union.test.mjs` (neuf). Fonction pure
+   `titresEnDouble(texte)` → `{ doubles, blocOuvert }` : `doubles`, liste de
+   `{ titre, parent, lignes }` (lignes numérotées à partir de 1, premier
+   exemplaire d'abord) ; `blocOuvert` : ligne d'une clôture jamais refermée,
+   ou `null`. Lecture à part, `fichiersEnUnion()` : `git ls-files -z` passé à
+   `git check-attr -z --stdin merge`, valeur `union`.
+2. **Règle des titres**. Cas du modèle, repris : titre, ligne `^#+ `, niveau =
+   nombre de `#` ; une clôture ```` ``` ```` en début de ligne ouvre et ferme
+   un bloc dont les lignes ne comptent pas ; parent, titres en cours de niveau
+   inférieur, et un titre retire ceux de son niveau et plus profonds ; double,
+   même titre sous le même parent (sous deux parents : permis, `#### Bloc de
+   vague` deux fois dans `JOURNAL_METHODE.md`) ; fichiers, `merge` = `union`.
+   Cas ajoutés :
+   - CRLF : découpe sur `\r?\n` ; une copie Windows ne change pas le verdict ;
+   - espaces en fin de titre : retirées (invisibles, elles cacheraient un double) ;
+   - `~~~` : clôture aussi, refermée par `~~~` seul (``` par ``` seul), comme
+     au rendu ; sinon un `# commentaire` de shell ferait un faux titre ;
+   - bloc non refermé en fin de fichier : échec, tout ce qui suit échapperait ;
+   - titre indenté : pas un titre, comme au modèle (`^#`) ; aucun dans les deux
+     fichiers (`grep -nE '^ +#' PASSATION.md JOURNAL_METHODE.md` vide) ;
+   - plus de six `#` : titre de ce niveau, comme au modèle (plus strict que
+     Markdown ; une copie par l'union reste une copie).
+3. **Gardes et message des titres** : liste des fichiers en union non vide,
+   avec `PASSATION.md` et `JOURNAL_METHODE.md`, chacun présent sur le disque
+   (un `.gitattributes` mal lu rougit). Échec : `PASSATION.md:52 : « ## X »
+   sous « # Passation », déjà ligne 36 : une fusion en union a recopié la
+   section ; garder un seul exemplaire (réunir les contenus), supprimer l'autre.`
+4. **Coût des chantiers clos**, dans `tests/registre-statut.test.mjs`
+   (tranché 3). Lecture partagée `enTete(texte)` → `{ colonnes }` (Map nom →
+   valeur, accents graves et espaces bordantes retirés) ou `{ refus }`, premier
+   tableau hors blocs de code (modèle) ; `statutDe` la réutilise, messages
+   inchangés (seule `0000`, exclue, a un bloc avant son tableau). Fonction pure
+   `coutDe(texte)` → `{ verdict, valeur }`, verdict `sans objet`, `chiffré`,
+   `vide`, `pas un nombre` ou `pas de colonne`.
+5. **Règle du coût**. Cas du modèle, repris : colonnes par leur nom
+   (`nature`, `statut`, `cout_reel`) ; hors blocs de code ; accents graves et
+   espaces retirés ; `chantier` dont le statut commence par `clos` : vide
+   refusé ; toute autre fiche : `sans objet`. De la fiche : un nombre,
+   `^[1-9]\d*$` ou `^[1-9]\d{0,2}( \d{3})+$` (tranché 2). Cas ajoutés :
+   - CRLF : découpe sur `\r?\n`, déjà en place ;
+   - sans colonne `cout_reel`, chantier clos : refusé, sinon il passerait sans
+     bruit ; les 94 chantiers clos l'ont (relevé du 2026-12-28) ;
+   - espace insécable (U+00A0, U+202F) entre milliers : admise comme l'espace,
+     invisible à la relecture (un refus serait un rouge incompris) ;
+   - décimal (`1,5`, `1.220`) : refusé ; milliers entiers à la convention, et
+     `1,220` se lit 1,22 ou 1 220 ;
+   - zéro (`0`, `012`) : refusé ; aucun chantier ne coûte zéro (bouche-trou) ;
+   - `514 (revue)`, `12 34`, `1  220` : refusés, « un nombre seul » (0000).
+6. **Exceptions nommées**, Map numéro → source `registre/0128, tranché 1`,
+   28 entrées : `—` (24) : 0003, 0008, 0009, 0010, 0011, 0012, 0013, 0014,
+   0017, 0018, 0019, 0055, 0057, 0059, 0062, 0064, 0065, 0066, 0067, 0069,
+   0084, 0085, 0087, 0109 ; `non mesurable` (4) : 0002, 0029, 0035, 0106.
+   Valeur admise : non vide, sans chiffre (vide refusé, modèle). Garde, comme
+   `tests/plafond-lignes.test.mjs` (registre/0108) : fiche présente,
+   `chantier`, close, valeur admise, sinon « exception caduque, à retirer du
+   test ». Échec : `registre/NNNN-….md : chantier clos, cout_reel « — » :
+   relever le coût réel (compteurs de l'outil à la clôture, registre/0111),
+   en nombre seul (1 220 admis).`
+7. **Contrôle de masse** (analyse de texte) : `mulberry32` écrit dans le test,
+   sans dépendance, graine fixe 128, 500 cas par contrôle. Titres : document
+   tiré (niveaux 1 à 7, frères distincts, homonymes sous parents différents,
+   blocs ``` et `~~~` contenant des titres, fins LF ou CRLF, espaces finales) :
+   aucun double ; une section tirée recopiée juste après elle-même, comme
+   l'union : un double exactement, aux lignes et sous le parent prévus. Coût :
+   en-tête tiré (ordre, colonnes en plus, accents graves ou non), nature,
+   statut et valeur par famille (entier, milliers à espace ou insécable,
+   groupes faux, décimal, zéro, texte, vide, nombre et texte) : `coutDe` rend
+   le verdict de la famille. Plus un cas inventé par puce des points 2 et 5.
+8. **Structure** : bloc `tests` de `blocs.json`, départ 4 783 lignes, plafond
+   7 200 inchangé. Ajout prévu 320 au plus (titres 180 ; `registre-statut`
+   +140, de 61 à 200) : 5 103, 71 %, sous l'alerte (5 760), au-delà des 250
+   de la carte à cause de la masse. Option retenue : les deux contrôles dans
+   `tests`, sans module neuf (la lecture d'en-tête n'a qu'un lecteur).
+
+**Critères d'acceptation** :
+- `node --test tests/titres-union.test.mjs tests/registre-statut.test.mjs` :
+  code 0 sur le dépôt.
+- Sur une copie jetable (`git worktree add --detach "$TEMP/c0128" HEAD`),
+  une cassure à la fois, la même commande rend code 1 et cite :
+  section `## 2026-11-09 22:10 — …` de `PASSATION.md` recopiée en fin de
+  fichier → la ligne de la copie ; `cout_reel` de 0127 vidé → 0127 ;
+  `cout_reel` de 0003 passé de `—` à `120` → 0003, exception caduque ; ligne
+  `PASSATION.md merge=union` retirée de `.gitattributes` → garde de l'union.
+- `npm run verifier` : VERT, plus de 331 tests, `fail 0`.
+- `python ~/.claude/skills/architecte/outils/carte.py --racine . --paires 0` :
+  code 0, 0 hors carte, `tests` sous 5 760 ; `wc -l` des deux fichiers de
+  test : chacun sous 500.
