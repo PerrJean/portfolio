@@ -142,3 +142,33 @@ Contrôle de masse (point 3, analyse de texte) : des textes tirés à graine
 fixe (`mulberry32`) faits de lignes de clôture variées, comparés à une
 version naïve de la règle écrite dans le test ; la fonction commune doit
 rendre le même découpage.
+
+## Point 1 : cache npm
+
+**Évaluation** : les deux workflows lisent les secrets (`INTERDITS`,
+`EMPLOYEUR`) et `deploy.yml` publie le site que construit `tester`. Le
+cache de `main` n'est écrit que par les runs de `main` (`deploy.yml`) ; une
+PR écrit sous `refs/pull/<n>/merge` mais lit aussi celui de `main`. `npm
+ci` vérifie les sommes du verrou, ce qui limite l'effet d'un cache altéré
+sans l'annuler (un paquet installé par une autre voie, une entrée
+évincée puis réécrite). Gain mesuré du cache : 2 s par run. Tranché 1 :
+retiré des deux.
+
+**Fait** : `deploy.yml` et `tests.yml` : `cache: npm` remplacé par
+`package-manager-cache: false`, commentaire renvoyant ici.
+`git grep -n "cache: npm" .github` : rien ; `git grep -c
+"package-manager-cache: false" .github` : `deploy.yml:1`, `tests.yml:1`.
+
+**Test** : `tests/publication-droits.test.mjs`, un cas par workflow
+(« aucun cache npm ») : chaque étape `actions/setup-node` pose
+`package-manager-cache: false`, sans entrée `cache` ni
+`cache-dependency-path`, et aucune étape n'utilise `actions/cache`. Sur les
+workflows d'avant (`git restore`, puis rétablis) : `ℹ pass 6`, `ℹ fail 2` ;
+après : `ℹ pass 8`. Cassures essayées : `false` → `true` dans `tests.yml`
+(`fail 1`), `cache: npm` rajouté dans `deploy.yml` (`fail 1`).
+
+Reste à voir après la fusion : le journal du job `tester` sans « Cache hit »
+ni « Cache saved ». Les caches déjà écrits expirent seuls (7 jours sans
+lecture) ; personne ne les lit plus.
+
+`npm run verifier` : `VERT -- build 7 s, tests 59 s, check 13 s, total 80 s`, `ℹ tests 382`, `ℹ pass 382`.
