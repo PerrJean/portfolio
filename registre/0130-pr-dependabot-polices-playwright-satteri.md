@@ -48,6 +48,90 @@ relecture du diff par un sous-agent neuf, comme registre/0129, tranché 3)
 puis `deploy.yml` sur `main`. Dernière CI de `main` : run 52330392910 sur
 `d527020`, succès.
 
+## État de référence
+
+`npm run verifier` sur `d3fbcda` (fiche seule, arbre de `d527020`) :
+`verifier : VERT -- build 10 s, tests 98 s, total 108 s`, `ℹ tests 376`,
+`ℹ pass 376`, `ℹ fail 0`.
+
+## #25 : police 5.3.0 → 6.0.0
+
+Pas de notes de version : la PR renvoie au journal des commits de
+`fontsource/font-files`. Comparaison des deux paquets (`npm pack` des deux
+versions, puis fontTools et HarfBuzz par `uv run --no-project --with
+fonttools --with brotli --with uharfbuzz`, scripts hors du dépôt) :
+
+| point | 5.3.0 | 6.0.0 |
+|---|---|---|
+| fichiers du paquet | 112 | 110 |
+| `files/*.woff` (WOFF 1) / `files/*.woff2` / `*.css` | 28 / 28 / 47 | **0** / 42 / 63 : WOFF 2 seul |
+| `latin-400.css` | `src` WOFF 2 puis WOFF 1, sans `unicode-range` | `src` WOFF 2 seul, `unicode-range` en 24 plages |
+| version de la fonte (`name` 5) | 2.001 | 2.001 |
+| glyphes / codes de la `cmap` | 247 / 219 | 245 / 218 (U+0102, « Ă », retiré) |
+| métriques verticales (`hhea`, `OS/2`) | 984 / −316 / 0 | identiques |
+| WOFF 2 servis, 400 + 700 + 800 | 12 096 + 12 732 + 12 644 = 37 472 octets | 11 508 + 12 092 + 12 060 = 35 660 octets (−1 812, −4,8 %) |
+
+Sur le site construit avant la montée (`npx astro build --outDir
+.dist-avant`, 21 pages hors démo DentalSoft) :
+- 97 caractères distincts dans le texte des pages ; 96 dessinés par la
+  police dans les deux versions, les mêmes ; U+2192 (« → ») hors de la
+  police dans les deux, donc rendu par la même police de repli ;
+- contours et chasses de ces 96 caractères : 0 différence, en 400, 700
+  et 800 ;
+- mise en forme HarfBuzz (crénage et ligatures) de chaque ligne de texte
+  des 21 pages : **0 ligne différente sur 2 003**, dans chaque graisse.
+
+Le texte du site ne change donc pas d'aspect. Seule différence de
+métadonnée : `fsSelection` de la graisse 700 passe de 160 (gras) à 192
+(normal), sans effet sur le navigateur, qui suit le `font-weight` de
+`@font-face`.
+
+**Ce qui casse** : `ops/images/commun/police.mjs` lit
+`files/atkinson-hyperlegible-next-latin-<graisse>-normal.woff` (WOFF 1, lu
+table par table, converti en TTF) pour les chasses, les contours et le
+texte des illustrations ; neuf scripts de `ops/images/` l'importent
+(`git grep -ln "commun/police" -- ops`). Avec la 6.0.0, ce fichier n'existe
+plus. Aucun test ne joue ces scripts (`git grep -ln "ops/images" -- tests` :
+`tests/produits.test.mjs` seul, qui ne vérifie que l'exclusion de leurs
+planches) : `verifier` resterait vert et la casse ne se verrait qu'au
+prochain passage des scripts d'images.
+
+## #26 : playwright 1.65.1 → 1.66.1
+
+Notes de version lues (`gh api repos/microsoft/playwright/releases`) :
+1.66.0 casse `locator.waitForFunction()` (attend la promesse du prédicat)
+et les instantanés d'accessibilité (`[required]`, noms des `<option>`) ;
+1.66.1 corrige des bogues et passe Chromium en 161.0.8219.4. Nos deux tests
+en navigateur (`tests/infobulles-navigateur.test.mjs`,
+`tests/menu-navigateur.test.mjs`) importent `chromium` de `playwright` et
+n'emploient ni l'un ni l'autre (`git grep -n
+"waitForFunction\|ariaSnapshot\|toMatchAriaSnapshot" -- tests` : rien).
+
+`npm install --save-dev playwright@1.66.1` : `package.json` passe à
+`^1.66.1`, le verrou à `playwright` et `playwright-core` 1.66.1. Puis
+`npx playwright install chromium`, avec `PLAYWRIGHT_BROWSERS_PATH` =
+`C:\Users\Jean PERRIER\.local\share\ms-playwright` : Chromium 1260 et son
+shell headless téléchargés (138,9 Mio pour le shell), dans
+`chromium-1260` et `chromium_headless_shell-1260`.
+
+**L'ancien Chromium** : `C:\Users\Jean PERRIER\.local\share\ms-playwright\chromium-1255`
+et `…\chromium_headless_shell-1255` (registre/0124). **Playwright les a
+supprimés lui-même** pendant cette installation : il retire les révisions
+qu'aucune installation inscrite dans `.links` ne demande plus, et la seule
+inscrite là était ce worktree (`.links` ne contient plus que son
+`node_modules\playwright-core`). Le dossier principal du dépôt
+(`C:\Users\Jean PERRIER\Portfolio`, encore en 1.65.1) a inscrit son lien
+dans `AppData\Local\ms-playwright\.links`, pas dans `.local` : il n'a plus
+de Chromium jusqu'à son `npm ci` de la fusion, qui le passe en 1.66.1. Rien
+n'a été supprimé par la session. Reste sous AppData, inutilisé et non
+touché : `C:\Users\Jean PERRIER\AppData\Local\ms-playwright` (`ffmpeg-1013`,
+`winldd-1007`, `.links` avec le dossier principal du Portfolio et un
+worktree de FinancesFoyer) ; sa suppression revient à Jean.
+
+`npm run verifier` après la montée : `verifier : VERT -- build 9 s, tests
+84 s, total 93 s`, `ℹ tests 376`, `ℹ pass 376`, `ℹ fail 0`,
+`ℹ cancelled 0` (les tests en navigateur tournent sur Chromium 1260).
+
 ## Tranché
 
 - Session maître, pour Jean, 2026-12-28 : traiter les trois PR maintenant,
