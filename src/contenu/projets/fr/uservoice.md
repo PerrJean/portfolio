@@ -31,7 +31,7 @@ Pour y répondre, il fallait lire les quatre sources ensemble. Dans l’outil co
 L’IA classe ensuite chaque retour : bug signalé, ou avis sur la satisfaction.
 
 <figure>
-  <a href="/captures/uservoice/analyse.png"><img src="/captures/uservoice/analyse.png" width="1360" height="1406" loading="lazy" decoding="async" alt="Capture de la page Analyse de UserVoice : quatre cartes de catégories (explications, ergonomie, exercices, progression), chacune avec la part des commentaires qui la citent et sa courbe sur quatre trimestres face à l’année précédente. Les explications arrivent en tête, avec 22 points de NPS à gagner."></a>
+  <a href="/captures/uservoice/analyse.webp"><img src="/captures/uservoice/analyse.webp" width="1360" height="1406" loading="lazy" decoding="async" alt="Capture de la page Analyse de UserVoice : quatre cartes de catégories (explications, ergonomie, exercices, progression), chacune avec la part des commentaires qui la citent et sa courbe sur quatre trimestres face à l’année précédente. Les explications arrivent en tête, avec 22 points de NPS à gagner."></a>
   <figcaption>La page Analyse : pour chaque catégorie, la part des commentaires qui la citent, trimestre par trimestre, face à l’année précédente. Les catégories sont rangées par points de NPS à gagner. Données synthétiques.</figcaption>
 </figure>
 
@@ -62,6 +62,6 @@ Pour chaque retour, l’IA propose une catégorie. Quand elle est peu sûre d’
 Le tableau de bord a deux couches : l’une montre ce qui bouge, l’autre avance une explication. Le bilan du lundi croise le volume de chaque sujet et son statut de traitement.
 
 <figure>
-  <a href="/captures/uservoice/tableau-nps.png"><img src="/captures/uservoice/tableau-nps.png" width="1360" height="1327" loading="lazy" decoding="async" alt="Capture du baromètre NPS de UserVoice (données synthétiques) : le NPS global de la période, la répartition des notes entre détracteurs, passifs et promoteurs, le taux de réponse, puis une barre de NPS par produit et par marché."></a>
+  <a href="/captures/uservoice/tableau-nps.webp"><img src="/captures/uservoice/tableau-nps.webp" width="1360" height="1327" loading="lazy" decoding="async" alt="Capture du baromètre NPS de UserVoice (données synthétiques) : le NPS global de la période, la répartition des notes entre détracteurs, passifs et promoteurs, le taux de réponse, puis une barre de NPS par produit et par marché."></a>
   <figcaption>Le baromètre NPS : le score de la période, la répartition des notes, et chaque segment avec son intervalle de confiance et son niveau de fiabilité. Données synthétiques.</figcaption>
 </figure>

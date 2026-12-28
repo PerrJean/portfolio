@@ -26,7 +26,7 @@ plusLoin:
       - "Senior: manages a backlog with heavy cross-team dependencies."
   - titre: "The full grid"
     image:
-      src: "/captures/matrice/grille-complete.png"
+      src: "/captures/matrice/grille-complete.webp"
       width: 1360
       height: 5402
       alt: "The full skills grid, in French, in three blocks: hard skills, soft skills and knowledge. Each row gives the skill family, the skill and its weighting, then describes in a few sentences what you can see someone do at the junior, intermediate and senior levels. The hard skills cover product delivery and execution, product vision and strategy, and UX and data; the soft skills, collaboration, high standards and passion; the knowledge block, agile methods, technical literacy, UX and accessibility, business, and e-learning."
@@ -53,7 +53,7 @@ In December 2025, I built a skills matrix. For each skill, it describes what you
 Before using it, I reviewed it with the Product Manager. That way, we had the same criteria in front of us before discussing their growth. Here is one block of the matrix.
 
 <figure>
-  <a href="/captures/matrice/grille-extrait.png"><img src="/captures/matrice/grille-extrait.png" width="1360" height="1400" loading="lazy" decoding="async" alt="Excerpt from the skills grid, in French: the product delivery and execution block, in six rows (managing complex projects, backlog management, agile tools and methods, team facilitation and leadership, prioritization and operational trade-offs, risk management). Each row shows its weighting and three columns: junior, intermediate and senior. In backlog management, the junior column starts with “Rédige des user stories simples à partir de besoins exprimés clairement” (writes simple user stories from clearly stated needs)."></a>
+  <a href="/captures/matrice/grille-extrait.webp"><img src="/captures/matrice/grille-extrait.webp" width="1360" height="1400" loading="lazy" decoding="async" alt="Excerpt from the skills grid, in French: the product delivery and execution block, in six rows (managing complex projects, backlog management, agile tools and methods, team facilitation and leadership, prioritization and operational trade-offs, risk management). Each row shows its weighting and three columns: junior, intermediate and senior. In backlog management, the junior column starts with “Rédige des user stories simples à partir de besoins exprimés clairement” (writes simple user stories from clearly stated needs)."></a>
   <figcaption>An excerpt from the matrix, in French: the product delivery and execution block, skill by skill, across the three levels. No individual assessment.</figcaption>
 </figure>
 

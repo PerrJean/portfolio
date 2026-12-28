@@ -206,3 +206,81 @@ analyse de texte, ni règle de dates).
 - `git diff` des 8 fichiers de contenu : seules des extensions changent ;
 - la visionneuse ouvre une capture WebP (vu dans le navigateur) ;
 - carte des blocs en code 0, aucun fichier hors carte.
+
+## État de référence
+
+`npm run verifier` sur `81ad149` (fiche seule, arbre de `efd8793`), dans
+ce worktree, après `npm ci` (code 0) : `ℹ tests 380`, `ℹ pass 380`,
+`ℹ fail 0`, `verifier : VERT -- build 7 s, tests 101 s, check 31 s, total
+140 s`.
+
+## Réalisation
+
+**Mise en commun** (`dc45950`, commit à part) : `tests/serveur.mjs`,
+60 lignes, exporte `servir(racine)`, `fichierDemande(racine, adresse)`
+(réutilisé par le test de poids pour retrouver le fichier d'une requête) et
+`TYPES`. Les deux tests navigateur : 4 lignes ajoutées, 84 retirées (`git
+diff --stat`), seules des lignes d'import, la copie retirée et l'appel
+`servir(DIST)` ; aucune assertion. Joués sur le site de référence
+(`.dist-poids`) : `ℹ tests 9`, `ℹ pass 9`.
+
+**Images** (`convertir.py`, Pillow 12.3, hors du dépôt) : 10 captures,
+`fautes : 0`. Les 7 PNG en WebP sans perte, chacun « identique au pixel »
+(relu et comparé par `ImageChops.difference`) ; les 3 JPG en WebP q85,
+« mêmes dimensions ». Ni profil de couleur ni EXIF dans les originaux.
+Octets : 1 197 794 → 730 502. Contenu : 34 remplacements dans 8 fichiers ;
+`diff-extensions.mjs` : « lignes retirées 18, ajoutées 18, lignes qui
+changent autre chose que l'extension : 0 ».
+
+**Test** `tests/poids-navigateur.test.mjs`, 166 lignes, 5 cas : trois
+règles du compte (bornes du plafond et de l'alerte, ressource sans fichier,
+texte compressé et binaire brut), puis les 21 pages à 375 × 812 et à
+1280 × 800, quatre pages à la fois. Garde ajoutée aux cassures : chaque
+page mesurée une fois.
+
+Sur le site d'avant (`DIST=.dist-poids`, 10 s) : `ℹ fail 2`, UserVoice FR
+371 848 et EN 371 667 octets (106 %), plus lourds `tableau-nps.png`
+172 920 et `analyse.png` 146 315 ; alerte à 88 % pour le tableau de bord
+FR et EN. Sur le site allégé (`npx astro build --outDir .dist-apres`) :
+`ℹ tests 5`, `ℹ pass 5`, aucune alerte. Mesure dans Chromium après
+allègement, page entière : tableau de bord 243,5 ko (70 %), UserVoice
+172,0, matrice 141,1, audit contenu 124,9 ; ouverture la plus lourde :
+tableau de bord, 167,7 ko.
+
+**Visionneuse** (`visionneuse.mjs`, Chromium) : le clic sur une capture
+ouvre le dialogue, image chargée : `analyse.webp` 1360 × 1406 (UserVoice),
+`photo-atelier.webp` 1600 × 1200 (tableau de bord).
+
+**Carte** (`carte.py --racine .`, fichiers indexés) : code 0, « Hors
+carte : aucun fichier » ; `tests` 5 466 / 7 200 (75 %, ajout réel +146
+pour +130 prévus) ; `contenu` 1 443 (±0) ; `medias` 3 032 346 → 2 565 054
+octets.
+
+**Hors spec** : l'attente « plus aucune requête en cours » est retirée du
+test. Chaque requête est notée dès qu'elle part et son poids se lit sur le
+disque : l'attente n'ajoute rien (cassure non vue, ci-dessous, première
+passe). Les deux autres conditions restent.
+
+## Cassures avant la revue
+
+Jouées par la session (`node cassures.mjs .`, hors du dépôt) : une
+édition à la fois, `node --test tests/poids-navigateur.test.mjs`, fichier
+rétabli ; à la fin `git diff --exit-code tests/serveur.mjs` : 0 et le
+hachage du test inchangé.
+
+| famille | cassure | site | test qui rougit |
+|---|---|---|---|
+| 1, bornes | `poids > PLAFOND` → `>=` | après | plafond et alerte : bornes comprises |
+| 1, bornes | `poids > PLAFOND * ALERTE` → `>=` | après | plafond et alerte : bornes comprises |
+| 2, absent | `for (const m of manquants)` → `of []` | après | une ressource demandée sans fichier est une faute |
+| 2, mauvais type | `TEXTE` → `/^$/` (texte compté brut) | après | le texte compte compressé ; les deux largeurs |
+| 3, cas combinés | une seule page mesurée (`slice(0, 1)`) | avant | les deux largeurs (non vue en première passe : garde ajoutée) |
+| 3, cas combinés | une page comptée deux fois | après | les deux largeurs |
+| 4, garde | filtre du `<details>` fermé retiré | après | les deux largeurs (attente sans fin, délai de playwright) |
+| 4, page entière | défilement retiré | avant | les deux largeurs |
+| 4, module commun | dossier → `index.html` retiré (`tests/serveur.mjs`) | après | les deux largeurs |
+| 4, hors spec | attente des requêtes en cours retirée | après | non vue (première passe) : attente retirée du code |
+| 5, geste réel | `analyse.webp` effacée d'une copie du site | copie | les deux largeurs : « demandé, aucun fichier ne lui répond » |
+| 5, geste réel | site d'avant, captures PNG | avant | UserVoice à 106 % (plus haut) |
+
+Contrôle de masse : sans objet (spec).

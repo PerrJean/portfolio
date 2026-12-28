@@ -26,7 +26,7 @@ plusLoin:
       - "Senior : gère un backlog aux fortes dépendances transverses."
   - titre: "La grille complète"
     image:
-      src: "/captures/matrice/grille-complete.png"
+      src: "/captures/matrice/grille-complete.webp"
       width: 1360
       height: 5402
       alt: "La grille de compétences complète, en trois blocs : hard skills, soft skills et connaissances. Chaque ligne donne la famille, la compétence et sa pondération, puis décrit en quelques phrases ce qu’on voit faire aux niveaux junior, intermédiaire et senior. Les hard skills couvrent la delivery et l’exécution produit, la vision et la stratégie produit, l’UX et la data ; les soft skills, la collaboration, l’exigence et la passion ; les connaissances, l’agilité, la culture technique, l’UX et l’accessibilité, le business et l’e-learning."
@@ -53,7 +53,7 @@ En décembre 2025, j’ai construit une matrice de compétences. Pour chaque com
 Avant de m’en servir, je l’ai relue avec le Product Manager. Nous avions ainsi les mêmes critères sous les yeux avant de parler de sa progression. Voici un bloc de la matrice.
 
 <figure>
-  <a href="/captures/matrice/grille-extrait.png"><img src="/captures/matrice/grille-extrait.png" width="1360" height="1400" loading="lazy" decoding="async" alt="Extrait de la grille de compétences : le bloc delivery et exécution produit, en six lignes (gestion de projets complexes, gestion du backlog, outils et méthodologie agile, animation d’équipe et leadership, priorisation et arbitrage opérationnel, gestion de risque). Chaque ligne porte sa pondération et trois colonnes, junior, intermédiaire et senior. En gestion du backlog, la colonne junior commence par « Rédige des user stories simples à partir de besoins exprimés clairement »."></a>
+  <a href="/captures/matrice/grille-extrait.webp"><img src="/captures/matrice/grille-extrait.webp" width="1360" height="1400" loading="lazy" decoding="async" alt="Extrait de la grille de compétences : le bloc delivery et exécution produit, en six lignes (gestion de projets complexes, gestion du backlog, outils et méthodologie agile, animation d’équipe et leadership, priorisation et arbitrage opérationnel, gestion de risque). Chaque ligne porte sa pondération et trois colonnes, junior, intermédiaire et senior. En gestion du backlog, la colonne junior commence par « Rédige des user stories simples à partir de besoins exprimés clairement »."></a>
   <figcaption>Un extrait de la matrice : le bloc delivery et exécution produit, compétence par compétence, sur les trois niveaux. Aucune évaluation de personne.</figcaption>
 </figure>
 

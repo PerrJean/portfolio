@@ -43,6 +43,8 @@ reviendrait à publier ce qu'elle protège.
   (`registre/0006`).
 - **Lisible au téléphone** : un recruteur ouvre souvent le lien depuis
   LinkedIn.
+- **Léger** : une page du portfolio pèse au plus 350 ko, images comprises
+  (registre/0132).
 - **Accessible** : contraste 4,5:1, vrais liens et boutons,
   `prefers-reduced-motion` respecté.
 

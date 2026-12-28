@@ -39,7 +39,7 @@ Je voulais donc partir des décisions que les clients prennent pour suivre leurs
 ## L’atelier
 
 <figure>
-  <a href="/captures/atelier-pilotage/photo-atelier.jpg"><img src="/captures/atelier-pilotage/photo-atelier.jpg" width="1600" height="1200" loading="lazy" decoding="async" alt="Jean Perrier debout devant le mur de l’atelier : des paperboards découpés par temps, couverts de post-its"></a>
+  <a href="/captures/atelier-pilotage/photo-atelier.webp"><img src="/captures/atelier-pilotage/photo-atelier.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Jean Perrier debout devant le mur de l’atelier : des paperboards découpés par temps, couverts de post-its"></a>
   <figcaption>Le mur de l’atelier, découpé en trois temps</figcaption>
 </figure>
 
@@ -94,12 +94,12 @@ Les maquettes de l’équipe répondaient déjà à ces attentes, et l’atelier
 Le tableau de bord est en ligne depuis le 25 juin 2026, à la place de l’ancienne page de statistiques. Il suit à la lettre ce que l’atelier a fait ressortir.
 
 <figure>
-  <a href="/captures/atelier-pilotage/capture-graphique.jpg"><img src="/captures/atelier-pilotage/capture-graphique.jpg" width="1026" height="631" loading="lazy" decoding="async" alt="Le haut du tableau de bord : le temps moyen, la part d’apprenants actifs et en bonne voie, puis le temps cumulé face à la ligne de l’objectif. Données fictives."></a>
+  <a href="/captures/atelier-pilotage/capture-graphique.webp"><img src="/captures/atelier-pilotage/capture-graphique.webp" width="1026" height="631" loading="lazy" decoding="async" alt="Le haut du tableau de bord : le temps moyen, la part d’apprenants actifs et en bonne voie, puis le temps cumulé face à la ligne de l’objectif. Données fictives."></a>
   <figcaption>Les indicateurs et le temps cumulé face à l’objectif (données fictives)</figcaption>
 </figure>
 
 <figure>
-  <a href="/captures/atelier-pilotage/capture-tableau.jpg"><img src="/captures/atelier-pilotage/capture-tableau.jpg" width="1026" height="631" loading="lazy" decoding="async" alt="La liste des apprenants, chacun avec son groupe, son temps et sa situation face à l’objectif : en bonne voie, atteint, en retard ou non démarré. Données fictives."></a>
+  <a href="/captures/atelier-pilotage/capture-tableau.webp"><img src="/captures/atelier-pilotage/capture-tableau.webp" width="1026" height="631" loading="lazy" decoding="async" alt="La liste des apprenants, chacun avec son groupe, son temps et sa situation face à l’objectif : en bonne voie, atteint, en retard ou non démarré. Données fictives."></a>
   <figcaption>Le suivi par apprenant (données fictives)</figcaption>
 </figure>
 
