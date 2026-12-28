@@ -2,7 +2,7 @@
 
 | nature | etape | statut | cout_estime | cout_reel | modele |
 |---|---|---|---|---|---|
-| `chantier` | `outil` | `ouvert` | 350 | | `claude-opus-5-5` |
+| `chantier` | `outil` | `clos 2026-12-28` | 350 | 514 | `claude-opus-5-5` |
 
 **Origine** : migration vers le modèle vibe-coding 4.8 (registre/0126),
 action `M42-1`, tranchée par Jean le 2026-12-28 : « fiche à part », à mener
@@ -208,9 +208,65 @@ verifier : VERT -- build 20 s, tests 151 s, total 171 s
 | Tour | Verdict | Nature | Défauts | Tests manquants | Même famille ou nés d'une correction |
 |---|---|---|---|---|---|
 | 1 | NE PASSE PAS | complet, sur `24dd974` (94 118 tokens au harnais) | 2 (journal : puce « Vérification » sans durée, puce « Fiches closes » sans coûts) | 0 | 0 |
+| 2 | PASSE | ciblé, sur `f99a43c` : diff des corrections et tête du journal (81 359 tokens au harnais) | 0 | 0 | 0 |
 
 Tour 1 : `blocs.json` conforme à la spec point par point ; carte en code 0,
 0 hors carte, `hors_sens` vide pour les onze blocs ; refus de `dist`
 reproduit (code 2). Les deux puces corrigées : les seules de la section qui
 renvoyaient à la fiche au lieu de donner le chiffre (`grep -n "voir registre/0127" JOURNAL_METHODE.md` :
 aucune autre ligne après correction).
+
+Tour 2 : les deux puces au format de la tête du journal, chiffres conformes
+à la fiche (218 + 112 + 94 = 424, ×1,21 avant ce tour). Deux remarques non
+bloquantes, reprises à la clôture : le coût par rôle écrit ici, source du
+journal ; le numéro de la CI `deploy.yml` relevé (ci-dessous).
+
+## Clôture
+
+**Coût réel : 514** (milliers de tokens, convention de registre/0111) :
+contexte de la session au relevé de clôture, 227 (`get_usage` : 226 566
+tokens), plus chaque sous-agent au harnais.
+
+| Rôle | Estimé | Réel |
+|---|---|---|
+| session | 150 | 227 |
+| spec (relecture de la spec) | 100 | 112 (111 926) |
+| revue | 100 (un tour) | 175 : tour 1, 94 (94 118) ; tour 2, 81 (81 359) |
+| total | 350 | 514, écart ×1,47 |
+
+**Cause de l'écart** : la revue a pris deux tours au lieu d'un (+75), les
+deux défauts du tour 1 venant de puces du journal laissées à remplir à la
+clôture ; la session a dépassé de 77, pour le constat sur `dist`
+(build, copie hors de git, mesure des 22 écrans) et pour le premier
+`npm run verifier` rouge (playwright du worktree, `npm ci`, second passage).
+Mesure complète : aucun sous-agent sans relevé.
+
+**Écart médian, méthode texte seul** (cinq derniers clos, 0127 compris) :
+0116 ×1,91, 0118 ×1,88, 0122 ×1,11, 0126 ×1,81, 0127 ×1,47, médiane
+**×1,81** (avant 0127, de 0113 à 0126 : ×1,88). Au-delà de ×1,5 : le rôle
+qui dépasse est la revue, prévue à un tour quand trois des cinq fiches en
+ont pris deux ou plus ; prévoir deux tours pour un texte seul qui écrit au
+journal ou dans plus d'un fichier.
+
+**Modèles** : `claude-opus-5-5` pour la session et les trois sous-agents ;
+aucun modèle d'exécution, aucune remontée.
+
+**Décisions hors spec** : aucune. Le remplacement de `dist` par `public`,
+la mesure de `dist` sur une copie et les budgets sont au tranché de Jean.
+
+**CI** : `deploy.yml` sur `e2d9c8a` (fusion de 0126), run 52287481911,
+succès, 99 s (`gh run list --workflow deploy.yml`) ; aucune CI sur l'envoi
+d'une branche. Celle de la fusion de 0127 dans `main` se relève à la vague
+suivante.
+
+## Reste
+
+- Le signal du démarrage se juge après la fusion dans `main`, depuis
+  `vibe-coding` : `python outils\signal_demarrage.py --projet
+  "C:\Users\Jean PERRIER\Portfolio"` ne doit plus rendre « action de
+  migration non notée ». Essai sur le journal de la branche
+  (`migrations.ligne_migration`) : `None`.
+- Cycle `outillage` ↔ `tests` accepté (spec, point 3) : `tests/outils.mjs`
+  pourrait passer dans un module commun si un troisième bloc en a besoin.
+- Pas de budget de poids servi au projet : à décider par Jean si un écran
+  doit en recevoir un (les captures pèsent de 112 à 609 ko gzip par page).
