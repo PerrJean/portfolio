@@ -43,7 +43,15 @@ http-cache-semantics 4.3.0, semver 7.8.6. Seul `package-lock.json` change
 (`^7.3.5` couvre 7.5.3). `npm run verifier` vert (326 tests, build 13 s,
 total 104 s), hook de pre-commit vert.
 
-## Les 5 alertes restantes et leur raison
+**Après le push** (réanalyse de Dependabot, 2026-12-28 09:47 UTC) : 38, 39
+et 44 passent `fixed` ; GitHub ouvre en même temps 4 alertes domutils que
+`npm audit` listait déjà, sur le même paquet de la même chaîne svgo : 46
+(GHSA-pvqx-4ghw-x6gp), 47 (GHSA-5pwf-qwq7-cwxj), 48 (GHSA-f3vc-4w2g-4762),
+toutes modérées, et 49 (GHSA-42h4-gpjh-8xhf), haute. **Restent 9 alertes
+ouvertes** (3 hautes, 6 modérées), toutes domutils ou css-what sous svgo,
+pour la raison commune qui suit.
+
+## Les alertes restantes et leur raison
 
 - **Pas de correctif compatible en amont** : svgo 4.1.0, la dernière
   version, exige `css-what ^7` et `css-select ^6` ; les correctifs sont dans
@@ -55,6 +63,6 @@ total 104 s), hook de pre-commit vert.
   `astro.config.mjs` n'en déclare aucun.
 - **Ce qui resterait possible**, à trancher par Jean, non fait : forcer
   css-select 7 et css-what 8 sous svgo par des `overrides` (montée majeure
-  hors du contrat de svgo), ou marquer les 5 alertes « code non utilisé »
+  hors du contrat de svgo), ou marquer les 9 alertes « code non utilisé »
   dans Dependabot. Sinon elles se fermeront seules quand svgo et Astro
   monteront leurs dépendances.
