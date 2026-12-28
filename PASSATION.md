@@ -4,31 +4,41 @@ Une section par session (skill globale `passation`). L'état de chaque point
 fait foi dans `registre/` ; ici, seulement ce qu'une autre session doit
 savoir pour reprendre.
 
-## 2026-12-28 10:43 — Skills de relecture mises à l'abri (0123)
+## 2026-12-28 18:30 — Vague du 28 décembre : sécurité, 4.8, outillage (discussion maître)
 
-- **Fait** : `213291c` (0123), sur `main` et poussé (`git log '@{u}..HEAD'`
-  vide) : `relecture-non-initie` dans `.claude/skills/`, copie globale
-  retirée ; `CLAUDE.md` dit où vit chaque skill. Dans `claude-config`,
-  poussés : `fc841d1` (`sauvegarder.ps1` recopie les skills propres au
-  poste, hors jonctions ; `ligne-editoriale` sauvegardée) et `a57df3a`
-  (première sauvegarde du poste `JEAN-PERRIER`, distinct de
-  `PC-fixe-Jean`) (`git -C "C:\Users\Jean PERRIER\claude-config" log -2`).
-- **Reste, au registre** : 0123 `clos 2026-12-28`. Les alertes Dependabot
-  (8, signalées par GitHub au push) sont menées par une session à part,
-  dans son worktree : elle ouvre sa propre fiche.
+- **Fait**, tout sur `main` et poussé, CI « Publier sur GitHub Pages »
+  verte sur `c63d6cf` (`gh run list -L 1`) :
+  - en session maître : 0123 (`213291c`, skills de relecture), 0125
+    (`396e212`, alertes et PR Dependabot montrées au démarrage) ; analyse de
+    secrets et protection au push activées sur le dépôt ;
+  - par des sessions à part, chacune dans son worktree (`git log --merges
+    -12 origin/main`) : 0124 et playwright 1.65.1 (`f76061a`), 0126
+    migration 4.8 (`e2d9c8a`), 0127 `blocs.json` (`0a926f6`), 0128
+    contrôles du registre (`6950cf4`), 0129 actions en v7 (`d527020`),
+    0130 dépendances (`63976a7`), 0131 `astro check` (`efd8793`), 0133
+    hygiène CI et tests (`7f342b3`), 0132 budget de poids (`f692f01`,
+    `c63d6cf`) ;
+  - hors dépôt : CLAUDE.md global aligné sur vibe-coding 4.8 ;
+    `PLAYWRIGHT_BROWSERS_PATH` hors d'AppData ; `ligne-editoriale` en
+    jonction vers `claude-config` ; Portfolio inscrit dans
+    `outils/projets-lus.json` de vibe-coding (fichier local).
+- **Reste, au registre** : 0004 `ouvert` ; 0005, 0006, 0007 `gelé`, tous du
+  temps 2 ; aucune PR Dependabot ouverte (`gh pr list`).
 - **Reste, non inscrit** :
-  1. `claude-config` : le `settings.json` de la racine (ancien poste) est
-     modifié, pas par cette session ; à Jean (`git -C
-     "C:\Users\Jean PERRIER\claude-config" status --short`).
-  2. Le `CLAUDE.md` global de `PC-fixe-Jean` porte des règles que ce poste
-     n'a pas (G-15, G-17, sessions à part par défaut) : à aligner si Jean
-     le veut.
-  3. Dans les sessions de l'app, Git Bash ne voit pas `/c/` : le
-     fournisseur `git-credential-compte` ne trouve pas `gh.exe` et le push
-     échoue. Contournement : pousser depuis PowerShell avec
-     `$env:GH_TOKEN = gh auth token --user PerrJean`, pour ce seul appel.
-- **Décisions de Jean (2026-12-28)** : « Partage proposé » (registre/0123) ;
-  « Oui, committe » la sauvegarde du poste `JEAN-PERRIER` (`a57df3a`).
+  1. Le chemin du profil (`C:\Users\Jean PERRIER\…`) est écrit dans 59
+     fichiers suivis, surtout `prompts/` et `registre/` (`git grep -l`) :
+     question posée à Jean, laisser ou nettoyer.
+  2. Blocs `outillage` et `tests` de `blocs.json` à 78 % et 76 % de leur
+     budget (registre/0133) : le prochain chantier de code passera l'alerte
+     de 80 %.
+  3. Installer le Portfolio sur `PC-fixe-Jean` : demande à coller fournie à
+     Jean (clone, `~\.portfolio` depuis `claude-config`, Chromium hors
+     d'AppData, hook).
+  4. `claude-config` : le `settings.json` de la racine est modifié, pas par
+     cette session ; à Jean.
+- **Décisions de Jean (2026-12-28)** : toutes inscrites dans les fiches 0123
+  à 0133 (questionnaires) ; « pas de CodeQL » ; dossier
+  `AppData\Local\ms-playwright` mis à la Corbeille.
 - **Prochaine commande** : `/chantier 0004` (l'acte III, par questionnaire).
 - **Ne pas committer** : rien ne traîne dans l'arbre (`git status
   --porcelain`).
