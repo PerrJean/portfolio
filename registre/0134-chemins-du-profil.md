@@ -112,3 +112,26 @@ registre` : seule `registre/0113`, hors bloc).
 `npm run verifier` sur `0157517`, après `npm ci` : `verifier : VERT --
 build 14 s, tests 99 s, check 26 s, total 139 s`, `ℹ tests 404`, `ℹ pass
 404`, `ℹ fail 0`. Dernière CI de `main` : « Publier sur GitHub Pages » 52378959693 sur `0157517`, verte.
+
+## Avis d'architecte
+
+**Prévoir** : un test neuf dans `tests/` (+50 à +55 lignes) ; bloc `tests` de
+5 710 à 5 760-5 765 lignes sur 7 200, l'alerte (80 %) ; `outillage` non
+touché (`ops/verifier.mjs:81` lit `ls-files --others`, autre logique). La
+lecture `git ls-files -z` existe déjà en trois copies dans `tests/` :
+`plafond-lignes.test.mjs` (`fichiersSuivis()`, l. 39-47),
+`titres-union.test.mjs:40`, `produits.test.mjs:32` (helper `git()`, l.
+25-29, un seul usage) ; le test neuf serait la quatrième.
+
+**Décider**, options chiffrées par le regard neuf (agent neuf, rôle autre,
+78 128 tokens au harnais ; mesures par `(Get-Content <f>).Count`) :
+
+| option | `tests` prévu | fichiers | effet |
+|---|---|---|---|
+| A. fichier neuf, sa propre lecture | 5 763, 80,0 % (alerte) | 1 neuf | quatrième copie ; sous l'alerte seulement en relevant le budget (7 600 : 75,8 %) |
+| B. `fichiersSuivis()` mise en commun dans `tests/outils.mjs`, puis fichier neuf | 5 750, 79,9 % | 3 modifiés, 1 neuf | une seule lecture ; `produits` perd son message sur l'échec de git (exception d'`execFileSync` à la place) ; 10 lignes de marge avant l'alerte |
+| C. test ajouté à `plafond-lignes.test.mjs` | 5 740, 79,7 % | 1 | deux idées dans un fichier, règle des chemins dure à trouver |
+
+**Le regard neuf** recommande B : la mise en commun est due (quatrième cas),
+une idée par fichier, aucun plafond relevé. La session est d'accord : B,
+posée à Jean au questionnaire (prévision au seuil).
