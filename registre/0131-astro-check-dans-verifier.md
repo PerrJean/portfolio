@@ -2,7 +2,7 @@
 
 | nature | etape | statut | cout_estime | cout_reel | modele |
 |---|---|---|---|---|---|
-| `chantier` | `outil` | `en cours` | 450 | | `claude-opus-5-5` |
+| `chantier` | `outil` | `clos 2026-12-28` | 450 | 209 | `claude-opus-5-5` |
 
 **Origine** : registre/0129, « Reste » : `astro check` (`npm run check`)
 porte 3 erreurs dans `astro.config.mjs` et n'est joué par aucun contrôle.
@@ -157,3 +157,72 @@ tests/verifier-bout-en-bout.test.mjs`, puis le fichier rétabli ; à la fin
 
 Contrôle de masse : sans objet (ni calcul pur, ni analyse de texte, ni
 règle de dates).
+
+## Revue
+
+Avant le tour : commit `7019756` (code), brief `add33f1` ; `npm run
+verifier` sur le même contenu de code : `VERT -- build 5 s, tests 59 s,
+check 13 s, total 78 s`, 380/380 (voir plus haut).
+
+**Tour 1** (agent neuf, rôle revue, `claude-opus-5-5`, `prompts/0131-revue.md`,
+128 898 tokens au harnais), complet, sur `7019756` : **PASSE**. Annotations
+justes, type tiré de la dépendance directe ; site refait avec et sans elles
+(78 fichiers, 0 différence) ; l'annotation de `rehypeSchemas` retirée
+redonne l'erreur `ts(2322)` ; `verifierTypes` appelé dans la seule branche
+du build vert, après les tests, sous `!options.rapide` ; hook et CI
+l'héritent ; `@astrojs/check` en `dev` dans le verrou, aucun `omit` en CI ;
+un `.dist-*` fautif n'est pas lu par `astro check` (`Result (110 files): -
+0 errors`) ; `verifier` complet : `VERT -- build 5 s, tests 61 s, check
+13 s, total 79 s`, 380/380. Cassures hors du tableau : durée du check
+retirée (rougit), `--minimumFailingSeverity hint` ajouté (6 rouges),
+sortie du check retirée au rouge (rougit), sortie affichée aussi au vert
+(non vue), check avant les tests (non vue, permis par le tranché 1) ;
+ligne `!options.rapide` du tableau rejouée (rougit) ; « sans objet » jugés
+justes.
+
+Remarques non bloquantes : sortie cachée au vert et place du check après
+les tests, tenues par aucun test (au « Reste ») ; libellés de
+`ops/hooks/pre-commit` (« build ou tests ») devenus incomplets : repris,
+avec deux autres endroits du même fichier relevés par `git grep -nE "build
+et (tous les )?tests|build \+ tous les tests|build jetable puis|build ou
+(les )?tests" -- ops .github .claude CLAUDE.md CONTRAT.md README.md docs
+tests/outils.mjs dev.cmd` (lignes 47, 59, 76 et 79 nomment désormais `astro
+check`) ; `sh -n ops/hooks/pre-commit` : 0 ; `npm run verifier` : `VERT --
+build 6 s, tests 62 s, check 15 s, total 83 s`, `ℹ tests 380`,
+`ℹ pass 380`. Dossiers `.dist-avant` et `.dist-apres` supprimés.
+
+| Tour | Verdict | Nature | Défauts | Tests manquants | Même famille ou nés d'une correction |
+|---|---|---|---|---|---|
+| 1 | PASSE | complet, sur `7019756` | 0 | 0 | 0 |
+
+## Clôture
+
+**Coût réel : 209** (milliers de tokens, convention de registre/0111) :
+
+| rôle | estimé | réel |
+|---|---|---|
+| session | 250 | 80 (`get_usage` : 316 667 à la clôture de 0131, moins 236 586 à celle de 0130, même session) |
+| revue | 200, deux tours | 129 (128 898 au harnais), un tour |
+| autres | 0 | 0 |
+| total | 450 | 209, écart ×0,46 |
+
+**Cause de l'écart** : la session a mené 0130 puis 0131 ; sa charge fixe
+(lecture des règles, du registre et de la convention, estimée à 85) est
+comptée dans 0130, et 0131 ne prend que l'écart de contexte. Un seul tour de
+revue au lieu des deux prévus (PASSE au premier). L'estimation par rôle
+suppose une session par chantier.
+
+**Écart médian, méthode session seule** : 0129 (×0,95), 0130 (×1,03),
+0131 (×0,46) : **×0,95**.
+
+**Modèles** : `claude-opus-5-5` seul ; aucune remontée.
+
+## Reste
+
+- Rien ne tient par un test que la sortie d'`astro check` reste cachée au
+  vert, ni que le check passe après les tests (revue, non bloquant).
+- Six indices `ts(6133)` (variables inutilisées dans `ops/images` et
+  `tests`) et quatre `ts(2570)` restent affichés par `npm run check`, sans
+  effet sur `verifier` (tranché 2).
+- CI `deploy.yml` de la fusion de 0131 dans `main` : à relever par la vague
+  suivante, comme pour les fiches précédentes.
