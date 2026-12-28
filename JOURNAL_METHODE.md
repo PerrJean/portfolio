@@ -175,3 +175,20 @@ Un plafond de 350 ko par page du portfolio, page entière, mesuré dans Chromium
 - Mesures pour le modèle :
   - 4.8, `M49-1`, entrée par écran | poids servi des 21 pages par `tests/poids-navigateur.test.mjs` : de 43,8 à 243,5 ko, page entière ; carte : démo DentalSoft seule, 57 509 octets gzip (`carte.py --racine .`) | écart face au contrôle de poids du projet | atteint : le contrôle existe ; la carte majore (matrice : 608 505 contre 194 300 dans Chromium, avant allègement)
 - Migrations appliquées : aucune
+
+### 2026-12-28 — Chemins du profil hors du dépôt (registre/0134)
+
+Le chemin absolu du profil Windows du poste, écrit dans 61 fichiers suivis (93 occurrences, `prompts/`, `registre/`, `PASSATION.md`), est remplacé par `~\…` ou, pour un scratchpad clos ou un fichier personnel, par une description ; `tests/chemins-profil.test.mjs` refuse tout chemin de profil absolu dans les fichiers suivis, binaires compris, avec un motif générique (modèles `<nom>`, `%USERNAME%` permis) ; la lecture `git ls-files` est mise en commun dans `tests/outils.mjs`. L'historique git n'est pas réécrit (limite assumée).
+
+#### Bloc de vague
+
+- Constats :
+  - mineur | estimation | l'avis d'architecte prévoyait +40 lignes au bloc `tests` (test de 45 lignes) ; le test en fait 108, contrôle de masse, cas et réserves de deux tours compris : bloc à 80,7 %, au-delà de l'alerte (`carte.py --racine .`) | l'estimation part d'un test comparable sans contrôle de masse ni réserves de revue | dans la skill architecte, « Prévoir » : compter le contrôle de masse dû par la spec et une marge de revue dans l'ajout d'un test | alerte posée à Jean, gardée et notée au « Reste »
+  - mineur | git | un `git restore` qui rétablissait un cas injecté a aussi défait le remplacement non commité du même fichier ; le relevé l'a vu, le script l'a refait | cas injecté dans un fichier déjà modifié et non commité | dans la skill chantier, « Cassures » : injecter dans un fichier sans modification en cours, ou rétablir par l'édition inverse | remplacement refait, noté dans la fiche
+  - mineur | revue | la fiche écrivait des formes de chemin suivies de « … » ou d'une parenthèse, sans nom, que le test refusait : le motif juge aussi la fiche qui le décrit | la fiche cite le motif qu'elle met en place | rien au modèle | formes écrites avec `<nom>`, permis par le tranché
+- Fiches closes : 0134, estimé 510, réel 545 (session 258, regard neuf 78, revue 209 en deux tours), écart ×1,07
+- Vérification : `npm run verifier` complet : 139 s à l'état de référence (404 tests, `0157517`), puis 122 et 129 s (407 tests) ; hook en vitesse rapide : 19 à 22 s ; CI : `deploy.yml` sur `0157517`, run 52378959693, succès ; celui de la fusion de 0134 à relever à la fusion
+- Allers-retours avec l'auteur : deux questionnaires (quatre questions, puis deux), chacun répondu en une fois
+- Signaux atteints : alerte du bloc `tests` (80,7 %)
+- Mesures pour le modèle : aucune
+- Migrations appliquées : aucune

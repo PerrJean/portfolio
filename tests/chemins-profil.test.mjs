@@ -35,14 +35,18 @@ const fautesDuFichier = (rel, octets) =>
 
 test('aucun fichier suivi ne contient de chemin absolu de profil', () => {
   const suivis = fichiersSuivis(), fautes = [];
-  let lus = 0, absents = 0;
+  let lus = 0, absents = 0, binaires = 0;
   for (const rel of suivis) {
     const complet = join(RACINE, rel);
     if (!existsSync(complet) || !statSync(complet).isFile()) { absents++; continue; }
-    fautes.push(...fautesDuFichier(rel, readFileSync(complet)));
+    const octets = readFileSync(complet);
+    if (Buffer.isBuffer(octets) && octets.includes(0)) binaires++;
+    fautes.push(...fautesDuFichier(rel, octets));
     lus++;
   }
-  assert.ok(lus > 0 && lus + absents === suivis.length, `${lus} lus, ${absents} absents, ${suivis.length} suivis`);
+  // La lecture elle-même : chaque fichier suivi lu ou absent, et des binaires lus en octets.
+  const attendus = fichiersSuivis().length;
+  assert.ok(lus + absents === attendus && binaires > 0, `${lus} lus (${binaires} binaires), ${absents} absents, ${attendus} suivis`);
   assert.equal(fautes.length, 0, `Chemins de profil (registre/0134), à écrire ~\\… :\n${liste(fautes)}`);
 });
 
@@ -66,17 +70,20 @@ test('le motif refuse chaque forme et laisse les modèles', () => {
   assert.equal(fautesDuFichier('x.png', binaire).length, 1, 'chemin non vu dans des octets');
 });
 
+// Les blancs de \s en JavaScript, écrits un à un.
+const BLANCS = '\t\n\v\f\r \u00a0\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a\u2028\u2029\u202f\u205f\u3000\ufeff';
+
 /** Version naïve, sans expression régulière : vrai si un chemin de profil commence en i. */
 function naif(t, i) {
   const bas = t.toLowerCase(), lettre = (c) => c >= 'a' && c <= 'z', sep = (c) => c === '\\' || c === '/';
-  const nom = (c) => c !== undefined && !/\s/.test(c) && !'\\/<%${'.includes(c);
+  const nom = (c) => c !== undefined && !BLANCS.includes(c) && !'\\/<%${'.includes(c);
   const apres = (j, mot) => (bas.startsWith(mot, j) ? j + mot.length : -1);
   if (lettre(bas[i]) && t[i + 1] === ':' && sep(t[i + 2])) {
     let j = i + 2; while (sep(t[j])) j++;
     j = apres(j, 'users'); if (j < 0 || !sep(t[j])) return false;
     while (sep(t[j])) j++; return nom(t[j]);
   }
-  if (t[i] === '/' && !(i > 0 && /[\w.~/-]/.test(t[i - 1]))) {
+  if (t[i] === '/' && !(i > 0 && (lettre(bas[i - 1]) || (t[i - 1] >= '0' && t[i - 1] <= '9') || '_.~/-'.includes(t[i - 1])))) {
     let j = bas.startsWith('mnt/', i + 1) ? i + 5 : i + 1;
     return lettre(bas[j]) && t[j + 1] === '/' && (j = apres(j + 2, 'users/')) > 0 && nom(t[j]);
   }
@@ -86,7 +93,7 @@ function naif(t, i) {
 test('masse : 4 000 textes tirés, motif et version naïve d’accord à chaque position', () => {
   const hasard = mulberry32(134);
   const morceaux = ['C:', 'c:', '\\', '/', '\\\\', U, 'users', '-', '--', 'mnt', 'c', 'x', 'N', '~1', '<', '%', '$', '{', ' ',
-    '\n', '`', '.', '_', `C:\\${U}\\`, `c:/${U}/`, `/c/${U}/`, `/mnt/c/${U}/`, `C--${U}-`];
+    '\n', '\u00a0', '`', '.', '_', '7', `C:\\${U}\\`, `c:/${U}/`, `/c/${U}/`, `/mnt/c/${U}/`, `C--${U}-`];
   let debuts = 0;
   for (let k = 0; k < 4000; k++) {
     let t = ''; for (let n = 1 + Math.floor(hasard() * 12); n > 0; n--) t += morceaux[Math.floor(hasard() * morceaux.length)];

@@ -2,7 +2,7 @@
 
 | nature | etape | statut | cout_estime | cout_reel | modele |
 |---|---|---|---|---|---|
-| `chantier` | `outil` | `en cours` | 510 | | `claude-opus-5-5` |
+| `chantier` | `outil` | `clos 2026-12-28` | 510 | 545 | `claude-opus-5-5` |
 
 **Origine** : registre/0126, « Reste » (relevé par la relecture du tour 2) :
 le chemin complet du profil Windows du poste est écrit dans des fichiers du
@@ -301,3 +301,78 @@ chacune ; `$` retiré des modèles : `ℹ fail 2`.
 
 Le code du test a changé après la réserve (réserves 2 à 4) : le tour 1
 compte comme un NE PASSE PAS ; tour 2 ciblé dû.
+
+**Tour 2** (agent neuf, rôle revue, `claude-opus-5-5`, 93 742 tokens au
+harnais), ciblé sur `d1bbfb4` (diff des corrections, brief
+`prompts/0134-revue-2.md`, `npm run verifier` de la session lu : `VERT --
+build 6 s, tests 101 s, check 22 s, total 129 s`, 407/407) : **PASSE SOUS
+RÉSERVE**, « code juste ». Réserves :
+1. le compte `lus + absents` est toujours vrai : cassures N1 (un fichier
+   suivi sur deux), N2 (lecture `utf16le` dans la boucle), N3 (binaires
+   comptés comme absents) restent vertes ;
+2. la version naïve emploie encore deux expressions régulières (`/\s/`,
+   `/[\w.~/-]/`) ;
+3. le saut de ligne final du test a disparu.
+
+**Après la réserve** (tests seuls ; ni le motif ni `fautesDuFichier` ne
+changent) : la boucle compte les binaires lus en octets (au moins un exigé)
+et compare lus et absents à un second appel de `fichiersSuivis()` ; la
+version naïve écrit les blancs de `\s` un à un et teste lettres, chiffres
+et `_.~/-` sans expression régulière ; espace insécable et chiffre ajoutés
+aux morceaux tirés ; saut de ligne final rétabli. Cassures rejouées, une à
+la fois, fichier rétabli : N1, N2, N3, B2, et « espace insécable accepté
+dans le nom » : `ℹ fail 1` chacune ; intact : `ℹ pass 3`. Pas de nouveau
+tour (PASSE SOUS RÉSERVE, code inchangé).
+
+| Tour | Verdict | Nature | Défauts | Tests manquants | Même famille ou nés d'une correction |
+|---|---|---|---|---|---|
+| 1 | PASSE SOUS RÉSERVE, compté NE PASSE PAS (motif et lecture changés après) | complet, sur `6bf61b7` | 2 (commande de `PASSATION.md`, motif hors du tranché) | 2 (lecture non testée, masse peu dense) | 0 |
+| 2 | PASSE SOUS RÉSERVE | ciblé, sur `d1bbfb4` | 0 | 2 (boucle de lecture, version naïve) | 1 (la lecture, déjà relevée au tour 1) |
+
+## Clôture
+
+**Coût réel : 545** (milliers de tokens, convention de registre/0111) :
+
+| rôle | estimé | réel |
+|---|---|---|
+| session | 250 | 258 (`get_usage` à la clôture : 257 821 tokens de contexte) |
+| autre (regard neuf) | 60 | 78 (78 128 au harnais) |
+| revue | 200, deux tours | 209 (115 454 + 93 742 au harnais), deux tours |
+| autres | 0 | 0 |
+| total | 510 | 545, écart ×1,07 |
+
+**Cause de l'écart** : le regard neuf a lu plus que prévu (78 pour 60) ; la
+session et la revue tiennent leur estimé. Mesure partielle : la fusion, la
+CI de `main` et le journal, faits après ce relevé, n'y sont pas.
+
+**Écart médian, méthode session seule** : 0129 (×0,95), 0130 (×1,03), 0131
+(×0,46), 0133 (×0,81), 0134 (×1,07) : **×0,95**.
+
+**Modèles** : `claude-opus-5-5` seul ; aucune remontée.
+
+**Mise en commun** : un remplacement, dans les fichiers du chantier, aucune
+copie restante : `fichiersSuivis()` (trois copies de la lecture `git
+ls-files -z`), `git diff --stat 36218d4 c9aab52` : 4 fichiers, +12 −22.
+
+**Plafonds** : carte (`carte.py --racine .`) après les corrections : code 0,
+« Hors carte : aucun fichier » ; `tests` **5 808 / 7 200 lignes (80,7 %,
+état « alerte »)**, ajout réel +98 (test 108 lignes) contre +40 prévus par
+l'avis : le contrôle de masse, les cas et les réserves des deux tours.
+Aucun plafond dépassé ; alerte gardée par décision de Jean (ci-dessus).
+
+## Reste
+
+- Bloc `tests` à 5 808 / 7 200 lignes (80,7 %, au-delà de l'alerte à
+  5 760), gardé par Jean : le prochain chantier qui ajoute des tests arbitre
+  (skill architecte, « Arbitrer ») ; piste relevée par la carte : le
+  doublon `tests/infobulles-navigateur.test.mjs:246` et
+  `tests/menu-navigateur.test.mjs:86` (6 fenêtres).
+- Limites du test, écrites par la revue du tour 1 et laissées : chemin
+  coupé juste après `Users\` ou après le lecteur ; `//c/Users/<nom>` ;
+  `\\wsl$\…\mnt\c\Users\<nom>` ; forme encodée `%5C` ; texte en UTF-16 ;
+  flux compressés (PDF, woff2) ; fichier suivi absent du disque sauté ;
+  contenu du disque, pas celui de l'index (comme `plafond-lignes`).
+- Commandes des fiches et briefs clos qui citent `"~\…"` entre guillemets
+  (`python "~\.claude\skills\architecte\outils\carte.py"`) : historiques,
+  non exécutables telles quelles en PowerShell ; `~` y vaut `$HOME`.
+- L'historique git garde les anciens chemins (limite assumée, en tête).
