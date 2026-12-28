@@ -2,16 +2,15 @@
 // Aucune dépendance : node:fs, node:path, expressions régulières simples.
 // Ce fichier n'est pas un test (il ne finit pas en .test.mjs).
 
-import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
-import { join, relative, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import assert from 'node:assert/strict';
+import { RACINE, DIST, fichiersDuSite, lire, HORS_GABARIT, estHorsGabarit, pagesHtml, sansCode } from '../ops/commun/site.mjs';
 
-/** Racine du dépôt (le dossier parent de tests/). */
-export const RACINE = fileURLToPath(new URL('..', import.meta.url));
-
-/** Le site construit : variable DIST, relative à la racine du dépôt (défaut : dist). */
-export const DIST = resolve(RACINE, process.env.DIST || 'dist');
+// Le site construit (racine, DIST, fichiers, pages, HTML sans code) vit dans
+// ops/commun/site.mjs, que l'outillage partage (registre/0133) : réexporté ici,
+// les tests l'importent toujours d'ici.
+export { RACINE, DIST, fichiersDuSite, lire, HORS_GABARIT, estHorsGabarit, pagesHtml, sansCode };
 
 /**
  * Les vingt pages et leurs jumelles, qui font foi (brief 2a, matrice :
@@ -54,53 +53,8 @@ export function fichierDePage(chemin) {
   return join(DIST, ...chemin.split('/').filter(Boolean), 'index.html');
 }
 
-/**
- * Tous les fichiers de DIST, en chemins relatifs à DIST avec des « / »,
- * hors de labo/ (pages d'essai, ignorées dans tous les tests).
- */
-export function fichiersDuSite() {
-  const sortie = [];
-  const parcourir = (dossier) => {
-    for (const nom of readdirSync(dossier)) {
-      const complet = join(dossier, nom);
-      const rel = relative(DIST, complet).split('\\').join('/');
-      if (rel === 'labo' || rel.startsWith('labo/')) continue;
-      if (statSync(complet).isDirectory()) parcourir(complet);
-      else sortie.push(rel);
-    }
-  };
-  if (existsSync(DIST)) parcourir(DIST);
-  return sortie.sort();
-}
-
-export const lire = (rel) => readFileSync(join(DIST, rel), 'utf8');
-
-/**
- * Les présentations autonomes (registre/0092) : des fichiers HTML copiés tels
- * quels depuis public/usecase/, hors du gabarit du site (ni pied, ni jumelle,
- * ni relief). Les tests du gabarit ne les voient pas : pagesHtml() les écarte,
- * ici et nulle part ailleurs. Les tests qui doivent les couvrir (tiers) passent
- * { horsGabarit: true } ; confidentialité les couvre par fichiersDuSite().
- */
-export const HORS_GABARIT = 'usecase/';
-export const estHorsGabarit = (rel) => rel.startsWith(HORS_GABARIT);
-
-export const pagesHtml = ({ horsGabarit = false } = {}) =>
-  fichiersDuSite().filter((f) => f.endsWith('.html') && (horsGabarit || !estHorsGabarit(f)));
 export const feuillesCss = () => fichiersDuSite().filter((f) => f.endsWith('.css'));
 export const scriptsJs = () => fichiersDuSite().filter((f) => /\.(m?js|cjs)$/.test(f));
-
-/**
- * Le HTML sans commentaires, et sans le contenu des <script> et <style>
- * (les balises ouvrantes restent, avec leurs attributs). À utiliser pour
- * chercher des balises sans se laisser tromper par du code.
- */
-export function sansCode(html) {
-  return html
-    .replace(/<!--[\s\S]*?-->/g, '')
-    .replace(/(<script\b(?:[^>"']|"[^"]*"|'[^']*')*>)[\s\S]*?<\/script\s*>/gi, '$1</script>')
-    .replace(/(<style\b(?:[^>"']|"[^"]*"|'[^']*')*>)[\s\S]*?<\/style\s*>/gi, '$1</style>');
-}
 
 /** Contenus bruts des éléments <nom>…</nom> (pour <style> et <script>). */
 export function contenus(html, nom) {
@@ -207,6 +161,35 @@ export function elements(html) {
     else pile.push(el);
   }
   return tous;
+}
+
+/**
+ * Les lignes d'un texte Markdown hors des blocs de code, pour les contrôles
+ * qui lisent titres et tableaux (registre/0128) : { hors: [{ ligne, n }],
+ * blocOuvert }. Les lignes de clôture ne sont pas rendues ; n compte depuis 1 ;
+ * blocOuvert est la ligne qui ouvre un bloc jamais refermé, ou null.
+ * Clôtures comme au rendu Markdown (registre/0133) : trois ` ou trois ~ ou
+ * plus ouvrent un bloc (après des `, la langue ne contient pas de `) ; dans le
+ * bloc, seule ferme une ligne du même caractère, au moins aussi longue, suivie
+ * d'espaces ou de tabulations seuls (« ```sh » n'y ferme rien). Écart accepté
+ * avec le rendu : une clôture indentée n'en est pas une.
+ */
+export function horsBlocsDeCode(texte) {
+  const hors = [];
+  let ouvert = null; // { marque, n }
+  texte.split(/\r?\n/).forEach((ligne, i) => {
+    const m = ligne.match(/^(`{3,}|~{3,})(.*)$/);
+    if (ouvert) {
+      if (m && m[1][0] === ouvert.marque[0] && m[1].length >= ouvert.marque.length && /^[ \t]*$/.test(m[2])) ouvert = null;
+      return;
+    }
+    if (m && !(m[1][0] === '`' && m[2].includes('`'))) {
+      ouvert = { marque: m[1], n: i + 1 };
+      return;
+    }
+    hors.push({ ligne, n: i + 1 });
+  });
+  return { hors, blocOuvert: ouvert ? ouvert.n : null };
 }
 
 /**

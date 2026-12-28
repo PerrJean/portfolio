@@ -16,7 +16,8 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 
-// Les outils des tests, chargés dans le try : même leur absence ne bloque pas.
+// Le site construit (ops/commun/site.mjs, registre/0133), chargé dans le try :
+// même son absence ne bloque pas.
 let DIST, pagesHtml, lire, sansCode;
 
 const SEUIL = 30;
@@ -68,7 +69,7 @@ const mots = (phrase) =>
     .filter((m) => /[\p{L}\p{N}]/u.test(m)).length;
 
 try {
-  ({ DIST, pagesHtml, lire, sansCode } = await import('../../tests/outils.mjs'));
+  ({ DIST, pagesHtml, lire, sansCode } = await import('../commun/site.mjs'));
   if (!existsSync(join(DIST, 'index.html'))) {
     console.log(`(alerte phrases longues : site construit introuvable dans ${DIST}, rien à relire)`);
   } else {

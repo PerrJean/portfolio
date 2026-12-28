@@ -11,7 +11,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { RACINE, mulberry32 } from './outils.mjs';
+import { RACINE, horsBlocsDeCode, mulberry32 } from './outils.mjs';
 
 const REGISTRE = join(RACINE, 'registre');
 const STATUT = /^(ouvert|en cours|gelé|(clos|écarté) (\d{4}-\d{2}-\d{2})|remplacé par (\d{4}))$/;
@@ -26,14 +26,7 @@ const cellules = (ligne) => ligne.split('|').slice(1, -1).map((c) => c.trim());
 
 /** Le premier tableau hors blocs de code : { colonnes } (Map nom → valeur) ou { refus }. */
 function enTete(texte) {
-  const hors = [];
-  let cloture = null;
-  for (const l of texte.split(/\r?\n/)) {
-    const marque = l.startsWith('```') ? '```' : l.startsWith('~~~') ? '~~~' : null;
-    if (cloture) { if (marque === cloture) cloture = null; continue; }
-    if (marque) { cloture = marque; continue; }
-    hors.push(l);
-  }
+  const hors = horsBlocsDeCode(texte).hors.map((h) => h.ligne);
   const debut = hors.findIndex((l) => l.startsWith('|'));
   if (debut < 0 || !hors[debut + 2]?.startsWith('|')) return { refus: 'pas de tableau en tête' };
   const net = (c) => c.replace(/`/g, '').trim();
@@ -117,6 +110,12 @@ test('enTete : un tableau dans un bloc de code ne compte pas', () => {
   const bloc = '```\n| nature | statut |\n|---|---|\n| `x` | `ouvert` |\n```';
   assert.equal(enTete(fiche({}, { avant: bloc })).colonnes.get('statut'), 'clos 2026-12-28');
   assert.equal(enTete(fiche({}, { avant: bloc.replaceAll('```', '~~~') })).colonnes.get('statut'), 'clos 2026-12-28');
+});
+
+test('enTete : ```sh ou ``` dans un bloc ``` ou ```` ne le ferment pas (registre/0133)', () => {
+  const faux = '| nature | statut |\n|---|---|\n| `x` | `ouvert` |';
+  assert.equal(enTete(fiche({}, { avant: `\`\`\`sh\n\`\`\`text\n${faux}\n\`\`\`` })).colonnes.get('statut'), 'clos 2026-12-28');
+  assert.equal(enTete(fiche({}, { avant: `\`\`\`\`\n\`\`\`\n${faux}\n\`\`\`\`` })).colonnes.get('statut'), 'clos 2026-12-28');
 });
 
 test('enTete : pas de tableau, refus nommé', () => {
