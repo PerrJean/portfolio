@@ -19,7 +19,7 @@
     {"nom": "outillage", "role": "Vérifieur, hooks git, alertes du démarrage, et le site construit lu par l'outillage et les tests (ops/commun/site.mjs).",
      "chemins": ["ops/**"], "lignes": 800, "depend_de": []},
     {"nom": "tests", "role": "Tests node --test du site et de l'outillage.",
-     "chemins": ["tests/**"], "lignes": 7200, "depend_de": ["outillage"]},
+     "chemins": ["tests/**"], "lignes": 7200, "depend_de": ["outillage", "images"]},
     {"nom": "verrou", "role": "Verrou npm, généré, hors plafond de lignes (registre/0108).",
      "chemins": ["package-lock.json"], "plafond_lignes": null, "doublons": false, "depend_de": []},
     {"nom": "configuration", "role": "Configuration du build, de la CI, de l'agent et de cette carte.",

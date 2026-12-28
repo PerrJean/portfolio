@@ -262,3 +262,25 @@ les WOFF 1 lus par `police.mjs` (latin 400, 700, 800) sont présents.
 `npm run verifier` : `VERT -- build 10 s, tests 63 s, check 14 s, total
 87 s`, `ℹ tests 394`, `ℹ pass 394`. La PR se ferme après la fusion, avec un
 commentaire qui renvoie au commit de fusion et à cette fiche.
+
+## Point 5 : test des WOFF 1
+
+**Fait** : `tests/police.test.mjs` relève dans `ops/images/**/*.mjs` les
+graisses écrites en nombres dans `police(…)` et `avecPolicesTtf([…])` (400,
+700, 800 aujourd'hui), exige qu'il y en ait au moins une, puis appelle
+`police(graisse)` de `ops/images/commun/police.mjs` et mesure un mot ; un cas
+vérifie la lecture des appels. Vert : `ℹ pass 2`.
+
+**Geste réel**, dans `node_modules` du worktree, puis rétabli : le WOFF 1
+latin 700 renommé : `ℹ fail 1`, « graisse 700 : ENOENT … latin-700-normal.woff » ;
+le WOFF 1 latin 800 remplacé par le WOFF 2 de même graisse : `ℹ fail 1`,
+« graisse 800 : pas un WOFF 1 ». Fichiers rétablis : `ℹ pass 2`.
+
+**Carte** : le test charge `ops/images/commun/police.mjs` (bloc `images`) ;
+la carte a relevé « tests -> images, par exemple tests/police.test.mjs:15 »
+hors du sens déclaré. `blocs.json` : `tests` a `depend_de: ["outillage",
+"images"]`, conséquence du tranché 4, inscrite ici. Carte : code 0, aucune
+dépendance hors du sens déclaré ; `tests` 5 530 lignes (76 %, alerte à
+5 760), `outillage` 627 (78 %).
+
+pm run verifier\ : \VERT -- build 6 s, tests 62 s, check 30 s, total 102 s\, \ℹ tests 396\, \ℹ pass 396\.
