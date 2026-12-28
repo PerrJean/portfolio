@@ -168,27 +168,28 @@ export function elements(html) {
  * qui lisent titres et tableaux (registre/0128) : { hors: [{ ligne, n }],
  * blocOuvert }. Les lignes de clôture ne sont pas rendues ; n compte depuis 1 ;
  * blocOuvert est la ligne qui ouvre un bloc jamais refermé, ou null.
- * Une ligne qui commence par ``` ou ~~~ ouvre un bloc, que seule la même
- * marque referme.
+ * Clôtures comme au rendu Markdown (registre/0133) : trois ` ou trois ~ ou
+ * plus ouvrent un bloc (après des `, la langue ne contient pas de `) ; dans le
+ * bloc, seule ferme une ligne du même caractère, au moins aussi longue, suivie
+ * d'espaces ou de tabulations seuls (« ```sh » n'y ferme rien). Écart accepté
+ * avec le rendu : une clôture indentée n'en est pas une.
  */
 export function horsBlocsDeCode(texte) {
   const hors = [];
-  let cloture = null;
-  let ligneCloture = 0;
+  let ouvert = null; // { marque, n }
   texte.split(/\r?\n/).forEach((ligne, i) => {
-    const marque = ligne.startsWith('```') ? '```' : ligne.startsWith('~~~') ? '~~~' : null;
-    if (cloture) {
-      if (marque === cloture) cloture = null;
+    const m = ligne.match(/^(`{3,}|~{3,})(.*)$/);
+    if (ouvert) {
+      if (m && m[1][0] === ouvert.marque[0] && m[1].length >= ouvert.marque.length && /^[ \t]*$/.test(m[2])) ouvert = null;
       return;
     }
-    if (marque) {
-      cloture = marque;
-      ligneCloture = i + 1;
+    if (m && !(m[1][0] === '`' && m[2].includes('`'))) {
+      ouvert = { marque: m[1], n: i + 1 };
       return;
     }
     hors.push({ ligne, n: i + 1 });
   });
-  return { hors, blocOuvert: cloture ? ligneCloture : null };
+  return { hors, blocOuvert: ouvert ? ouvert.n : null };
 }
 
 /**

@@ -112,6 +112,12 @@ test('enTete : un tableau dans un bloc de code ne compte pas', () => {
   assert.equal(enTete(fiche({}, { avant: bloc.replaceAll('```', '~~~') })).colonnes.get('statut'), 'clos 2026-12-28');
 });
 
+test('enTete : ```sh ou ``` dans un bloc ``` ou ```` ne le ferment pas (registre/0133)', () => {
+  const faux = '| nature | statut |\n|---|---|\n| `x` | `ouvert` |';
+  assert.equal(enTete(fiche({}, { avant: `\`\`\`sh\n\`\`\`text\n${faux}\n\`\`\`` })).colonnes.get('statut'), 'clos 2026-12-28');
+  assert.equal(enTete(fiche({}, { avant: `\`\`\`\`\n\`\`\`\n${faux}\n\`\`\`\`` })).colonnes.get('statut'), 'clos 2026-12-28');
+});
+
 test('enTete : pas de tableau, refus nommé', () => {
   assert.deepEqual(enTete('# 0999\n\nrien\n'), { refus: 'pas de tableau en tête' });
 });

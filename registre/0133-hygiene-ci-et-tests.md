@@ -205,3 +205,50 @@ puis rétabli) : `ℹ fail 1`, « ops/alertes/phrases-longues.mjs : charge
 +50 estimés, sous la moitié de la marge (118). Au « Reste ».
 
 `npm run verifier` : `VERT -- build 5 s, tests 56 s, check 14 s, total 76 s`, `ℹ tests 384`, `ℹ pass 384`.
+
+## Point 3 : clôtures des blocs de code
+
+**Mise en commun** (commit `a2fe2c9`, à part, comportement inchangé) : la
+règle de clôture, en double dans `titresEnDouble`
+(`tests/titres-union.test.mjs`) et `enTete` (`tests/registre-statut.test.mjs`),
+passe dans `horsBlocsDeCode` (`tests/outils.mjs`). Aucune assertion changée,
+seules les fonctions et les lignes d'import ; les deux fichiers : `ℹ tests
+47`, `ℹ pass 47`, avant comme après.
+
+**Tests d'abord** : huit cas dans `tests/titres-union.test.mjs`, un dans
+`tests/registre-statut.test.mjs`, et un contrôle de masse. Sur la règle
+d'avant : `ℹ tests 57`, `ℹ fail 6` (```` ```sh ```` dans un bloc ouvert,
+```` ```` ```` fermée par ```` ``` ````, ```` ~~~~ ```` fermée par ```` ~~~ ````,
+```` ```a`b ```` qui ouvrait, le cas d'`enTete`, la masse), tous par leurs
+assertions ; quatre gardes vertes avant comme après (```` ```sh ```` hors bloc
+ouvre, ```` ``` ```` suivi d'espaces ou d'une tabulation ferme, ```` ~~~a`b ````
+ouvre, clôture indentée sans effet).
+
+**Règle** (`horsBlocsDeCode`) : `` ^(`{3,}|~{3,})(.*)$ `` ; hors bloc, ouvre sauf
+des ``` ` ``` suivis d'une langue qui contient un ``` ` ``` ; dans un bloc, ferme
+seulement le même caractère, au moins aussi long, suivi de `[ \t]*`. Après :
+`ℹ tests 57`, `ℹ pass 57`.
+
+**Contrôle de masse** : `node --test tests/titres-union.test.mjs`, cas
+« masse : 3 000 textes de clôtures tirés » : 3 000 textes de 1 à 12 lignes
+(graine 133 ; clôtures de 2 à 5 ``` ` ``` ou `~`, suites vides, langue,
+espaces, tabulation, ``` ` ```, espace insécable ; lignes de texte et clôture
+indentée), comparés à une version naïve écrite sans expression régulière :
+mêmes lignes rendues et même bloc ouvert, 3 000 sur 3 000.
+
+**Cassures jouées par la session** (`tests/outils.mjs` copié, une édition à
+la fois, les deux fichiers de test joués, copie rétablie ; `cmp` final :
+identique) :
+
+| famille | cassure (`horsBlocsDeCode`) | rougit |
+|---|---|---|
+| 1, bornes | `>=` → `>` sur la longueur | 14 tests |
+| 1, bornes | longueur ignorée | 4 tests |
+| 2, mauvais type | suite non vide acceptée à la fermeture | 3 tests |
+| 2, mauvais type | `[ \t]*` → `\s*` (insécable accepté) | 1 test (masse) |
+| 3, cas combinés | caractère de fermeture ignoré | 5 tests |
+| 4, garde | langue avec ``` ` ``` acceptée à l'ouverture | 2 tests |
+| 4, garde | clôture indentée acceptée | 2 tests |
+| 5, geste réel | sans objet : aucun fichier en union n'a de bloc aujourd'hui ; les deux contrôles sur le vrai dépôt restent verts | — |
+
+pm run verifier\ : \VERT -- build 5 s, tests 63 s, check 14 s, total 81 s\, \ℹ tests 394\, \ℹ pass 394\.

@@ -4,9 +4,10 @@
 // la garde qui va avec l'union. Ne demande pas le site construit.
 //
 // Règles (modèle vibe-coding 4.4, plus les cas de registre/0128) : titre =
-// ligne en « # » (niveau = nombre de #, indentée : pas un titre) ; une clôture
-// ``` ou ~~~ ouvre un bloc que seule la même clôture ferme ; un bloc non
-// refermé fait échouer ; double = même titre sous le même parent.
+// ligne en « # » (niveau = nombre de #, indentée : pas un titre) ; les blocs
+// de code se lisent comme au rendu Markdown (horsBlocsDeCode, tests/outils.mjs,
+// registre/0133) ; un bloc non refermé fait échouer ; double = même titre sous
+// le même parent.
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -102,6 +103,45 @@ test('``` n\'est refermée que par ```, pas par ~~~', () => {
 
 test('~~~ n\'est refermée que par ~~~, pas par ```', () => {
   assert.deepEqual(dbl('~~~\n```\n## X\n~~~\n## X\n## X\n'), [['## X', [5, 6]]]);
+});
+
+// Clôtures comme au rendu Markdown (registre/0133) : une fermeture est du même
+// caractère que l'ouverture, au moins aussi longue, suivie d'espaces seuls.
+test('```sh dans un bloc ouvert ne le ferme pas', () => {
+  assert.deepEqual(dbl('# A\n## X\n```\n```sh\n## X\n```\n## X\n'), [['## X', [2, 7]]]);
+});
+
+test('```sh hors bloc ouvre un bloc', () => {
+  assert.deepEqual(dbl('# A\n## X\n```sh\n## X\n```\n## X\n'), [['## X', [2, 6]]]);
+});
+
+test('```` n\'est fermée ni par ``` ni par ```sh, mais par `````', () => {
+  const texte = '# A\n## X\n````\n```\n## X\n```sh\n## X\n`````\n## X\n';
+  assert.deepEqual(titresEnDouble(texte), { doubles: [{ titre: '## X', parent: '# A', lignes: [2, 9] }], blocOuvert: null });
+});
+
+test('~~~~ n\'est fermée que par quatre ~ ou plus', () => {
+  assert.equal(titresEnDouble('~~~~\n~~~\n').blocOuvert, 1);
+  assert.equal(titresEnDouble('~~~~\n~~~~~\n').blocOuvert, null);
+});
+
+test('``` suivi d\'espaces ou d\'une tabulation ferme le bloc', () => {
+  assert.equal(titresEnDouble('```\n## X\n```  \n').blocOuvert, null);
+  assert.equal(titresEnDouble('```\n## X\n```\t\n').blocOuvert, null);
+});
+
+test('```a`b n\'ouvre pas de bloc : ses titres comptent', () => {
+  assert.deepEqual(dbl('# A\n## X\n```a`b\n## X\n'), [['## X', [2, 4]]]);
+  assert.equal(titresEnDouble('# A\n```a`b\n').blocOuvert, null);
+});
+
+test('~~~ ouvre un bloc même avec un ` dans sa langue', () => {
+  assert.equal(titresEnDouble('~~~a`b\n## X\n').blocOuvert, 1);
+});
+
+test('clôture indentée : pas une clôture, écart au rendu accepté', () => {
+  assert.equal(titresEnDouble(' ```\n## X\n').blocOuvert, null);
+  assert.equal(titresEnDouble('```\n ```\n').blocOuvert, 1);
 });
 
 test('bloc non refermé en fin de fichier : la ligne de la clôture est rendue', () => {
@@ -229,5 +269,47 @@ test('masse : une section feuille recopiée après elle-même fait un double, au
     assert.equal(doubles[0].titre, t.ligne, `cas ${n}`);
     assert.deepEqual(doubles[0].lignes, [t.i + 1, fin + 1], `cas ${n}`);
     if (t.parent) assert.ok(String(doubles[0].parent).includes(t.parent), `cas ${n} : parent`);
+  }
+});
+
+// Contrôle de masse des clôtures (registre/0133) : textes faits de lignes de
+// clôture variées (mulberry32, graine 133), 3 000 cas, comparés à une version
+// naïve de la règle, sans expression régulière.
+function horsBlocsNaif(lignes) {
+  const hors = [];
+  let ouvert = null;
+  lignes.forEach((l, i) => {
+    const c = l[0];
+    let k = 0;
+    if (c === '`' || c === '~') while (l[k] === c) k++;
+    const reste = l.slice(k);
+    if (ouvert) {
+      if (k >= 3 && c === ouvert.c && k >= ouvert.k && [...reste].every((x) => x === ' ' || x === '\t')) ouvert = null;
+      return;
+    }
+    if (k >= 3 && !(c === '`' && reste.includes('`'))) {
+      ouvert = { c, k, n: i + 1 };
+      return;
+    }
+    hors.push(i + 1);
+  });
+  return { hors, blocOuvert: ouvert ? ouvert.n : null };
+}
+
+test('masse : 3 000 textes de clôtures tirés, même découpage que la version naïve', () => {
+  const a = mulberry32(133);
+  const entier = (n) => Math.floor(a() * n);
+  const SUITES = ['', '', 'sh', ' ', '\t', '  ', 'a`b', ' x', '`', '~', 'sh ', '\u00a0'];
+  for (let n = 0; n < 3000; n++) {
+    const lignes = [];
+    for (let k = 1 + entier(12); k > 0; k--) {
+      const r = a();
+      if (r < 0.15) lignes.push(['texte', '## X', ' ```', ''][entier(4)]);
+      else lignes.push((a() < 0.5 ? '`' : '~').repeat(2 + entier(4)) + SUITES[entier(SUITES.length)]);
+    }
+    const attendu = horsBlocsNaif(lignes);
+    const { hors, blocOuvert } = horsBlocsDeCode(lignes.join(a() < 0.5 ? '\n' : '\r\n'));
+    assert.deepEqual({ hors: hors.map((h) => h.n), blocOuvert }, attendu, `cas ${n} : ${JSON.stringify(lignes)}`);
+    assert.deepEqual(hors.map((h) => h.ligne), attendu.hors.map((i) => lignes[i - 1]), `cas ${n} : lignes rendues`);
   }
 });
